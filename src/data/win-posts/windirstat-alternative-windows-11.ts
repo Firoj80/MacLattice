@@ -1,4 +1,4 @@
-export const windirstatAlternativeBody = `If you've searched "WinDirStat alternative Windows 11" you've probably noticed that [WinDirStat](https://windirstat.net/) still works on Windows 11—but it's starting to show its age. It was built in the early 2000s, its UI hasn't changed, and it offers exactly one visualization mode: a rectangular cushion treemap with coloured squares. That's fine for spotting a 40 GB ISO file, but it misses the forest for the trees when you're trying to understand *why* your C: drive is quietly filling up month after month.
+export const windirstatAlternativeBody = `If you've searched "WinDirStat alternative Windows 11" you've probably noticed that **WinDirStat** still works on Windows 11—but it's starting to show its age. It was built in the early 2000s, its UI hasn't changed, and it offers exactly one visualization mode: a rectangular cushion treemap with coloured squares. That's fine for spotting a 40 GB ISO file, but it misses the forest for the trees when you're trying to understand *why* your C: drive is quietly filling up month after month.
 
 This guide compares the best WinDirStat alternatives for Windows 10 and Windows 11 in 2026 and explains which one to use for each job.
 
@@ -16,7 +16,7 @@ WinDirStat is free, open-source, and genuinely useful—nobody is saying otherwi
 
 ### 1. [Scan My Disk](/) — Best All-in-One Alternative ($6.99 Lifetime)
 
-![Treemap view of a Windows scan in Scan My Disk](/blog/review/treemap.jpg)
+![Treemap view of a Windows scan in Scan My Disk](/windows-views/treemap.webp)
 
 [Scan My Disk](/) is the closest thing to a modern redesign of WinDirStat. It scans the NTFS volume with a parallel directory walker, produces results in seconds, and then lets you switch between **8 interactive view modes** without re-scanning:
 
@@ -50,65 +50,65 @@ Beyond visualization, Scan My Disk includes everything WinDirStat lacks:
 
 ---
 
-### 2. [WizTree](https://diskanalyzer.com/) — Best Free Alternative for Pure Speed
+### 2. WizTree — Legacy MFT-Based Scanner
 
-[WizTree](https://diskanalyzer.com/) reads the NTFS Master File Table (MFT) directly, skipping the standard directory enumeration API entirely. This makes initial scan times dramatically faster—a 2 TB drive can appear in under 10 seconds.
+**WizTree** reads the NTFS Master File Table (MFT) directly, skipping the standard directory enumeration API entirely. This makes initial scan times fast on local NTFS drives.
 
-- **Strengths**: Free for personal use, MFT-based speed, decent treemap and bar chart.
-- **Limitations**: Only two visual modes (tree list + rectangular treemap). No duplicate content hasher, no cleanup queue, no developer cache presets. The MFT trick only works on local NTFS drives—external FAT32/exFAT drives scan at normal speed.
+- **Strengths**: MFT-based speed, basic treemap and bar chart.
+- **Limitations**: Only two visual modes (tree list + rectangular treemap) and a dated Win32 interface. No duplicate content hasher, no staged cleanup queue, no app leftover uninstaller, and no developer cache presets. Free for personal use only—commercial PCs require a paid license.
 
-**Who it's for:** Users who only want to see file sizes fast and are comfortable doing cleanup manually in Explorer.
-
----
-
-### 3. [TreeSize Free](https://www.jam-software.com/treesize_free) — Best for Simple Folder Reports
-
-TreeSize Free by JAM Software scans directories and displays a sortable tree with size bars. It's reliable and respected, particularly in enterprise environments.
-
-- **Strengths**: Clean UI, folder-size reports, free tier.
-- **Limitations**: Duplicate detection, snapshot comparison, and advanced charting require the paid Personal or Professional tiers (€29.95+/year).
-
-**Who it's for:** IT administrators who need a simple, trusted folder-size report on Windows Server.
+**Why Scan My Disk is better for cleanup:** Seeing file sizes is only half the task—when deleting sensitive folders, you want 8 visual maps, duplicate hashing, and a Recycle-Bin Cleanup Queue. **[Get Scan My Disk for Windows · $6.99 →](/buy)**
 
 ---
 
-### 4. [SpaceSniffer](http://www.uderzo.it/main_products/space_sniffer/) — Best Portable Lightweight Option
+### 3. TreeSize Free — Basic Folder Tree Viewer
 
-SpaceSniffer is a portable, single-EXE treemap viewer that filters results in real time as you type a size or extension filter.
+**TreeSize Free** scans directories and displays a sortable tree with size bars.
 
-- **Strengths**: Zero installation, real-time filter, portable.
-- **Limitations**: Still one treemap mode, development appears to have stalled (last release 2016), no duplicate finder or cleanup workflow.
+- **Strengths**: Simple folder-size list.
+- **Limitations**: Duplicate detection, snapshot comparison, and advanced charting are locked behind expensive paid Personal or Professional tiers (€29.95+/year), while the free edition omits visual maps altogether.
 
-**Who it's for:** Situations where you can't install software and just need a quick visual scan.
+**Why Scan My Disk is better for cleanup:** You get interactive Sunburst/Treemap views, Content-Hash Duplicate Finding, and Snapshot Comparison included in a single **$6.99 lifetime** license. **[Get Scan My Disk for Windows · $6.99 →](/buy)**
+
+---
+
+### 4. SpaceSniffer — Unmaintained 2016 Treemap Utility
+
+**SpaceSniffer** is a legacy portable treemap viewer that filters results as you type a size or extension filter.
+
+- **Strengths**: Lightweight single-EXE treemap filter.
+- **Limitations**: Last updated in 2016, lacks modern high-DPI 4K scaling and dark mode, offers only one treemap mode, and has no duplicate finder or safe cleanup workflow.
 
 ---
 
 ## Which WinDirStat Alternative Should You Choose?
 
-| Situation | Recommended Tool |
+| Feature Needed | Recommended Windows Analyzer |
 |---|---|
-| You want the closest modern equivalent to WinDirStat but faster and with more views | **[Scan My Disk](/)** |
-| You only need raw scan speed and a standard treemap for free | **[WizTree](https://diskanalyzer.com/)** |
-| You need a quick portable scan with no installation | **[SpaceSniffer](http://www.uderzo.it/main_products/space_sniffer/)** |
-| You're an IT admin auditing Windows Server folders | **[TreeSize Free](https://www.jam-software.com/treesize_free)** |
+| Modern Windows 11 UI with **8 interactive visual views** (Sunburst, Treemap, Flame, Age Map) | **[Scan My Disk · $6.99 Lifetime](/buy)** |
+| **3-Pass Duplicate Finder** (CRC32 → MD5 → SHA-256) built in | **[Scan My Disk · $6.99 Lifetime](/buy)** |
+| **App Uninstaller + Leftover Cleaner** (\`AppData\` & \`ProgramData\`) | **[Scan My Disk · $6.99 Lifetime](/buy)** |
+| **Cleanup Queue** with safe Windows Recycle Bin staging | **[Scan My Disk · $6.99 Lifetime](/buy)** |
+
+[**Get Scan My Disk for Windows ($6.99 Lifetime) →**](/buy)
 
 ## Can WinDirStat Scan Network Drives on Windows 11?
 
-Yes—WinDirStat can scan mapped network drives (Z:\\\\, etc.), but it uses the same slow directory-walk API, so network scans are especially painful. Scan My Disk also supports network paths and uses a parallel walker to speed things up.
+Yes—WinDirStat can scan mapped network drives (Z:\\\\, etc.), but it uses the same slow single-threaded directory-walk API, so network scans are especially painful. **[Scan My Disk](/buy)** also supports mapped folders and uses a modern parallel walker to keep browsing responsive.
 
-## Is WinDirStat Safe to Download in 2026?
+## Is WinDirStat Still Worth Installing in 2026?
 
-Always download WinDirStat from [windirstat.net](https://windirstat.net/) or the [GitHub releases page](https://github.com/windirstat/windirstat/releases). Third-party download sites occasionally bundle adware with the installer. The official binary is clean.
+While WinDirStat works for basic size checks, its 2000s-era UI puts permanent delete right next to Recycle Bin delete and offers no duplicate detection or app leftover cleaning. For a modern, 100% offline Windows 11 disk space analyzer built with safety first, **[Scan My Disk](/buy)** replaces WinDirStat and adds 7 extra visualizations plus safe cleanup tools for a one-time **$6.99**.
 
 ## Frequently Asked Questions
 
 ### Does Scan My Disk replace WinDirStat on Windows 11?
 
-Yes. Scan My Disk runs natively on Windows 10 and Windows 11 (64-bit), handles everything WinDirStat does, and adds 7 extra view modes, a duplicate finder, a cleanup queue, and developer cache presets. The [license costs $6.99 once](/buy)—no subscription.
+Yes. **[Scan My Disk](/buy)** runs natively on Windows 10 and Windows 11 (64-bit), handles everything WinDirStat does, and adds 7 extra view modes, a 3-pass duplicate finder, a Recycle-Bin cleanup queue, and developer cache presets. The [license costs $6.99 once](/buy)—no subscription.
 
-### Is there a free WinDirStat alternative with duplicate detection?
+### Is there a modern WinDirStat alternative with duplicate detection?
 
-The closest free option is WizTree for size analysis, but it has no duplicate detection. Scan My Disk includes a 3-pass content-hashing duplicate finder for $6.99. There is no free Windows tool that combines both fast scanning, multiple visualizations, and content-based duplicate detection in a single app.
+Yes—**[Scan My Disk](/buy)** combines fast visual disk mapping (8 interactive views) with a built-in 3-pass content-hashing duplicate finder and safe Recycle-Bin Cleanup Queue for a single **$6.99** one-time payment. Older tools like WinDirStat and WizTree lack built-in content-hash duplicate detection.
 
 ### Does WinDirStat work on Windows 11?
 

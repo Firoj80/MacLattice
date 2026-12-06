@@ -20,16 +20,25 @@ function renderInline(text: string): ReactNode[] {
           key={key++}
           src={match[3]}
           alt={match[2]}
+          loading="lazy"
+          decoding="async"
           className="my-6 w-full rounded-2xl border border-border shadow-xl"
         />,
       );
     } else if (match[4]) {
       const href = localizeHref(match[6]);
       const label = match[5].replace(/\*\*/g, "");
+      const goalProps =
+        href === "/buy" || href.startsWith("/buy?")
+          ? { "data-ml-goal": "initiate_checkout", "data-ml-goal-plan": "pro" }
+          : href === "/license"
+            ? { "data-ml-goal": "click_download_nav" }
+            : {};
       tokens.push(
         <a
           key={key++}
           href={href}
+          {...goalProps}
           className="text-primary no-underline hover:underline"
         >
           {label}
@@ -110,7 +119,8 @@ function Paragraph({ text, k }: { text: string; k: string }) {
   const lines = text.split("\n");
   const nodes: ReactNode[] = [];
   let para: string[] = [];
-  let list: string[] = [];
+  let ul: string[] = [];
+  let ol: string[] = [];
   let idx = 0;
 
   const flushPara = () => {
@@ -122,29 +132,47 @@ function Paragraph({ text, k }: { text: string; k: string }) {
     );
     para = [];
   };
-  const flushList = () => {
-    if (!list.length) return;
+  const flushUl = () => {
+    if (!ul.length) return;
     nodes.push(
       <ul key={`${k}-ul-${idx++}`} className="my-4 list-disc space-y-2 pl-6 text-muted">
-        {list.map((item, i) => (
+        {ul.map((item, i) => (
           <li key={i}>{renderInline(item)}</li>
         ))}
       </ul>,
     );
-    list = [];
+    ul = [];
+  };
+  const flushOl = () => {
+    if (!ol.length) return;
+    nodes.push(
+      <ol key={`${k}-ol-${idx++}`} className="my-4 list-decimal space-y-2 pl-6 text-muted">
+        {ol.map((item, i) => (
+          <li key={i}>{renderInline(item)}</li>
+        ))}
+      </ol>,
+    );
+    ol = [];
   };
 
   for (const line of lines) {
-    if (/^\s*-\s+/.test(line)) {
+    if (/^\s*[-*]\s+/.test(line)) {
       flushPara();
-      list.push(line.replace(/^\s*-\s+/, ""));
+      flushOl();
+      ul.push(line.replace(/^\s*[-*]\s+/, ""));
+    } else if (/^\s*\d+\.\s+/.test(line)) {
+      flushPara();
+      flushUl();
+      ol.push(line.replace(/^\s*\d+\.\s+/, ""));
     } else {
-      flushList();
+      flushUl();
+      flushOl();
       para.push(line.trim());
     }
   }
   flushPara();
-  flushList();
+  flushUl();
+  flushOl();
   return <>{nodes}</>;
 }
 
@@ -172,6 +200,11 @@ function splitBlocks(markdown: string): string[] {
       flush();
       continue;
     }
+    if (!inFence && /^(\*{3,}|-{3,}|_{3,})$/.test(line.trim())) {
+      flush();
+      blocks.push("---");
+      continue;
+    }
     if (!inFence && line.trim() === "") {
       flush();
       continue;
@@ -190,6 +223,11 @@ export function MarkdownBody({ markdown }: { markdown: string }) {
     const raw = blocks[i].trim();
     if (!raw) continue;
     const lines = raw.split("\n");
+
+    if (raw === "---") {
+      nodes.push(<hr key={i} className="my-8 border-border" />);
+      continue;
+    }
 
     if (isTableBlock(lines)) {
       nodes.push(<Table key={i} lines={lines} />);

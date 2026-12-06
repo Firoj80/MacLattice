@@ -149,6 +149,8 @@ If you code or run local AI tools on Windows, \`AppData\\Local\` can easily hit 
 
 ## How to Safely Clear 50–100 GB of \`AppData\` Without Breaking Windows
 
+![ScanMyDisk Sunburst view revealing large AppData folders on Windows 11](/windows-views/sunburst.webp)
+
 If your \`AppData\` folder is close to 100 GB, don't run random "clear AppData" scripts from the internet — automated scripts can't tell the difference between a 20 GB cache and your local save files or VS Code installation.
 
 Follow this 5-minute safe cleanup routine instead:
@@ -159,6 +161,8 @@ Follow this 5-minute safe cleanup routine instead:
 4. **Uninstall dead apps cleanly:** Use **ScanMyDisk’s App Uninstaller** to remove bloated apps in \`AppData\\Local\\Programs\` and sweep away their orphaned leftovers in \`AppData\\Roaming\` and \`C:\\ProgramData\`.
 5. **Check for hidden duplicates:** Run **ScanMyDisk’s Content-Hash Duplicate Finder** on your User folder to catch duplicate installers, media backups, or archive files you didn't realize existed.
 6. **Review & Recycle:** Confirm the **Cleanup Queue** so everything goes to the **Recycle Bin** first. Reboot, verify your apps open normally, and empty the Recycle Bin to lock in your free space.
+
+**[Get ScanMyDisk for Windows ($6.99 Lifetime) →](/buy)**
 
 *(Also have a massive \`C:\\ProgramData\` folder? Check our companion [C:\\ProgramData (%ProgramData%) Safe-to-Delete Reference Guide](/blog/what-is-programdata-windows-11-safe-to-delete) and our [AppData & ProgramData Uninstalled Leftovers Guide](/blog/clean-appdata-programdata-leftovers-windows).)*
 

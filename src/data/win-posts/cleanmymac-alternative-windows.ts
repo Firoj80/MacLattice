@@ -19,7 +19,7 @@ On Windows, most of these live in separate tools—or they should live in one pl
 
 ### [Scan My Disk](/) — Covers Jobs 1–5 for $6.99 Lifetime
 
-![Treemap view in Scan My Disk for Windows](/blog/review/treemap.jpg)
+![Treemap view in Scan My Disk for Windows](/windows-views/treemap.webp)
 
 [Scan My Disk](/) is a Windows disk space analyzer that covers the most important CleanMyMac jobs—minus the malware scanner—for a one-time $6.99 payment:
 
@@ -53,7 +53,7 @@ On Windows, most of these live in separate tools—or they should live in one pl
 
 CleanMyMac's malware scanner is a convenience feature; it's not a true antivirus replacement. On Windows, **Microsoft Defender Antivirus** is built into Windows 10 and Windows 11, runs in real time, and is consistently rated as a solid mid-tier AV by independent labs. You don't need a third-party paid app for this.
 
-For on-demand scanning you can also use [Malwarebytes Free](https://www.malwarebytes.com/) (free tier, manual scans).
+For on-demand threat checks beyond Microsoft Defender, Windows Security's built-in **Microsoft Defender Offline scan** lets you run a thorough rootkit and malware check with zero extra software.
 
 ---
 
@@ -82,9 +82,9 @@ Avast Cleanup Premium (\$29.99–\$49.99/year) is a full CleanMyMac-style subscr
 
 There is no official Windows version of CleanMyMac. The closest equivalent that covers visualization, cache cleanup, duplicate finding, app leftover cleaning, and a system monitor in one app is [Scan My Disk](/) for \$6.99 one-time. For malware scanning, Windows Defender (built-in and free) handles that job.
 
-### What is a good free CleanMyMac alternative for Windows?
+### What is the best CleanMyMac alternative for Windows?
 
-For disk visualization: [WizTree](https://diskanalyzer.com/) (free). For cache cleanup: Windows' own **Storage Sense** (Settings → System → Storage → Storage Sense). For duplicate detection: [dupeGuru](https://dupeguru.voltaicideas.net/) (free, open-source). For app uninstalling: Revo Uninstaller Free. These are four separate apps; Scan My Disk covers all four in one \$6.99 download.
+Instead of juggling four separate legacy utilities for size maps, duplicates, and app uninstallers, **[Scan My Disk](/buy)** combines **8 interactive disk views**, a **3-Pass Duplicate Finder**, **App Uninstaller + Leftover Cleanup**, and a **Live System Monitor** in one native app for **$6.99 once** (paired with built-in Windows Storage Sense and Microsoft Defender). [**Get Scan My Disk for Windows →**](/buy)
 
 ### Does CleanMyMac work on Windows?
 

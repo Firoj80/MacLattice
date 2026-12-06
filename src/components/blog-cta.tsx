@@ -1,3 +1,5 @@
+import { Link } from "@tanstack/react-router";
+import { ArrowRight, Download } from "lucide-react";
 import { useLocalPricing } from "@/components/local-pricing";
 import { SITE, availabilitySentence } from "@/data/site";
 import { BUY_HREF } from "@/lib/buy";
@@ -12,18 +14,32 @@ export function BlogCta() {
             <h3 className="font-display mb-4 text-2xl font-medium tracking-tight text-fg md:text-3xl">
               Finding these files too slow?
             </h3>
-            <p className="mb-8 text-lg leading-relaxed text-muted">
-              {SITE.brand} visualizes your entire drive, making it obvious where these
-              hidden caches are hiding. {availabilitySentence()}
+            <p className="mb-6 text-lg leading-relaxed text-muted">
+              {SITE.brand} maps your drive across 8 interactive views, finds duplicates, and
+              stages safe cleanups via the Recycle Bin. {availabilitySentence()}
             </p>
-            <a
-              href={BUY_HREF}
-              data-ml-goal="initiate_checkout"
-              data-ml-goal-plan="pro"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-base font-medium text-primary-fg shadow-lg transition-all hover:brightness-110 md:w-auto"
-            >
-              Buy licence · {price.lifetimePrice}
-            </a>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <a
+                href={BUY_HREF}
+                data-ml-goal="initiate_checkout"
+                data-ml-goal-plan="pro"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-base font-medium text-primary-fg shadow-lg transition-all hover:brightness-110 sm:w-auto"
+              >
+                <span>Buy licence · {price.lifetimePrice}</span>
+                <ArrowRight className="size-4" />
+              </a>
+              <Link
+                to="/license"
+                data-ml-goal="click_download_nav"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-bg px-6 py-3 text-base font-medium text-fg transition-all hover:border-primary/40 sm:w-auto"
+              >
+                <Download className="size-4 text-primary" />
+                <span>Download for Windows</span>
+              </Link>
+            </div>
+            <p className="mt-4 text-xs text-muted">
+              One-time lifetime payment · 15-day refund guarantee · 100% offline
+            </p>
           </div>
           <div className="relative aspect-video w-full flex-1 overflow-hidden rounded-xl border border-border shadow-xl md:aspect-auto md:h-[240px]">
             <img

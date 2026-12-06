@@ -220,6 +220,8 @@ Over time, \`C:\\ProgramData\` collects abandoned folders from software you unin
 
 ## Step-by-Step: The Safest Way to Reduce \`C:\\ProgramData\` Size
 
+![ScanMyDisk Treemap view inspecting Windows system and ProgramData folders](/windows-views/treemap.webp)
+
 If you want maximum space back with zero risk of breaking Windows, follow this exact order:
 
 1. **Run Disk Cleanup as Administrator** → Check *Windows Update Cleanup*, *Windows Error Reporting*, and *Delivery Optimization Files*.
@@ -227,6 +229,8 @@ If you want maximum space back with zero risk of breaking Windows, follow this e
 3. **Clean the safe caches first** → \`WER\`, old \`NVIDIA Corporation\\Downloader\` installers, \`Adobe\\ARM\` update caches, and confirmed uninstalled-app leftovers.
 4. **Use built-in tools for system databases** → Rebuild the Windows Search Index via *Indexing Options*, prune Containers via Docker, and trim \`Package Cache\` through Visual Studio Installer.
 5. **Use a Reversible Safety Net** → Move manual deletions to the Recycle Bin first (ScanMyDisk's **Cleanup Queue** enforces this automatically) and wait 48–72 hours before permanently emptying it.
+
+**[Get ScanMyDisk for Windows ($6.99 Lifetime) →](/buy)**
 
 *(Still low on disk space even after trimming \`ProgramData\`? Follow our full [Windows 11 C: Drive Full Cleanup Guide](/blog/c-drive-full-windows-11-cleanup-guide) to track down hibernation files, shadow copies, and massive user caches.)*
 

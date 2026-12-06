@@ -116,7 +116,7 @@ If you use Docker Desktop with WSL2 integration (or WSL2 directly), a file calle
 
 Instead of checking each category manually, use a disk space analyzer to see your whole drive as a visual map in one pass:
 
-![Treemap of a Windows drive in Scan My Disk](/blog/review/treemap.jpg)
+![Treemap of a Windows drive in Scan My Disk](/windows-views/treemap.webp)
 
 [Scan My Disk](/) scans your C: drive in seconds and displays everything in 8 interactive views. The **Treemap** instantly shows the biggest folders as the biggest blocks. Click any block to drill down. The **Age Map** shows what hasn't been touched in years. The **Top Sizes** list ranks individual files by size.
 

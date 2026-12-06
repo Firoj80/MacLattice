@@ -21,7 +21,7 @@ Most legacy Windows tools (like WinDirStat or TreeSize) offer none of this—the
 
 ## The Closest Thing to DaisyDisk on Windows: [Scan My Disk](/)
 
-![Sunburst view of a Windows scan in Scan My Disk](/blog/review/sunburst.jpg)
+![Sunburst view of a Windows scan in Scan My Disk](/windows-views/sunburst.webp)
 
 [Scan My Disk](/) brings the modern visual polish of macOS tools to Windows 10 and Windows 11, without the \$10–\$35 price tag of Mac utilities.
 

@@ -27,15 +27,11 @@ Hashing a 20 GB video file with SHA-256 can take 15–30 seconds if done naively
 
 ScanMyDisk uses a high-performance **3-Pass verification pipeline** designed to eliminate non-duplicates instantly without reading entire files:
 
-\`\`\`mermaid
-flowchart TD
-    A["All Files on Drive / Selected Folder"] --> B["Pass 1: File Size Filter"]
-    B -->|"Different Size"| C["Discard Immediately (Zero Read)"]
-    B -->|"Identical Exact Size"| D["Pass 2: CRC32 Quick Check (First 64 KB Header)"]
-    D -->|"Different Header"| E["Discard (Fast Rejection)"]
-    D -->|"Matching Header"| F["Pass 3: Full Cryptographic Hash (MD5 + SHA-256)"]
-    F -->|"Identical Full Hash"| G["Confirmed Byte-for-Byte Duplicate Group"]
-\`\`\`
+| Pipeline Stage | Check Performed | Result |
+| :--- | :--- | :--- |
+| **Pass 1: Exact File Size** | Compares byte length across all files | Eliminates 99% of non-matching files with zero disk reads |
+| **Pass 2: Header CRC32** | Reads first 64 KB (MP4/MOV metadata headers) | Fast rejection if video headers differ |
+| **Pass 3: Full Hash (MD5 + SHA-256)** | Computes cryptographic hash on surviving candidates | Guarantees 100% byte-for-byte duplicate match |
 
 1. **Pass 1 — Exact Byte Size Filter:** If File A is 4,294,967,296 bytes and File B is 4,294,967,290 bytes, they cannot be duplicates. No disk read is performed. 99% of files are eliminated here.
 2. **Pass 2 — Header CRC32 Check:** For files with identical exact sizes, ScanMyDisk reads only the first 64 KB (where the video container metadata like MP4/MOV headers live). If headers differ, the file is rejected immediately without reading the rest of the gigabytes.

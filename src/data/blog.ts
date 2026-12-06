@@ -401,6 +401,8 @@ export function getPost(slug: string): BlogPost | undefined {
 }
 
 const WINDOWS_GUIDE_SLUGS = new Set([
+  "appdata-local-locallow-safe-to-delete-windows-11",
+  "what-is-programdata-windows-11-safe-to-delete",
   "scan-my-disk-windows-disk-space-analyzer",
   "best-windows-disk-space-analyzers-windirstat-wiztree-treesize",
   "clean-appdata-programdata-leftovers-windows",

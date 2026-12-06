@@ -8,13 +8,10 @@ Here is how to safely reclaim 50–150 GB of gaming SSD storage on Windows 10 & 
 
 ## Where Hidden Gaming Storage Bloat Hides on Windows
 
-\`\`\`mermaid
-flowchart LR
-    A["Gaming SSD Bloat"] --> B["Steam Workshop Mods (~10–40 GB)"]
-    A --> C["DirectX & GPU Shader Caches (~5–20 GB)"]
-    A --> D["Uninstalled Game Leftovers in AppData (~10–30 GB)"]
-    A --> E["Launcher Download Staging (~5–15 GB)"]
-\`\`\`
+- **Steam Workshop Mods (~10–40 GB):** Left behind inside \`steamapps\\workshop\\content\` even after you uninstall the game.
+- **DirectX & GPU Shader Caches (~5–20 GB):** Compiled NVIDIA, AMD, and Direct3D shader caches stored in \`%LocalAppData%\`.
+- **Uninstalled Game Leftovers in AppData (~10–30 GB):** Old crash dumps (\`.dmp\`), Unreal Engine logs, and orphaned profile directories.
+- **Launcher Download Staging (~5–15 GB):** Interrupted Steam patch downloads stuck inside \`steamapps\\downloading\` and \`temp\`.
 
 When you click "Uninstall" in your game client, Windows does not clean up everything. The launcher typically only deletes the files registered in its manifest. Here is where the rest hides:
 
