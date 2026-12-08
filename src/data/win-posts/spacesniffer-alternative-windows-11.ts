@@ -18,18 +18,18 @@ This guide compares the best SpaceSniffer alternatives for Windows 10 & 11 in 20
 
 ## The Best SpaceSniffer Alternatives in 2026
 
-### 1. [Scan My Disk](/) — Best Modern Visual Alternative ($6.99 Lifetime)
+### 1. [Scan My Disk](/) — Best Modern Visual Alternative (Free to Scan · $6.99 Early Bird, reg. $14.99)
 
 ![Treemap view of a Windows scan in Scan My Disk](/windows-views/treemap.webp)
 
-[Scan My Disk](/) was built specifically as a modern successor to classic visual analyzers like SpaceSniffer and WinDirStat. It features full high-DPI dark mode UI, native 64-bit performance on Windows 10 & 11, and lets you switch between **8 interactive visual map modes** on the fly:
+[Scan My Disk](/) was built specifically as a modern successor to classic visual analyzers like SpaceSniffer and WinDirStat. It features full high-DPI dark mode UI, native 64-bit performance on Windows 10 & 11 (skipping OneDrive Offline placeholders), and lets you switch free between **9 Explore Views** on the fly:
 
-- **Treemap** — The familiar rectangular cushion layout popularized by SpaceSniffer, with smooth zooming and instant drill-down.
+- **Treemap** — The familiar rectangular layout popularized by SpaceSniffer, with smooth zooming and 5-Tier Delete Guidance.
+- **Folders & List Outline** — Visual card grid and expandable tree list with parent-share progress bars.
 - **Sunburst** — Radial rings that make deeply nested folder hierarchies easy to understand.
 - **Flame Chart** — Horizontal icicle paths to track long folder structures.
-- **Bubbles** — Packed circular clusters showing outlier folders at a glance.
-- **Mind Map & Folders** — Clean hierarchical tree views and card grids.
-- **Top Sizes & Age Map** — Rank the largest individual files and identify folders untouched for over a year.
+- **Bubbles & Mind Map** — Packed circular clusters and weighted radial branch trees.
+- **Top Sizes & Age Map** — Rank the largest individual files and scan a 30-year monthly heatmap for stale folders.
 
 ### Beyond SpaceSniffer: Built-In Cleanup Tools
 
@@ -42,15 +42,15 @@ Unlike SpaceSniffer, Scan My Disk includes an entire safe cleanup suite:
 | Feature | Scan My Disk | SpaceSniffer |
 |---|---|---|
 | Windows 11 & High-DPI Support | ✅ Native | ⚠️ Legacy (2016) |
-| Visual Map Modes | **8 Modes** | 1 Mode (Treemap) |
-| Duplicate File Detection | **Yes** (3-Pass Hash) | ❌ None |
-| AppData Leftovers Cleaner | **Yes** | ❌ None |
-| Developer Cache Presets | **Yes** | ❌ None |
-| Safe Recycle Bin Staging | **Yes** (Cleanup Queue) | ❌ Direct delete |
+| Explore Views | **9 Views** | 1 Mode (Treemap) |
+| Duplicate File Detection | **Yes** (SHA-256 Hash) | ❌ None |
+| AppData Leftovers Cleaner | **Yes** (Win32 + MSIX + Backup) | ❌ None |
+| Cleanup Profiles | **Yes** (Dev, Video Editor, General) | ❌ None |
+| Safe Recycle Bin Staging | **Yes** (Hard permanent-delete abort) | ❌ Direct delete |
 | System Resource Monitor | **Yes** (CPU, RAM, Disk) | ❌ None |
-| Price | **$6.99 Lifetime** | Free |
+| Price | **Free to Scan · $6.99 Early Bird (reg. $14.99)** | Free |
 
-[**Get Scan My Disk for Windows ($6.99 Lifetime) →**](/buy)
+[**Unlock Lifetime Cleanup ($6.99 Early Bird, reg. $14.99) →**](/buy)
 
 ---
 
@@ -74,19 +74,19 @@ If your only goal is raw scan speed without duplicate detection or developer cle
 
 ## The Verdict: Best SpaceSniffer Replacement for Windows 11
 
-**[Scan My Disk](/buy)** is the only modern Windows 11 upgrade that gives you **8 visual views**, a **3-Pass Duplicate Finder**, **AppData Leftover Cleanup**, and **Recycle-Bin Cleanup Queue protection** in one 100% offline app for **$6.99 once**.
+**[Scan My Disk](/windows)** is the only modern Windows 11 upgrade that gives you **9 Explore Views** free to scan, a **SHA-256 Duplicate Finder**, **AppData Leftover Cleanup**, and **hard Recycle-Bin-only Cleanup Queue protection** (unlocked once for **$6.99 Early Bird, reg. $14.99**).
 
-[**Get Scan My Disk for Windows ($6.99 Lifetime) →**](/buy)
+[**Get Scan My Disk for Windows →**](/buy)
 
 ---
 
 ## Frequently Asked Questions
 
 ### Does SpaceSniffer work on Windows 11?
-Yes, SpaceSniffer can run on Windows 11, but you may experience scaling issues on 4K monitors and slow scan times on large NVMe drives because it hasn't been updated since 2016. **[Scan My Disk](/buy)** is built natively for 64-bit Windows 10 & 11 with crisp high-DPI dark mode.
+Yes, SpaceSniffer can run on Windows 11, but you may experience scaling issues on 4K monitors and slow scan times on large NVMe drives because it hasn't been updated since 2016. **[Scan My Disk](/windows)** is built natively for 64-bit Windows 10 & 11 with crisp high-DPI dark mode.
 
 ### Is there a modern lightweight disk visualizer for Windows?
-**[Scan My Disk](/buy)** runs lightweight and 100% offline with zero background telemetry or cloud dependencies. For a one-time $6.99 lifetime license, you get 8 interactive views and a built-in duplicate finder.
+**[Scan My Disk](/windows)** runs lightweight and 100% offline with zero background telemetry or cloud dependencies. Download and scan free across all 9 Explore Views and find duplicates; unlock cleanup once for **$6.99 Early Bird (reg. $14.99)**.
 
 ### How do I safely delete files found by disk visualizers?
 Never delete files directly using \`Shift + Delete\`. Use **[Scan My Disk's Cleanup Queue](/buy)**, which routes all deletions safely to the Windows Recycle Bin so you can restore them if needed.

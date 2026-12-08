@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createHash, timingSafeEqual } from "node:crypto";
+import { WINDOWS_INSTALLER_URL } from "@/data/site";
 import { getSql } from "@/lib/db";
 import { recoverCheckoutOrder } from "@/lib/dodo";
 import { logCheckoutFailure } from "@/lib/checkout-diagnostics";
@@ -43,7 +44,7 @@ export const Route = createFileRoute("/api/license/order")({
             left join verified_payments p on p.payment_id=o.payment_id where o.id=${id} and p.status='paid'`;
         }
         let installer: string | null = null;
-        const configured = process.env.LICENSE_INSTALLER_URL;
+        const configured = process.env.LICENSE_INSTALLER_URL?.trim() || WINDOWS_INSTALLER_URL;
         if (configured) {
           const url = new URL(configured);
           if (url.protocol === "https:") installer = url.toString();

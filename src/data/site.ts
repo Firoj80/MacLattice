@@ -1,3 +1,6 @@
+export const WINDOWS_INSTALLER_URL =
+  "https://github.com/Firoj80/MacLattice/releases/download/windows-v0.1.13/ScanMyDisk-Setup-x64.exe";
+
 export const SITE = {
   name: "Scan My Disk",
   /** Canonical brand string for titles, schema, and AI entity matching. */
@@ -8,6 +11,8 @@ export const SITE = {
   lifetimePrice: "$6.99",
   regularPrice: "$14.99",
   earlyBirdLimit: 20,
+  windowsVersion: "0.1.13",
+  windowsInstallerUrl: WINDOWS_INSTALLER_URL,
   /** Windows build is what we sell today. macOS is planned, not shipping. */
   appReady: true,
 } as const;

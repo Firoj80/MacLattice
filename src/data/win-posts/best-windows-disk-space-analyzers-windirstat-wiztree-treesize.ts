@@ -10,7 +10,7 @@ Here is the honest 2026 breakdown of **WinDirStat vs. WizTree vs. TreeSize Free*
 
 ## Quick Verdict (TL;DR)
 
-* **Best Overall Windows Disk Analyzer & Safe Cleaner:** **[ScanMyDisk ($6.99 Lifetime)](/buy)** — 8 interactive views (Treemap, Sunburst, Flame, Bubbles, Age Map), built-in **3-Pass Duplicate Finder**, **App Uninstaller with Leftover Cleanup**, **Snapshot Comparison**, and a **Cleanup Queue** that routes deletions safely to the Recycle Bin (100% offline, zero subscriptions).
+* **Best Overall Windows Disk Analyzer & Safe Cleaner:** **[ScanMyDisk](/windows) (Free to Scan · [$6.99 Early Bird, reg. $14.99](/buy))** — 9 Explore Views (Treemap, Folders, List Outline, Sunburst, Flame, Bubbles, Mind Map, Top Sizes, Age Map), built-in **SHA-256 Duplicate Finder**, **Cleanup Profiles**, **Win32 + MSIX Uninstaller with AppData Backup**, **Snapshot Comparison**, and a **Cleanup Queue** that strictly routes deletions to the Recycle Bin (100% offline, zero subscriptions).
 * **WinDirStat:** Classic GPL open-source treemap, but slow on large drives with an outdated Windows XP-era UI and no cleanup safety net.
 * **WizTree:** Fast raw NTFS Master File Table scanner, but closed-source, paid for commercial PCs, and lacks duplicate finding, snapshots, or safe staging.
 * **TreeSize Free:** Simple folder tree list, but locks duplicate detection, snapshot comparison, and advanced visual charts behind the expensive TreeSize Pro license.
@@ -22,14 +22,14 @@ Here is the honest 2026 breakdown of **WinDirStat vs. WizTree vs. TreeSize Free*
 | Feature | WinDirStat | WizTree | TreeSize Free | **ScanMyDisk** |
 | :--- | :--- | :--- | :--- | :--- |
 | **Scan Speed (1 TB NTFS SSD)** | Moderate (improved in v2.x, still slower than MFT tools) | **Blazing Fast** (2–5 sec via NTFS MFT) | **Fast** (MFT when run as Admin) | **Fast** (native multithreaded Windows scan) |
-| **Visualizations** | 1 (Classic Cushion Treemap) | 1 (Classic Treemap) | Basic (Tree list + simple chart) | **8 Interactive Views** (Treemap, Sunburst, Bar, etc.) |
+| **Visualizations** | 1 (Classic Cushion Treemap) | 1 (Classic Treemap) | Basic (Tree list + simple chart) | **9 Explore Views** (Treemap, Folders, List Outline, Sunburst, Flame, Bubbles, Mind Map, Top Sizes, Age Map) |
 | **Safe Deletion Protection** | Basic (Easy to hit Permanent Delete) | Basic (Easy to hit Permanent Delete) | Basic (Explorer delete) | **Cleanup Queue → Recycle Bin** (Review before deleting) |
 | **Built-in Duplicate Finder** | No | No | Paid Pro Only | **Yes** (Content-Hash matching) |
 | **App Uninstaller + Leftovers** | No | No | No | **Yes** (Sweeps \`AppData\` & \`ProgramData\` leftovers) |
 | **Snapshot Comparison** | No | CSV export only | Paid Pro Only | **Yes** (Compare disk before & after cleanup) |
 | **Portable Version** | Yes | Yes | Yes | Lightweight Windows installer (100% offline) |
 | **Open Source?** | **Yes** (GPL v2) | No (Closed-source) | No (Closed-source) | No (100% Offline, zero telemetry) |
-| **Pricing** | Free | Free (Personal) / Paid (Commercial) | Free (Personal) / Paid Pro | **One-Time Lifetime License** (No subscription) |
+| **Pricing** | Free | Free (Personal) / Paid (Commercial) | Free (Personal) / Paid Pro | **Free to Scan · $6.99 Early Bird (reg. $14.99) Cleanup** |
 
 ---
 
@@ -65,7 +65,7 @@ For two decades, **WinDirStat** has been the default recommendation for Windows 
 * **Utilitarian Win32 UI:** The dense grid and flat treemap work fine for sysadmins, but feel dated compared to modern Windows 11 apps (or macOS tools like DaisyDisk).
 * **Strictly a viewer, not a safe cleaner:** Once WizTree shows you 60 GB of clutter, you're on your own. There is no duplicate finder, no leftover app uninstaller, no before/after snapshot view, and no staged review queue before deleting.
 
-**How to delete safely instead:** When you're clearing sensitive directories like \`C:\\ProgramData\`, \`AppData\\Local\`, or developer caches, speed isn't what saves you from breaking Windows — **safe deletion workflow is.** With **[ScanMyDisk](/windows)**, you can inspect large folders across 8 views, queue files into the **Cleanup Queue**, double-check total space to be reclaimed, and route everything to the Recycle Bin in one controlled pass.
+**How to delete safely instead:** When you're clearing sensitive directories like \`C:\\ProgramData\`, \`AppData\\Local\`, or developer caches, speed isn't what saves you from breaking Windows — **safe deletion workflow is.** With **[ScanMyDisk](/windows)**, you can inspect large folders for free across 9 Explore Views with 5-Tier Delete Guidance, queue files into the **Cleanup Queue**, double-check total space to be reclaimed, and route everything to the Recycle Bin in one controlled pass.
 
 ---
 
@@ -97,18 +97,18 @@ You scan your \`C:\` drive, spot a massive folder inside \`AppData\`, \`ProgramD
 
 ### How to Inspect and Delete Safely with ScanMyDisk
 
-![Scan My Disk Sunburst view and 8 interactive visualizations](/windows-views/sunburst.webp)
+![Scan My Disk Sunburst view and 9 Explore Views](/windows-views/sunburst.webp)
 
-**[ScanMyDisk](/windows)** was built specifically for Windows 10 & 11 users who want **DaisyDisk-level visual clarity** *plus* real cleanup tools — without subscriptions or cloud telemetry:
+**[ScanMyDisk](/windows)** was built specifically for Windows 10 & 11 users who want **DaisyDisk-level visual clarity** *plus* real cleanup safety — without subscriptions or cloud telemetry:
 
-1. **See your drive clearly (8 interactive views):** Switch seamlessly between **Treemap**, **Sunburst** (like DaisyDisk for Windows), and structured list views to pinpoint huge folders in seconds.
-2. **Stage before you delete (Cleanup Queue):** Add files and folders to the **Cleanup Queue** as you browse. Review the full list and total GBs before committing — and every item routes safely to the **Windows Recycle Bin** so nothing is ever lost by mistake.
-3. **Clean uninstalled apps properly:** Use ScanMyDisk’s **App Uninstaller** to remove heavy programs *and* sweep out their hidden leftovers in \`AppData\` and \`ProgramData\`.
-4. **Eliminate exact duplicates:** Run the **Content-Hash Duplicate Finder** to catch byte-for-byte duplicate files that treemap-only tools like WizTree and WinDirStat completely miss.
+1. **See your drive clearly (free across 9 Explore Views):** Switch seamlessly between **Treemap**, **Folders**, **List Outline**, **Sunburst** (like DaisyDisk for Windows), **Flame**, **Bubbles**, **Mind Map**, **Top Sizes**, and **Age Map** (30-year heatmap) to pinpoint huge folders in seconds.
+2. **Stage before you delete (Cleanup Queue):** 5-Tier Delete Guidance flags protected OS folders automatically while every item in **Cleanup Queue** routes strictly to the **Windows Recycle Bin** (permanent deletes are explicitly aborted).
+3. **Clean uninstalled apps properly:** Use ScanMyDisk’s unified **Win32 + MSIX Uninstaller** to remove heavy programs *and* back up or sweep their hidden leftovers in \`AppData\` and \`ProgramData\`.
+4. **Eliminate exact duplicates:** Run the **SHA-256 Duplicate Finder** free to catch byte-for-byte duplicate files that treemap-only tools like WizTree and WinDirStat completely miss.
 5. **Track your progress:** Compare **Disk Snapshots** before and after cleanup to verify exactly what changed on your drive.
-6. **100% Offline & One-Time License:** No accounts, no telemetry, no recurring monthly fees.
+6. **Free to Scan · Early Bird Cleanup Unlock:** Download and inspect everything free; unlock cleanup once for **$6.99 Early Bird (reg. $14.99)** with zero subscriptions.
 
-**[Get ScanMyDisk for Windows 10 & 11 ($6.99 Lifetime) →](/buy)**
+**[Get ScanMyDisk for Windows 10 & 11 ($6.99 Early Bird, reg. $14.99) →](/buy)**
 
 ---
 
@@ -116,28 +116,28 @@ You scan your \`C:\` drive, spot a massive folder inside \`AppData\`, \`ProgramD
 
 Older utilities like WinDirStat, WizTree, and TreeSize Free were designed only to list file sizes—leaving you at risk of accidental permanent deletes, missed duplicate files, and bloated \`AppData\` leftovers.
 
-**[ScanMyDisk](/buy)** gives you everything in one native, 100% offline Windows 10 & 11 app:
-* **8 Interactive Visual Views** (Sunburst, Treemap, Flame, Bubbles, Mind Map, Folders, Top Sizes, Age Map)
-* **Cleanup Queue → Windows Recycle Bin** so nothing is ever lost by mistake
-* **Content-Hash Duplicate Finder** & **Disk Snapshot Comparison**
-* **App Uninstaller + Leftover Sweeper** for \`AppData\` & \`ProgramData\`
-* **One-Time $6.99 Lifetime License** (no recurring subscription)
+**[ScanMyDisk](/windows)** gives you everything in one native, 100% offline Windows 10 & 11 app:
+* **9 Explore Views** (Treemap, Folders, List Outline, Sunburst, Flame, Bubbles, Mind Map, Top Sizes, Age Map) — **Free to Scan Forever**
+* **5-Tier Delete Guidance + Recycle-Bin-Only Queue** so permanent delete is never triggered by mistake
+* **SHA-256 Duplicate Finder**, **Cleanup Profiles**, **Live System Monitor** & **Snapshot Comparison**
+* **Win32 + MSIX Uninstaller + AppData Backup (\`manifest.json\`)**
+* **One-Time $6.99 Early Bird Lifetime License (reg. $14.99)** to unlock cleanup (no subscription)
 
-[**Get ScanMyDisk for Windows · $6.99 →**](/buy)
+[**Unlock Lifetime Cleanup · $6.99 Early Bird (reg. $14.99) →**](/buy)
 
 ---
 
 ## Frequently Asked Questions
 
 ### Is WizTree open source?
-No. WizTree is closed-source freeware for personal use only, while commercial/business users must buy a paid license. It also lacks duplicate detection, snapshot comparisons, and safe cleanup staging compared to **[ScanMyDisk](/buy)**.
+No. WizTree is closed-source freeware for personal use only, while commercial/business users must buy a paid license. It also lacks duplicate detection, snapshot comparisons, and safe cleanup staging compared to **[ScanMyDisk](/windows)**.
 
 ### Is WinDirStat legit and safe?
-WinDirStat is a long-running utility, but be very careful when deleting files inside it—it puts permanent *"Delete (no way to undelete!)"* right beside Recycle Bin delete. For safer cleanup with a staged review queue, use **[ScanMyDisk](/buy)**.
+WinDirStat is a long-running utility, but be very careful when deleting files inside it—it puts permanent *"Delete (no way to undelete!)"* right beside Recycle Bin delete. For safer cleanup with 5-Tier Delete Guidance and a Recycle-Bin-only queue, use **[ScanMyDisk](/windows)**.
 
 ### Which disk space analyzer is best for Windows 11 in 2026?
-If you want a modern, high-DPI Windows 11 disk space analyzer with 8 interactive visualizations (including Sunburst and Treemap), built-in duplicate finding, app leftover removal, and a Recycle-Bin Cleanup Queue, **[ScanMyDisk](/buy)** is the best all-in-one choice for a **$6.99 one-time lifetime license**.
+If you want a modern, high-DPI Windows 11 disk space analyzer that is free to scan across 9 Explore Views (including Sunburst, Treemap, and List Outline), with built-in SHA-256 duplicate finding, Cleanup Profiles, and a Recycle-Bin-only Cleanup Queue, **[ScanMyDisk](/windows)** is the best all-in-one choice (optional **$6.99 Early Bird, reg. $14.99** lifetime cleanup unlock).
 
 ### What is the best WinDirStat alternative with a modern Windows 11 GUI?
-**[ScanMyDisk](/buy)** brings DaisyDisk-style Sunburst rings and 7 additional interactive visual views to Windows 10 & 11, paired with built-in duplicate hashing and safe Recycle-Bin cleanup staging.
+**[ScanMyDisk](/windows)** brings DaisyDisk-style Sunburst rings and 8 additional Explore Views to Windows 10 & 11, paired with free SHA-256 duplicate discovery and Recycle-Bin-only cleanup safety.
 `;

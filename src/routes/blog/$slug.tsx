@@ -8,7 +8,7 @@ import { MarkdownBody } from "@/components/markdown-body";
 import { SiteShell } from "@/components/site-shell";
 import { blogSeoDescription, blogSeoTitle } from "@/data/blog-seo";
 import { getPost, isMacStorageGuide, relatedPosts } from "@/data/blog";
-import { SITE } from "@/data/site";
+import { SITE, WINDOWS_INSTALLER_URL } from "@/data/site";
 import { BUY_HREF } from "@/lib/buy";
 import { blogPostingJsonLd, extractFaqsFromMarkdown, faqJsonLd, ogImage, pageHead, softwareJsonLd } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
@@ -129,30 +129,31 @@ function BlogPostPage() {
             <div className="mb-8 flex flex-col justify-between gap-4 rounded-2xl border border-primary/25 bg-card p-4 sm:flex-row sm:items-center sm:px-5">
               <div className="text-sm leading-snug">
                 <p className="font-semibold text-fg">
-                  See what’s eating your C: drive in seconds
+                  See what’s eating your C: drive in seconds — Free to Scan
                 </p>
                 <p className="mt-0.5 text-muted">
-                  {SITE.brand} gives you 8 visual maps, duplicate finder &amp; Recycle-Bin safe cleanup.
+                  {SITE.brand} gives you 9 Explore Views, SHA-256 duplicates &amp; Cleanup Profiles free. Early Bird cleanup unlock: {price.lifetimePrice} (reg. <s>{price.regularPrice}</s>).
                 </p>
               </div>
               <div className="flex shrink-0 flex-wrap items-center gap-2.5">
                 <a
+                  href={WINDOWS_INSTALLER_URL}
+                  download="ScanMyDisk-Setup-x64.exe"
+                  data-ml-goal="download_installer"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-primary-fg transition-all hover:brightness-110"
+                >
+                  <Download className="size-3.5 shrink-0" />
+                  <span>Download Free</span>
+                </a>
+                <a
                   href={BUY_HREF}
                   data-ml-goal="initiate_checkout"
                   data-ml-goal-plan="pro"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-semibold text-primary-fg transition-all hover:brightness-110"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-bg px-3.5 py-2 text-xs font-medium whitespace-nowrap text-fg transition-colors hover:border-primary/40"
                 >
-                  <span>Buy · {price.lifetimePrice}</span>
-                  <ArrowRight className="size-3.5" />
+                  <span>Unlock · {price.lifetimePrice} Early Bird</span>
+                  <ArrowRight className="size-3.5 shrink-0 text-primary" />
                 </a>
-                <Link
-                  to="/license"
-                  data-ml-goal="click_download_nav"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-bg px-3.5 py-2 text-xs font-medium text-fg transition-colors hover:border-primary/40"
-                >
-                  <Download className="size-3.5 text-primary" />
-                  <span>Download</span>
-                </Link>
               </div>
             </div>
           )}
@@ -161,7 +162,7 @@ function BlogPostPage() {
           <MarkdownBody markdown={post.body} />
         </div>
 
-        <BlogCta />
+        <BlogCta isMac={isMacStorageGuide(post.slug)} />
 
         <section className="mt-12 border-t border-border pt-8">
           <h2 className="font-display mb-4 text-xl font-medium text-fg">Continue Reading</h2>

@@ -14,37 +14,38 @@ WinDirStat is free, open-source, and genuinely useful—nobody is saying otherwi
 
 ## Best WinDirStat Alternatives for Windows 11 in 2026
 
-### 1. [Scan My Disk](/) — Best All-in-One Alternative ($6.99 Lifetime)
+### 1. [Scan My Disk](/) — Best All-in-One Alternative (Free to Scan · $6.99 Early Bird, reg. $14.99 Cleanup)
 
 ![Treemap view of a Windows scan in Scan My Disk](/windows-views/treemap.webp)
 
-[Scan My Disk](/) is the closest thing to a modern redesign of WinDirStat. It scans the NTFS volume with a parallel directory walker, produces results in seconds, and then lets you switch between **8 interactive view modes** without re-scanning:
+[Scan My Disk](/) is a modern redesign of WinDirStat that is **free to download and scan** across **9 Explore Views** without re-scanning:
 
-- **Treemap** — the classic WinDirStat-style rectangle grid, now interactive
+- **Treemap** — interactive cushion rectangle grid with 5-Tier Delete Guidance
+- **Folders** — visual card grid sorted by size; fast drill-down
+- **List Outline** — expandable virtualized tree list with parent-share progress bars
 - **Sunburst** — concentric rings that make nested folder hierarchies obvious
-- **Flame chart** — horizontal icicle chart for tracing deep paths
-- **Bubbles** — a packed-circle layout that highlights outlier folders
-- **Mind Map** — a weighted branching tree starting from the drive root
-- **Folders** — a card grid sorted by size; the fastest way to drill down
-- **Top Sizes** — a flat ranked list of the largest individual files
-- **Age Map** — groups files by last-modified year so you can delete the 2019 project folders you forgot about
+- **Flame** — horizontal icicle chart for tracing deep paths
+- **Bubbles** — packed-circle layout that highlights outlier folders
+- **Mind Map** — weighted branching tree starting from the drive root
+- **Top Sizes** — ranked list of the 200 largest files or folders
+- **Age Map** — 7 modification-age buckets plus a 30-year monthly heatmap for stale files
 
 Beyond visualization, Scan My Disk includes everything WinDirStat lacks:
 
 | Capability | Scan My Disk | WinDirStat |
 |---|---|---|
-| View modes | **8** (Treemap, Sunburst, Flame, Bubbles, Mind Map, Folders, Top Sizes, Age Map) | 1 (Treemap only) |
-| 3-Pass duplicate content hashing | ✅ | ❌ |
-| Cleanup Queue (stage before delete) | ✅ | ❌ |
-| App uninstaller + AppData leftover cleaner | ✅ | ❌ |
-| Developer presets (node_modules, Gradle, Docker VHDX) | ✅ | ❌ |
+| View modes | **9 Explore Views** (Treemap, Folders, List Outline, Sunburst, Flame, Bubbles, Mind Map, Top Sizes, Age Map) | 1 (Treemap only) |
+| 3-Pass duplicate content hashing | ✅ (SHA-256) | ❌ |
+| Cleanup Queue (stage before delete) | ✅ (Recycle-Bin-only abort) | ❌ |
+| App uninstaller + AppData leftover cleaner | ✅ (Win32 + MSIX + Backup) | ❌ |
+| Cleanup Profiles (Dev, Video Editor, General) | ✅ | ❌ |
 | Scan snapshots (before/after diff) | ✅ | ❌ |
 | Live system resource monitor | ✅ | ❌ |
-| Price | **$6.99 one-time** | Free |
+| Price | **Free to Scan · $6.99 Early Bird (reg. $14.99)** | Free |
 | Windows 10 & 11 (64-bit) | ✅ | ✅ |
 | Offline / no telemetry | ✅ | ✅ |
 
-**Who it's for:** Anyone who wants to replace WinDirStat with a faster, more visual, cleanup-ready tool that handles duplicates and developer caches—and is happy to pay a one-time $6.99 for it.
+**Who it's for:** Anyone who wants to replace WinDirStat with a modern, 9-view analyzer that scans free, finds duplicates and developer caches, and offers a one-time **$6.99 Early Bird (reg. $14.99)** upgrade for one-click safe cleanup execution.
 
 [Get Scan My Disk →](/buy)
 
@@ -57,7 +58,7 @@ Beyond visualization, Scan My Disk includes everything WinDirStat lacks:
 - **Strengths**: MFT-based speed, basic treemap and bar chart.
 - **Limitations**: Only two visual modes (tree list + rectangular treemap) and a dated Win32 interface. No duplicate content hasher, no staged cleanup queue, no app leftover uninstaller, and no developer cache presets. Free for personal use only—commercial PCs require a paid license.
 
-**Why Scan My Disk is better for cleanup:** Seeing file sizes is only half the task—when deleting sensitive folders, you want 8 visual maps, duplicate hashing, and a Recycle-Bin Cleanup Queue. **[Get Scan My Disk for Windows · $6.99 →](/buy)**
+**Why Scan My Disk is better for cleanup:** Seeing file sizes is only half the task—when deleting sensitive folders, you want 9 Explore Views, 5-Tier Delete Guidance, duplicate hashing, and a Recycle-Bin-only Cleanup Queue. **[Scan My Disk · Free to Scan · $6.99 Early Bird →](/buy)**
 
 ---
 
@@ -68,7 +69,7 @@ Beyond visualization, Scan My Disk includes everything WinDirStat lacks:
 - **Strengths**: Simple folder-size list.
 - **Limitations**: Duplicate detection, snapshot comparison, and advanced charting are locked behind expensive paid Personal or Professional tiers (€29.95+/year), while the free edition omits visual maps altogether.
 
-**Why Scan My Disk is better for cleanup:** You get interactive Sunburst/Treemap views, Content-Hash Duplicate Finding, and Snapshot Comparison included in a single **$6.99 lifetime** license. **[Get Scan My Disk for Windows · $6.99 →](/buy)**
+**Why Scan My Disk is better for cleanup:** You get 9 Explore Views, Content-Hash Duplicate Finding, and Snapshot Comparison included free to scan—and safe cleanup unlock in a single **$6.99 Early Bird (reg. $14.99)** lifetime license. **[Get Scan My Disk for Windows · $6.99 Early Bird →](/buy)**
 
 ---
 
@@ -85,12 +86,12 @@ Beyond visualization, Scan My Disk includes everything WinDirStat lacks:
 
 | Feature Needed | Recommended Windows Analyzer |
 |---|---|
-| Modern Windows 11 UI with **8 interactive visual views** (Sunburst, Treemap, Flame, Age Map) | **[Scan My Disk · $6.99 Lifetime](/buy)** |
-| **3-Pass Duplicate Finder** (CRC32 → MD5 → SHA-256) built in | **[Scan My Disk · $6.99 Lifetime](/buy)** |
-| **App Uninstaller + Leftover Cleaner** (\`AppData\` & \`ProgramData\`) | **[Scan My Disk · $6.99 Lifetime](/buy)** |
-| **Cleanup Queue** with safe Windows Recycle Bin staging | **[Scan My Disk · $6.99 Lifetime](/buy)** |
+| Modern Windows 11 UI with **9 Explore Views** (Treemap, Folders, List Outline, Sunburst, Flame, Age Map, etc.) | **[Scan My Disk · Free to Scan](/windows)** |
+| **SHA-256 Duplicate Finder** built in (Free to discover) | **[Scan My Disk · $6.99 Early Bird Cleanup](/buy)** |
+| **Win32 + MSIX Uninstaller + AppData Backup** (\`AppData\` & \`ProgramData\`) | **[Scan My Disk · $6.99 Early Bird Cleanup](/buy)** |
+| **Cleanup Queue** with hard Windows Recycle Bin safety | **[Scan My Disk · $6.99 Early Bird Cleanup](/buy)** |
 
-[**Get Scan My Disk for Windows ($6.99 Lifetime) →**](/buy)
+[**Unlock Lifetime Cleanup · $6.99 Early Bird (reg. $14.99) →**](/buy)
 
 ## Can WinDirStat Scan Network Drives on Windows 11?
 
@@ -98,17 +99,17 @@ Yes—WinDirStat can scan mapped network drives (Z:\\, etc.), but it uses the sa
 
 ## Is WinDirStat Still Worth Installing in 2026?
 
-While WinDirStat works for basic size checks, its 2000s-era UI puts permanent delete right next to Recycle Bin delete and offers no duplicate detection or app leftover cleaning. For a modern, 100% offline Windows 11 disk space analyzer built with safety first, **[Scan My Disk](/buy)** replaces WinDirStat and adds 7 extra visualizations plus safe cleanup tools for a one-time **$6.99**.
+While WinDirStat works for basic size checks, its 2000s-era UI puts permanent delete right next to Recycle Bin delete and offers no duplicate detection or app leftover cleaning. For a modern, 100% offline Windows 11 disk space analyzer built with safety first, **[Scan My Disk](/windows)** replaces WinDirStat free for scanning across 9 Explore Views and unlocks safe cleanup tools for a one-time **$6.99 Early Bird (reg. $14.99)**.
 
 ## Frequently Asked Questions
 
 ### Does Scan My Disk replace WinDirStat on Windows 11?
 
-Yes. **[Scan My Disk](/buy)** runs natively on Windows 10 and Windows 11 (64-bit), handles everything WinDirStat does, and adds 7 extra view modes, a 3-pass duplicate finder, a Recycle-Bin cleanup queue, and developer cache presets. The [license costs $6.99 once](/buy)—no subscription.
+Yes. **[Scan My Disk](/windows)** runs natively on Windows 10 and Windows 11 (64-bit), is free to download and scan across all 9 Explore Views, handles everything WinDirStat does, and adds 8 additional view modes, SHA-256 duplicate discovery, a Recycle-Bin-only cleanup queue, and developer/video Cleanup Profiles. The optional cleanup [license costs $6.99 Early Bird (reg. $14.99)](/buy)—no subscription.
 
 ### Is there a modern WinDirStat alternative with duplicate detection?
 
-Yes—**[Scan My Disk](/buy)** combines fast visual disk mapping (8 interactive views) with a built-in 3-pass content-hashing duplicate finder and safe Recycle-Bin Cleanup Queue for a single **$6.99** one-time payment. Older tools like WinDirStat and WizTree lack built-in content-hash duplicate detection.
+Yes—**[Scan My Disk](/windows)** combines fast visual disk mapping (9 Explore Views, free to scan) with built-in SHA-256 duplicate discovery and a hard Recycle-Bin-only Cleanup Queue (unlocked for a single **$6.99 Early Bird, reg. $14.99** one-time payment). Older tools like WinDirStat and WizTree lack built-in content-hash duplicate detection.
 
 ### Does WinDirStat work on Windows 11?
 

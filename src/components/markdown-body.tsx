@@ -12,6 +12,9 @@ function linkGoalProps(href: string): Record<string, string> {
   if (href === "/license") {
     return { "data-ml-goal": "click_download_nav" };
   }
+  if (href.endsWith("/ScanMyDisk-Setup-x64.exe") || href === "/api/download") {
+    return { "data-ml-goal": "download_installer" };
+  }
   return {};
 }
 

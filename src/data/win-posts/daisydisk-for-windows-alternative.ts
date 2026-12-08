@@ -28,16 +28,17 @@ Most legacy Windows tools (like WinDirStat or TreeSize) offer none of this—the
 ### 1. True Sunburst Visualization on Windows
 Scan My Disk includes a full **interactive Sunburst view** identical in concept to DaisyDisk. Concentric rings display your drive from the root directory outward. Hovering over any sector shows the exact folder path, size, and file count. Clicking navigates inward, and clicking the center ring steps backward.
 
-### 2. Seven Additional Map Modes
-While DaisyDisk only offers a sunburst view, Scan My Disk lets you toggle between **8 distinct visual modes** on the exact same scan:
+### 2. Eight Additional Map Modes (9 Explore Views Total)
+While DaisyDisk only offers a sunburst view, Scan My Disk lets you toggle free between **9 Explore Views** on the exact same scan:
 - **Sunburst** (DaisyDisk-style radial map)
-- **Treemap** (WinDirStat-style cushion blocks)
+- **Treemap** (WinDirStat-style interactive blocks)
+- **Folders** (visual size-sorted card grid)
+- **List Outline** (expandable hierarchy tree with parent-share bars)
 - **Flame Chart** (horizontal icicle hierarchy)
 - **Bubbles** (packed cluster map for outlier folders)
 - **Mind Map** (weighted tree diagram)
-- **Folders** (visual size-sorted card grid)
-- **Top Sizes** (flat ranked list of the largest single files)
-- **Age Map** (files grouped by last-modified year)
+- **Top Sizes** (ranked list of the 200 largest individual files)
+- **Age Map** (7 age buckets plus a 30-year monthly heatmap)
 
 ### 3. Built-In 3-Pass Duplicate Finder
 DaisyDisk requires a separate app (like Gemini) to find duplicate files. Scan My Disk includes a **3-pass cryptographic duplicate finder** (CRC32 → MD5 → SHA-256) built directly into the app, saving you from purchasing a second utility.
@@ -53,14 +54,14 @@ Just like DaisyDisk's collector drawer, Scan My Disk stages all files in a **Cle
 |---|---|---|---|
 | Platform | macOS only | **Windows 10 & 11** | Windows |
 | Radial Sunburst View | ✅ Yes | **✅ Yes** | ❌ No |
-| Additional Visual Modes | ❌ 1 mode | **✅ 8 modes** | ❌ 1 mode |
-| Duplicate Content Hashing | ❌ No | **✅ Yes (3-Pass)** | ❌ No |
-| AppData / Junk Leftovers | ❌ No | **✅ Yes** | ❌ No |
-| Developer Presets (\`node_modules\`, etc.) | ❌ No | **✅ Yes** | ❌ No |
-| Cleanup Staging Queue | ✅ Yes | **✅ Yes** | ❌ No |
-| License Price | \$9.99 | **\$6.99 Lifetime** | Free |
+| Additional Visual Modes | ❌ 1 mode | **✅ 9 Explore Views** | ❌ 1 mode |
+| Duplicate Content Hashing | ❌ No | **✅ Yes (SHA-256)** | ❌ No |
+| AppData / Junk Leftovers | ❌ No | **✅ Yes (Win32 + MSIX + Backup)** | ❌ No |
+| Cleanup Profiles (Dev, Video, General) | ❌ No | **✅ Yes** | ❌ No |
+| Cleanup Staging Queue | ✅ Yes | **✅ Yes (Hard Recycle Abort)** | ❌ No |
+| License Price | \$9.99 | **Free to Scan · \$6.99 Early Bird (reg. \$14.99)** | Free |
 
-[**Get Scan My Disk for Windows ($6.99 Lifetime) →**](/buy)
+[**Get Scan My Disk for Windows ($6.99 Early Bird, reg. $14.99) →**](/buy)
 
 ---
 
@@ -70,7 +71,7 @@ Just like DaisyDisk's collector drawer, Scan My Disk stages all files in a **Cle
 No. DaisyDisk relies heavily on native macOS AppKit and Metal rendering frameworks. It cannot be run on Windows via emulators or compatibility layers.
 
 ### Is Scan My Disk a subscription?
-No. Scan My Disk costs a **one-time $6.99 payment** for a lifetime license with free updates and a 15-day money-back guarantee.
+No. Scan My Disk is **free to download and scan** across all 9 views, and unlocking cleanup execution costs a **one-time $6.99 Early Bird (reg. $14.99)** lifetime payment with free updates and a 15-day money-back guarantee.
 
 ### Does Scan My Disk work on Windows 11?
 Yes. Scan My Disk is built natively for 64-bit Windows 10 and Windows 11 with dark mode and high-DPI monitor support.

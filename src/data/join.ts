@@ -2,65 +2,75 @@ import { PLATFORM_FAQ } from "@/data/site";
 
 export const JOIN_VIEWS = [
   {
+    name: "Treemap",
+    body: "See nested files and folders as rectangles sized by allocated disk usage. Select any block to inspect risk guidance.",
+    image: "/windows-views/treemap.webp?v=0.1.13",
+    thumbnail: "/windows-views/thumb-treemap.webp?v=0.1.13",
+  },
+  {
     name: "Folders",
     body: "Browse folder cards with their sizes and item counts, then open a folder to explore deeper.",
-    image: "/windows-views/folders.webp?v=0.1.12",
-    thumbnail: "/windows-views/thumb-folders.webp?v=0.1.12",
+    image: "/windows-views/folders.webp?v=0.1.13",
+    thumbnail: "/windows-views/thumb-folders.webp?v=0.1.13",
+  },
+  {
+    name: "List Outline",
+    body: "Expandable virtualized tree list with inline parent-share bars, percentages, and allocated bytes.",
+    image: "/windows-views/list.webp?v=0.1.13",
+    thumbnail: "/windows-views/thumb-list.webp?v=0.1.13",
   },
   {
     name: "Sunburst",
     body: "Rings radiating from the scan root so nested weight is obvious at a glance.",
-    image: "/windows-views/sunburst.webp?v=0.1.12",
-    thumbnail: "/windows-views/thumb-sunburst.webp?v=0.1.12",
+    image: "/windows-views/sunburst.webp?v=0.1.13",
+    thumbnail: "/windows-views/thumb-sunburst.webp?v=0.1.13",
   },
   {
     name: "Flame",
     body: "Follow stacked folder levels, with wider blocks showing where more disk space is used.",
-    image: "/windows-views/flame.webp?v=0.1.12",
-    thumbnail: "/windows-views/thumb-flame.webp?v=0.1.12",
+    image: "/windows-views/flame.webp?v=0.1.13",
+    thumbnail: "/windows-views/thumb-flame.webp?v=0.1.13",
   },
   {
     name: "Bubbles",
     body: "Compare relative sizes with nested circles. Large circles make the biggest items stand out.",
-    image: "/windows-views/bubbles.webp?v=0.1.12",
-    thumbnail: "/windows-views/thumb-bubbles.webp?v=0.1.12",
+    image: "/windows-views/bubbles.webp?v=0.1.13",
+    thumbnail: "/windows-views/thumb-bubbles.webp?v=0.1.13",
   },
   {
     name: "Mind Map",
     body: "Follow branches from your scan root, with dots and links showing relative storage weight.",
-    image: "/windows-views/mind-map.webp?v=0.1.12",
-    thumbnail: "/windows-views/thumb-mind-map.webp?v=0.1.12",
+    image: "/windows-views/mind-map.webp?v=0.1.13",
+    thumbnail: "/windows-views/thumb-mind-map.webp?v=0.1.13",
   },
   {
     name: "Top Sizes",
     body: "The biggest items, ranked. Skip the hunt and start with the worst offenders.",
-    image: "/windows-views/top-sizes.webp?v=0.1.12",
-    thumbnail: "/windows-views/thumb-top-sizes.webp?v=0.1.12",
+    image: "/windows-views/top-sizes.webp?v=0.1.13",
+    thumbnail: "/windows-views/thumb-top-sizes.webp?v=0.1.13",
   },
   {
     name: "Age Map",
-    body: "Group storage by last-modified date and review large, older files. Age reflects modification, not last access.",
-    image: "/windows-views/age-map.webp?v=0.1.12",
-    thumbnail: "/windows-views/thumb-age-map.webp?v=0.1.12",
-  },
-  {
-    name: "Treemap",
-    body: "See nested files and folders as rectangles sized by disk usage. Select a block to inspect it.",
-    image: "/windows-views/treemap.webp?v=0.1.12",
-    thumbnail: "/windows-views/thumb-treemap.webp?v=0.1.12",
+    body: "7 modification-age buckets plus a 30-year monthly heatmap to surface large, untouched files safely.",
+    image: "/windows-views/age-map.webp?v=0.1.13",
+    thumbnail: "/windows-views/thumb-age-map.webp?v=0.1.13",
   },
 ] as const;
 
 export const JOIN_TOOLKIT = [
   {
-    name: "Complete app uninstaller",
-    body: "Every app listed with its true footprint — the program plus caches, settings, and logs. Uninstall the whole set, not just the shortcut.",
-    image: "/windows-features/applications.webp?v=0.1.12",
+    name: "Unified Win32 + MSIX Uninstaller",
+    body: "Browse desktop and Microsoft Store packages with measured footprints, optional AppData backup (manifest.json), and leftover review.",
+    image: "/windows-features/applications.webp?v=0.1.13",
   },
   {
-    name: "Leftover cleanup",
-    body: "Find orphaned Application Support, containers, and preference files from apps you deleted years ago. Reclaim that space in one review.",
-    image: "/join-presets.webp?v=0.1.12",
+    name: "Cleanup Profiles",
+    body: "Built-in Developer, Video Editor, and General Maintenance presets plus Custom Profiles across 9 selectable cache and media targets.",
+    image: "/windows-features/profiles.webp?v=0.1.13",
+  },
+  {
+    name: "5-Tier Delete Guidance",
+    body: "Automatically classifies every item (UsuallySafe, ReviewFirst, PersonalData, Protected) and hooks Windows IFileOperation to abort permanent deletes.",
   },
   {
     name: "Intelligent search",
@@ -76,16 +86,16 @@ export const JOIN_TOOLKIT = [
     body: "Age Map splits bytes by last-modified date and stages large files you have not opened in over a year — one click to review.",
   },
   {
-    name: "Staged cleanup queue",
-    body: "Nothing leaves without you. Items go to a review list first. System-critical paths stay excluded. Scan My Disk never deletes in the background.",
+    name: "Cloud-safe OneDrive scanning",
+    body: "Skips Offline cloud placeholders and ReparsePoint junctions so OneDrive Files On-Demand are never downloaded during scans.",
   },
   {
-    name: "File inspector",
-    body: "Size on disk vs logical size, APFS compression savings, file and folder counts, share of the parent, created and modified dates, and the largest things inside.",
+    name: "Staged Recycle-Bin Queue",
+    body: "Nothing leaves silently. Items enter a review queue with Windows Recycle-Bin-only enforcement, plus opt-in idle & AC-power scheduled cleanup.",
   },
   {
-    name: "External and network volumes",
-    body: "Scan a full drive, a user folder, an external disk, or a mounted network share. Same map, same cleanup tools.",
+    name: "Non-destructive image optimization",
+    body: "Side-by-side JPEG (75/85/92) and lossless PNG preview that preserves EXIF metadata and saves smaller copies without touching originals.",
   },
   {
     name: "Real-time monitoring",
@@ -136,16 +146,16 @@ export const JOIN_SIGNATURE = [
   },
   {
     id: "presets",
-    kicker: "03 — Cleanup Presets",
+    kicker: "03 — Cleanup Profiles",
     title: "Pick a profile. Review. Clean.",
-    body: "Ready-made cleanup profiles so you are not hunting files one by one. Choose Safe, Developer, Cache, or Large Junk, then walk the suggested set before anything is removed.",
+    body: "Persistent Cleanup Profiles for Developer caches, Video Editor scratch files, and General Maintenance—plus Custom Profiles across 9 target categories.",
     points: [
-      "Safe Cleanup — conservative junk with almost no risk.",
-      "Developer Cleanup — node_modules, build caches, and other project leftovers.",
-      "Cache Cleanup and Large Junk Cleanup for the heavy, obvious waste.",
+      "Developer Profile — node_modules, bin/obj build artifacts, .gradle, and .npm/.nuget/.cargo/pip/pnpm caches.",
+      "Video Editor Profile — DaVinci Resolve CacheClip/Optimized Media/ProxyMedia and Premiere Pro Media Cache/Render Files.",
+      "General Maintenance & Custom Profiles — filter by age and size, then stage safe items in 1 click.",
     ],
-    image: "/join-presets.webp?v=0.1.12",
-    imageAlt: "Scan My Disk cleanup presets: Safe, Developer, Cache, Large Junk",
+    image: "/windows-features/profiles.webp?v=0.1.13",
+    imageAlt: "Scan My Disk Cleanup Profiles showing Developer, Video Editor, General Maintenance and Custom Profiles",
   },
 ] as const;
 
@@ -156,8 +166,12 @@ export const JOIN_FAQ = [
     a: `It scans a drive or folder and maps every byte, then gives you ${JOIN_VIEWS.length} ways to look at the result — ${JOIN_VIEWS.map((view) => view.name.toLowerCase()).slice(0, -1).join(", ")} and ${JOIN_VIEWS[JOIN_VIEWS.length - 1]?.name.toLowerCase()}. From there you can find duplicates, compare saved scans, run a cleanup preset, uninstall leftovers, or stage files for review.`,
   },
   {
+    q: "Is Scan My Disk free to use?",
+    a: "Yes. Downloading and scanning are 100% free forever — explore all 9 visual views, 5-Tier Delete Guidance, SHA-256 duplicate discovery, Cleanup Profiles previews, Storage Snapshots, Live Monitor, and Image Optimization at no cost. A one-time lifetime license ($6.99 Early Bird for the first 20 licenses, reg. $14.99) unlocks executing cleanups.",
+  },
+  {
     q: "Do I need an account?",
-    a: "No. Buy a lifetime licence and the key shows on the next screen. Install the Windows app and paste the key on first launch.",
+    a: "No. Free scanning works immediately with zero sign-up. When you upgrade to unlock cleanup, the licence key shows on the next screen—paste it once in Scan My Disk.",
   },
   {
     q: "How many PCs can I use?",

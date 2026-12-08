@@ -5,10 +5,10 @@ That is the problem Scan My Disk is built for. It scans a drive, draws every fol
 
 Here is what I will cover:
 
-- How the scan and the eight views work
-- Duplicate detection, snapshots, and the app uninstaller
-- The cleanup queue, which is the part I care about most
-- Price, privacy, and who should skip it
+- How the free scan and the 9 Explore Views work (including OneDrive cloud-safe skipping)
+- Duplicate detection, snapshots, Cleanup Profiles, and the Win32 + MSIX uninstaller
+- 5-Tier Delete Guidance and the Recycle-Bin-only Cleanup Queue
+- Free vs. Lifetime licensing, privacy, and who should use (or skip) it
 
 Let's get into it.
 
@@ -22,17 +22,19 @@ What I do like is that the app admits what it could not read. The scan header sa
 
 ![Scan My Disk scanning C:\\Windows\\system32, with 14,979 files drawn as a treemap](/windows-views/treemap.webp)
 
-## 2. Eight views of the same scan
+## 2. Nine Explore Views of the same free scan
 
-One scan gives you eight ways to look at the result. They are Treemap, Folders, Sunburst, Flame, Bubbles, Mind Map, Top Sizes, and Age Map.
+One scan gives you **9 Explore Views**. They are **Treemap**, **Folders**, **List Outline**, **Sunburst**, **Flame**, **Bubbles**, **Mind Map**, **Top Sizes**, and **Age Map**.
 
-Treemap is the one most people will live in. Every file and folder is a rectangle sized by disk usage, so the big blocks are obviously the problem. In my system32 scan, DriverStore was the largest block by a wide margin.
+Treemap is the one most people will live in. Every file and folder is a rectangle sized by disk usage, so the big blocks are obviously the problem. In my system32 scan, DriverStore was the largest block by a wide margin. Also worth knowing: scans skip \`Offline\` OneDrive cloud placeholders and \`ReparsePoint\` junctions automatically, so scanning never downloads cloud-only files onto your SSD.
 
 ![Treemap view of C:\\Windows\\system32 in Scan My Disk](/windows-views/treemap.webp)
 
-Folders is the plainest view. It shows cards with sizes and item counts. DriverStore was 1.52 GB across 2,556 files, and winevt was 255 MB.
+**Folders** and **List Outline** cover classic structured browsing: Folders shows cards with sizes and item counts (DriverStore at 1.52 GB, winevt at 255 MB), while List Outline gives you an expandable tree list with inline parent-share progress bars and allocated byte totals.
 
 ![Folders view showing DriverStore at 1.52 GB and winevt at 255 MB](/windows-views/folders.webp)
+
+![List Outline view with expandable hierarchy bars and 5-Tier Delete Guidance](/windows-views/list.webp)
 
 Flame stacks folder levels, so you can see that DriverStore and FileRepository are both 1.52 GB. That tells you one is inside the other, which a treemap does not make as obvious.
 
@@ -58,7 +60,7 @@ A small detail I appreciate: the page notes that sizes are allocated bytes, and 
 
 ## 4. Age Map: how old are these bytes?
 
-Age Map groups storage by last-modified date. For system32 it showed 324 MB (117 files) changed in the last 7 days, and 2.01 GB (7,793 files) not touched in over two years.
+Age Map groups storage by last-modified date across 7 age buckets and a **30-year monthly heatmap**. For system32 it showed 324 MB (117 files) changed in the last 7 days, and 2.01 GB (7,793 files) not touched in over two years.
 
 On a user folder, this view is how you find the large, old files you forgot about. One caveat, and the app says it too: age here means last modified, not last opened. A file you open every week but never edit will still look old.
 
@@ -78,7 +80,7 @@ Matching is content-based and runs on your PC.
 
 The Applications tab lists installed programs with their reported size. On the test machine, Microsoft OneDrive was at 615 MB and Git at 352 MB.
 
-Select an app and you can uninstall it. The app lets you back up selected app data, or send leftovers to the Recycle Bin, after the uninstall finishes. It also lists "user data candidates", which are folders whose names match the app. The wording there is careful: these are suspected app data, not proof of ownership or junk, so you review each path before staging it. I like that it does not pretend to be certain.
+Select a Win32 or MSIX app and you can uninstall it. The app lets you create an NTFS-verified AppData backup (complete with a \`manifest.json\` inventory), or stage checked leftovers for the Recycle Bin after the uninstall finishes. It also lists "user data candidates", which are folders whose names match the app. The wording there is careful: these are suspected app data, not proof of ownership or junk, so you review each path before staging it. I like that it does not pretend to be certain.
 
 ![Applications tab with Microsoft OneDrive selected and an Uninstall button](/windows-features/applications.webp)
 
@@ -96,17 +98,18 @@ The Monitor tab shows live CPU, memory, network speed, and free space on the sys
 
 ![Monitor tab with CPU, memory, network, free space, and a process list](/windows-features/monitor.webp)
 
-## The cleanup queue
+## 5-Tier Delete Guidance, Cleanup Profiles & the Cleanup Queue
 
-Everything above feeds into one place. Click Add to Cleanup, or Stage on a row, and the item goes into the Cleanup Queue, which is a counter in the top right of the window.
+Everything above feeds into one place. Click **Add to Cleanup**, **Stage** on a row, or run a **Cleanup Profile** (**Developer** for \`node_modules\`/bin/obj/\`.gradle\`/package caches, **Video Editor** for DaVinci Resolve/Premiere scratch caches, **General Maintenance**, or **Custom Profiles**) and items go into the Cleanup Queue counter in the top right.
 
-Nothing is deleted until you open the queue, review it, and confirm. Deleted items go to the Recycle Bin. Cleanup presets are there for common cases, and the site lists the usual space hogs they target: build caches, Docker disk images, node_modules folders, and old installer leftovers.
+Before you stage anything, Scan My Disk's **5-Tier Delete Guidance** grades paths automatically (\`UsuallySafe\`, \`ReviewFirst\`, \`PersonalData\`, \`Protected\`, \`Unknown\`), blocking critical OS folders outright. Nothing is deleted until you review and confirm, and Windows \`IFileOperation\` \`PreDeleteItem\` is hooked so permanent deletion is explicitly aborted—every cleanup routes strictly to the Windows Recycle Bin. Plus, you can optionally enable **Scheduled Automatic Background Cleanup** (idle-only, AC-power-only via Windows Task Scheduler, automatically skipping active Chrome, Edge, or Firefox sessions) and **Non-Destructive JPEG/PNG Image Optimization** (retaining EXIF metadata and originals).
 
 I built it this way because the scariest thing a disk tool can do is delete something you needed. Making you look first is slower by a few clicks. I think it is worth it.
 
 ## Price, privacy, and limits
 
-- Price: $6.99 for a lifetime licence, no subscription, no account
+- **Free to Download & Scan:** $0 forever for Full PC / Home / Folder scans, all 9 Explore Views, 5-Tier Delete Guidance, SHA-256 Duplicate discovery, Cleanup Profiles preview, Applications inspection, Snapshots, Monitor, and Image Optimization
+- **Lifetime License (unlocks cleanup execution):** **$6.99 Early Bird** for the first 20 licenses (**reg. $14.99**), zero subscriptions, no account required
 - Platform: Windows 10 and 11, 64-bit only
 - Privacy: scanning, hashing, and duplicate matching all run locally, and file names never leave your PC
 - Licence: one PC at a time. Deactivate on the old machine to move it, with a 14-day offline grace period
@@ -114,23 +117,28 @@ I built it this way because the scariest thing a disk tool can do is delete some
 
 ## Who should use it (and who should wait)
 
-Scan My Disk is built for Windows 10 and Windows 11 users who want **8 interactive visual views** plus real cleanup safety in one app: 3-pass content-hash duplicate finding, scan snapshot comparison, an app uninstaller that finds \`AppData\` leftovers, and a Recycle-Bin Cleanup Queue before anything is removed.
+Scan My Disk is built for Windows 10 and Windows 11 users who want **9 Explore Views** plus real cleanup safety in one app: 5-Tier Delete Guidance, SHA-256 content-hash duplicate finding, scan snapshot comparison, Cleanup Profiles, a unified Win32 + MSIX uninstaller with \`AppData\` backup, and a Recycle-Bin-only Cleanup Queue before anything is removed.
 
-If you are on a Mac, this release is not for you yet—the current build is Windows-only, with macOS coming soon.
+Previously, readers looking purely for free disk mapping might have defaulted to WinDirStat or WizTree just to avoid paying upfront. With v0.1.12+, **Scan My Disk is now free to download and scan too**—you get all 9 interactive visualizations and full discovery at zero cost, and only pay once (**$6.99 Early Bird, reg. $14.99**) if you want one-click safe cleanup execution, profile batch cleaning, and scheduled background maintenance.
+
+If you are on a Mac, this release is not for you yet—the current build is Windows-only, with macOS coming soon. If you strictly require an un-installed portable binary on a locked-down USB stick, a portable tool makes more sense; otherwise, Scan My Disk replaces the whole stack.
 
 ## FAQ
 
-**Does Scan My Disk upload my files?** No. Scanning and duplicate matching happen on your PC.
+**Is Scan My Disk free to use?** Yes. Downloading, scanning drives, browsing all 9 Explore Views, finding duplicates, previewing Cleanup Profiles, and inspecting Snapshots are 100% free. A one-time lifetime license ($6.99 Early Bird, reg. $14.99) unlocks executing cleanups.
 
-**Will it delete things automatically?** No. Items go to the Cleanup Queue first, and you confirm before anything is removed. Deleted files go to the Recycle Bin.
+**Does Scan My Disk upload my files?** No. Scanning and duplicate matching happen on your PC, and OneDrive Offline placeholders are skipped without downloading cloud files.
+
+**Will it delete things automatically?** No, unless you opt into idle/AC-only Scheduled Background Cleanup. Every Cleanup Queue item requires confirmation, and Scan My Disk explicitly aborts any permanent-delete call—deletions go strictly to the Windows Recycle Bin.
 
 **Does it work on Windows 11?** Yes. It supports Windows 10 and 11 (64-bit).
 
 **Can I use it on two PCs?** One at a time. Deactivate on the first PC, then activate on the second.
 
-**Do I need an account?** No. You get a licence key after checkout and paste it in on first launch.
+**Do I need an account?** No. Free scanning starts immediately, and when you unlock cleanup, you simply paste the licence key from checkout.
 
 ## Get Scan My Disk
 
-You can **[get Scan My Disk for Windows ($6.99 lifetime) →](/buy)** with a 15-day refund guarantee.
+- **[Download Free for Windows (v0.1.13 Setup) →](https://github.com/Firoj80/MacLattice/releases/download/windows-v0.1.13/ScanMyDisk-Setup-x64.exe)**
+- **[Unlock Lifetime Cleanup ($6.99 Early Bird, reg. $14.99) →](/buy)** with a 15-day refund guarantee.
 `;

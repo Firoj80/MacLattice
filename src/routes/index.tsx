@@ -18,11 +18,12 @@ import {
   Clock,
   ExternalLink,
   Download,
+  SlidersHorizontal,
 } from "lucide-react";
 import { JoinShell } from "@/components/signup/join-shell";
 import { JsonLd } from "@/components/json-ld";
 import { JOIN_FAQ, JOIN_VIEWS } from "@/data/join";
-import { SITE, availabilitySentence } from "@/data/site";
+import { SITE, WINDOWS_INSTALLER_URL, availabilitySentence } from "@/data/site";
 import { BUY_HREF } from "@/lib/buy";
 import { HOME_DESCRIPTION, HOME_TITLE, faqJsonLd, pageHead, softwareJsonLd } from "@/lib/seo";
 
@@ -70,30 +71,48 @@ function Hero() {
         See what’s eating your disk space
       </h1>
       <p className="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-white/70">
-        ScanMyDisk is a visual disk space analyzer. It maps large files, duplicates, caches and cleanup
-        opportunities so you can see what is using the disk. Early-bird lifetime access is {price.lifetimePrice} for the first {SITE.earlyBirdLimit} licenses, then {price.regularPrice}.
+        ScanMyDisk (v{SITE.windowsVersion}) is a visual disk space analyzer built for Windows 10 &amp; 11. Download and scan
+        your drives free across all 9 Explore Views, then unlock Recycle-Bin-only cleanup and scheduled maintenance with our{" "}
+        <strong className="font-semibold text-white">{price.lifetimePrice} Early Bird</strong>{" "}
+        <s className="text-white/50">{price.regularPrice}</s> lifetime license (first {SITE.earlyBirdLimit} licenses).
       </p>
       <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a
+          href={WINDOWS_INSTALLER_URL}
+          download="ScanMyDisk-Setup-x64.exe"
+          data-ml-goal="download_installer"
+          className="purchase-button group"
+        >
+          <Download className="size-4 text-sky-600" />
+          <span>Download Free for Windows</span>
+        </a>
         <a
           href={BUY_HREF}
           data-ml-goal="initiate_checkout"
           data-ml-goal-plan="pro"
-          className="purchase-button group"
+          className="purchase-button purchase-button-secondary group"
         >
-          <span>Get Now · {price.lifetimePrice}</span>
+          <span>
+            Unlock Lifetime Cleanup · {price.lifetimePrice} Early Bird{" "}
+            <s className="text-xs font-normal text-muted">{price.regularPrice}</s>
+          </span>
           <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
         </a>
-        <Link to="/license" data-ml-goal="click_download_nav" className="purchase-button purchase-button-secondary">
-          <Download className="size-4 text-sky-400" />
-          <span>Download / License</span>
-        </Link>
       </div>
-      <PricingNote />
-      <div className="mt-8 flex flex-col items-center gap-2 text-sm sm:flex-row sm:justify-center sm:gap-8">
+      <p className="mx-auto mt-4 max-w-2xl text-xs leading-relaxed text-muted">
+        Free to scan all 9 views, SHA-256 duplicates &amp; profiles · One-time lifetime license to unlock cleanup · Windows 10 &amp; 11 (64-bit) · 100% offline · No account needed
+      </p>
+      <div className="mt-6 flex flex-col items-center gap-2 text-sm sm:flex-row sm:justify-center sm:gap-8">
         <p className="text-white/80">
           Available now:{" "}
           <Link to="/windows" className="font-semibold text-white underline-offset-2 hover:underline">
-            Windows 10 & 11
+            Windows 10 &amp; 11
+          </Link>
+        </p>
+        <p className="text-white/60">
+          License recovery:{" "}
+          <Link to="/license" className="font-semibold text-white/80 underline-offset-2 hover:underline">
+            Downloads &amp; key portal
           </Link>
         </p>
         <p className="text-white/60">
@@ -103,16 +122,15 @@ function Hero() {
           </Link>
         </p>
       </div>
-      <p className="mx-auto mt-6 max-w-md text-sm text-white/70">100% private: scanning stays on your device</p>
       <div className="relative mx-auto mt-12 max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-slate-950/80 p-2 text-left shadow-2xl">
         <div className="mb-2 flex items-center justify-between border-b border-white/10 px-2 pb-2 text-xs text-white/50">
           <div className="flex items-center gap-1.5">
             <div className="size-2.5 rounded-full bg-red-500/70"></div>
             <div className="size-2.5 rounded-full bg-yellow-500/70"></div>
             <div className="size-2.5 rounded-full bg-green-500/70"></div>
-            <span className="ml-2 font-mono text-[11px] text-white/50">Scan My Disk — System32 scan</span>
+            <span className="ml-2 font-mono text-[11px] text-white/50">Scan My Disk v{SITE.windowsVersion} — System32 scan</span>
           </div>
-          <span className="rounded bg-sky-500/10 px-2 py-0.5 text-[10px] font-medium text-sky-400">Windows</span>
+          <span className="rounded bg-sky-500/10 px-2 py-0.5 text-[10px] font-medium text-sky-400">Free to Scan · Windows</span>
         </div>
         <img
           src="/windows-real-scan.webp?v=0.1.12"
@@ -132,10 +150,10 @@ function Hero() {
 function Proof() {
   const price = useLocalPricing();
   const items = [
-    { k: "Early-bird Lifetime Licence", v: `${price.lifetimePrice} once · then ${price.regularPrice}`, icon: Sparkles },
-    { k: "Clean & Verified", v: "Safe Windows installer", icon: ShieldCheck },
-    { k: "100% Local Processing", v: "No uploads, no cloud", icon: Cpu },
-    { k: "Fast Native Engine", v: "Windows 10 & 11 (64-bit)", icon: Clock },
+    { k: "Free Forever Scanning", v: "All 9 views, duplicates & profiles", icon: Sparkles },
+    { k: "Early-Bird Cleanup Unlock", v: `${price.lifetimePrice} once · reg. ${price.regularPrice}`, icon: ShieldCheck },
+    { k: "Cloud-Safe & 100% Local", v: "Skips OneDrive Offline placeholders", icon: Cpu },
+    { k: "Hard Recycle-Only Safety", v: "Permanent deletes explicitly aborted", icon: Clock },
   ];
   return (
     <div className="border-y border-white/10 bg-white/[0.015] px-6">
@@ -202,19 +220,29 @@ const FEATURE_TABS = [
     id: "treemap",
     label: "Storage map",
     icon: HardDrive,
-    title: "See exactly where your disk space goes",
-    body: "Scan your full PC, your user profile, or any custom folder. Explore an interactive treemap sized strictly by disk usage, inspect individual files, and review selected items in Cleanup Queue before removing them.",
-    image: "/windows-views/treemap.webp?v=0.1.12",
+    title: "See every byte across 9 Explore Views",
+    body: "Scan your full PC, Home, or any folder without triggering OneDrive cloud downloads (Offline placeholders and ReparsePoint junctions are skipped). Switch across all 9 views with 5-Tier Delete Guidance grading safety before cleanup.",
+    image: "/windows-views/treemap.webp?v=0.1.13",
     alt: "ScanMyDisk Windows disk analyzer treemap",
     caption: "Actual Windows app · real System32 scan",
   },
   {
+    id: "profiles",
+    label: "Cleanup Profiles",
+    icon: SlidersHorizontal,
+    title: "Developer, Video Editor & Custom Cleanup Profiles",
+    body: "Match node_modules, bin/obj, .gradle, .npm/.nuget/.cargo/pip/pnpm caches, DaVinci Resolve CacheClip/ProxyMedia, Premiere Pro Media Cache/Render Files, and General Maintenance—plus Custom Profiles saved locally.",
+    image: "/windows-features/profiles.webp?v=0.1.13",
+    alt: "ScanMyDisk Cleanup Profiles for Developer, Video Editor, and General Maintenance",
+    caption: "Actual Windows app (v0.1.13) · Cleanup Profiles",
+  },
+  {
     id: "uninstaller",
-    label: "Applications",
+    label: "Apps & Backup",
     icon: Layers,
-    title: "Manage installed Windows applications",
-    body: "Browse installed apps with high-res icons and measured sizes. For supported apps, launch the Windows or vendor uninstaller and choose whether to keep app data or review selected leftovers for removal.",
-    image: "/windows-features/applications.webp?v=0.1.12",
+    title: "Unified Win32 + MSIX Uninstaller with AppData Backup",
+    body: "Inspect desktop and Store apps with measured footprints. Back up AppData folders cleanly (with manifest.json integrity verification) or stage leftovers for Recycle-Bin cleanup after uninstall.",
+    image: "/windows-features/applications.webp?v=0.1.13",
     alt: "ScanMyDisk storage visualizer on Windows 11",
     caption: "Actual Windows app · installed applications",
   },
@@ -222,9 +250,9 @@ const FEATURE_TABS = [
     id: "duplicates",
     label: "Duplicates",
     icon: Copy,
-    title: "Find matching copies. Choose what to keep.",
-    body: "Find identical files across your scan using three-pass content hashing. Choose a copy to keep, then review the redundant copies in Cleanup Queue before taking action.",
-    image: "/windows-features/duplicates.webp?v=0.1.12",
+    title: "Find identical copies via SHA-256 content hashing",
+    body: "Group logical sizes, check NTFS hard links, hash 64 KiB headers, and verify full SHA-256 contents safely. Choose a protected keeper copy, then stage redundant copies into the Recycle-Bin Cleanup Queue.",
+    image: "/windows-features/duplicates.webp?v=0.1.13",
     alt: "Actual Scan My Disk duplicate review interface with an example matching file group",
     caption: "Actual Windows app · example duplicate group",
   },
@@ -233,8 +261,8 @@ const FEATURE_TABS = [
     label: "Snapshots",
     icon: Camera,
     title: "See how your folders change over time",
-    body: "Save a lightweight scan snapshot and compare earlier and later scans of the same location. Immediately spot which folders grew or shrank over time.",
-    image: "/windows-features/snapshots.webp?v=0.1.12",
+    body: "Save lightweight storage snapshots and diff earlier and later scans of the same drive or folder to pinpoint the top 200 folder growth deltas.",
+    image: "/windows-features/snapshots.webp?v=0.1.13",
     alt: "Actual Scan My Disk snapshot comparison interface with example saved scans",
     caption: "Actual Windows app · example snapshot comparison",
   },
@@ -242,9 +270,9 @@ const FEATURE_TABS = [
     id: "monitor",
     label: "Live monitor",
     icon: Activity,
-    title: "See what is using your PC right now",
-    body: "Watch real-time CPU usage, memory pressure, network rates, and free volume space. Search the process list and sort by resource footprint to detect performance bottlenecks.",
-    image: "/windows-features/monitor.webp?v=0.1.12",
+    title: "CPU, RAM, Network & Per-Process Telemetry",
+    body: "Watch real-time user/kernel CPU load, physical memory, network transfer rates, fixed-drive free space, and run non-destructive JPEG/PNG optimization (keeping EXIF metadata and originals intact).",
+    image: "/windows-features/monitor.webp?v=0.1.13",
     alt: "ScanMyDisk Windows disk usage monitor",
     caption: "Actual Windows app · live system monitor",
   },
@@ -354,9 +382,9 @@ function ScanSeeClear() {
 
 function How() {
   const steps = [
-    ["1", "Scan your PC", "Read every directory, including the protected AppData and system locations where junk and caches pile up."],
-    ["2", "See what's taking up space", "Every folder is drawn as an interactive block sized by disk footprint. Zoom in, search, or toggle between 8 distinct visual views."],
-    ["3", "Clear with confidence", "Move junk to the Recycle Bin, drop duplicate copies, or run cleanup presets. Nothing is deleted until you review and confirm."],
+    ["1", "Download free & scan safely", "Scan full PC, Home, or any folder for free. Skips OneDrive Offline cloud placeholders and ReparsePoint junctions so cloud files stay untouched."],
+    ["2", "Explore all 9 visual views", "Switch across Treemap, Folders, List Outline, Sunburst, Flame, Bubbles, Mind Map, Top Sizes, and Age Map (30-year heatmap) with 5-Tier Delete Guidance."],
+    ["3", "Unlock safe Recycle-Bin cleanup", "Stage Profiles, SHA-256 duplicates, or Win32/MSIX leftovers into Cleanup Queue—Windows IFileOperation PreDeleteItem aborts permanent deletion—or schedule idle/AC maintenance."],
   ];
   return (
     <section className="border-t border-white/10 px-6 py-24 md:py-32">
@@ -387,24 +415,87 @@ function How() {
 function Pricing() {
   const price = useLocalPricing();
   const included = [
-    "Delete files safely via native Recycle Bin",
-    "App uninstaller that cleans leftover support data",
-    "Content-based duplicate detection",
-    "Saved scan comparison & growth tracking",
-    "Pre-configured quick cleanup profiles",
-    "Eight distinct interactive visualisations",
-    "High-speed local search across the drive",
-    "Live CPU, RAM and system volume metrics",
+    "All 9 Explore Views (free to scan forever)",
+    "5-Tier Delete Guidance & Hard Recycle-Bin Abort",
+    "Developer, Video Editor & Maintenance Cleanup Profiles",
+    "Scheduled idle & AC-only Automatic Background Cleanup",
+    "Unified Win32 + MSIX Uninstaller with AppData Backup",
+    "3-pass SHA-256 duplicate detection & snapshots",
+    "Non-destructive JPEG/PNG optimization (keeps EXIF & originals)",
+    "OneDrive cloud-safe scanning · 100% offline, zero subscriptions",
   ];
   return (
     <section id="pricing" className="border-t border-white/10 px-6 py-24 md:py-32">
-      <div className="mx-auto max-w-3xl">
+      <div className="mx-auto max-w-4xl">
         <h2 className="mb-3 text-center text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
-          One price. Every tool. Yours for good.
+          Free to scan everything. One price to clean.
         </h2>
         <p className="mx-auto mb-10 max-w-xl text-center text-base text-white/60 sm:text-lg">
-          Early bird: {price.lifetimePrice} for the first {SITE.earlyBirdLimit} licenses. Then {price.regularPrice}. No renewal.
+          Scan all 9 views, duplicates &amp; profiles free forever. Early Bird unlock: {price.lifetimePrice} for the first {SITE.earlyBirdLimit} licenses{" "}
+          (<s className="text-white/40">{price.regularPrice}</s> regular). No renewal.
         </p>
+
+        {/* Free vs Lifetime Comparison */}
+        <div className="mb-8 grid gap-4 md:grid-cols-2">
+          <div className="glass-card rounded-2xl border border-white/10 p-6">
+            <p className="text-xs font-semibold tracking-wider text-emerald-400 uppercase">Free Forever · $0</p>
+            <h3 className="mt-1 text-xl font-bold text-white">Download &amp; Scan</h3>
+            <ul className="mt-4 space-y-2 text-sm text-white/80">
+              {[
+                "Full PC / Home / Folder scans (OneDrive cloud-safe)",
+                "All 9 Explore Views + Age Map 30-year heatmap",
+                "5-Tier Delete Guidance (Protected system blocks flagged)",
+                "SHA-256 Duplicate discovery & Cleanup Profiles preview",
+                "Win32 + MSIX Applications footprint inspection",
+                "Storage Snapshots, Live Monitor & Non-Destructive Image Optimization",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <Check className="mt-0.5 size-4 shrink-0 text-emerald-400" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <a
+              href={WINDOWS_INSTALLER_URL}
+              download="ScanMyDisk-Setup-x64.exe"
+              data-ml-goal="download_installer"
+              className="btn-secondary mt-6 inline-flex w-full items-center justify-center gap-2 !py-3 !text-sm"
+            >
+              <Download className="size-4 text-sky-400" />
+              <span>Download Free for Windows</span>
+            </a>
+          </div>
+
+          <div className="glass-card rounded-2xl border border-sky-400/35 bg-sky-500/[0.04] p-6">
+            <p className="text-xs font-semibold tracking-wider text-sky-400 uppercase">
+              Lifetime License · {price.lifetimePrice} Early Bird <s className="text-white/40">{price.regularPrice}</s>
+            </p>
+            <h3 className="mt-1 text-xl font-bold text-white">Unlock Safe Cleanup</h3>
+            <ul className="mt-4 space-y-2 text-sm text-white/80">
+              {[
+                "Execute Cleanup Queue (Recycle-Bin-only protection)",
+                "1-click Temp, Cache, Logs & Cleanup Profile cleanups",
+                "Scheduled idle & AC-only Background Cleanup (skips active browsers)",
+                "Recycle AppData leftovers safely during Win32/MSIX uninstalls",
+                "Zero subscriptions · 15-day refund guarantee & 14-day offline grace",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <Check className="mt-0.5 size-4 shrink-0 text-sky-400" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <a
+              href={BUY_HREF}
+              data-ml-goal="initiate_checkout"
+              data-ml-goal-plan="pro"
+              className="purchase-button group mt-6 w-full !bg-sky-500 !text-slate-950 hover:!bg-sky-400"
+            >
+              <span>Unlock Lifetime Cleanup · {price.lifetimePrice}</span>
+              <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
+            </a>
+          </div>
+        </div>
 
         {/* Unified Pricing Card: all components share the exact same width */}
         <div className="relative mx-auto w-full overflow-hidden rounded-3xl border border-white/15 bg-slate-950/80 shadow-2xl backdrop-blur-xl">
@@ -494,11 +585,23 @@ function Pricing() {
                 data-ml-goal-plan="pro"
                 className="purchase-button group w-full !bg-sky-500 !text-slate-950 hover:!bg-sky-400"
               >
-                <span>Buy Scan My Disk · {price.lifetimePrice}</span>
+                <span>
+                  Unlock Lifetime Cleanup · {price.lifetimePrice} Early Bird{" "}
+                  <s className="text-xs font-normal opacity-70">{price.regularPrice}</s>
+                </span>
                 <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
               </a>
-              <Link to="/license" className="purchase-button purchase-button-secondary w-full">
-                Already purchased? Download / License
+              <a
+                href={WINDOWS_INSTALLER_URL}
+                download="ScanMyDisk-Setup-x64.exe"
+                data-ml-goal="download_installer"
+                className="purchase-button purchase-button-secondary w-full"
+              >
+                <Download className="size-4 text-sky-400" />
+                <span>Download Free for Windows (v{SITE.windowsVersion})</span>
+              </a>
+              <Link to="/license" className="block pt-1 text-center text-xs text-muted hover:text-white">
+                Already purchased? Recover your key &amp; downloads →
               </Link>
             </div>
 
@@ -519,16 +622,16 @@ function Views() {
     <section id="views" className="border-t border-white/10 px-6 py-20 md:py-28">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto mb-10 max-w-2xl text-center">
-          <p className="mb-2 text-xs font-semibold tracking-wider text-sky-400 uppercase">Visualizations</p>
+          <p className="mb-2 text-xs font-semibold tracking-wider text-sky-400 uppercase">9 Explore Views</p>
           <h2 className="mb-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            One scan. Eight ways to read it.
+            One scan. Nine ways to read it.
           </h2>
           <p className="text-base text-muted">
-            Eight views from the same scan. Open a folder, find the largest files, or sort by age.
+            9 Explore Views from the same free scan: Treemap, Folders, List Outline, Sunburst, Flame, Bubbles, Mind Map, Top Sizes, and Age Map (with a 30-year heatmap).
           </p>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {JOIN_VIEWS.map((view) => (
             <article
               key={view.name}
@@ -588,7 +691,7 @@ function Guides() {
     {
       kicker: "WinDirStat Alternative",
       title: "WinDirStat vs Modern Analyzers",
-      body: "Compare 8 visual maps and fast scans to classic 2000s treemaps.",
+      body: "Compare 9 Explore Views and safe scans to classic 2000s treemaps.",
       slug: "windirstat-alternative-windows-11",
     },
     {
@@ -600,7 +703,7 @@ function Guides() {
     {
       kicker: "CleanMyMac Alternative",
       title: "CleanMyMac for Windows",
-      body: "Disk visualizer, duplicate finding and app leftovers for $14.99 lifetime.",
+      body: "Free to scan · $6.99 Early Bird (reg. $14.99) lifetime cleanup.",
       slug: "cleanmymac-alternative-windows",
     },
     {
@@ -673,21 +776,38 @@ function Close() {
     <section className="px-6 pb-24">
       <div className="glow-ambient relative mx-auto max-w-5xl overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-sky-500/10 via-white/[0.02] to-transparent px-6 py-16 text-center backdrop-blur-xl md:py-20">
         <h2 className="mx-auto mb-4 max-w-2xl text-3xl font-bold tracking-tight text-balance text-white sm:text-4xl md:text-5xl">
-          Get your gigabytes back for {price.lifetimePrice}.
+          Download free. Scan every byte.
         </h2>
-        <p className="mx-auto mb-8 max-w-xl text-white/70">
-          One payment, yours for good. No subscription, no account required, and your files never leave your PC.
+        <p className="mx-auto mb-8 max-w-2xl text-white/70">
+          Scan all 9 Explore Views, SHA-256 duplicates, and Cleanup Profiles free forever. Unlock safe Recycle-Bin-only
+          cleanup with our Early Bird lifetime license ({price.lifetimePrice}, reg. <s className="text-white/50">{price.regularPrice}</s>).
         </p>
-        <a
-          href={BUY_HREF}
-          data-ml-goal="initiate_checkout"
-          data-ml-goal-plan="pro"
-          className="btn-primary group !px-8 !py-4 !text-base shadow-[0_0_30px_rgba(255,255,255,0.25)]"
-        >
-          <span>Get Now · {price.lifetimePrice}</span>
-          <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
-        </a>
-        <p className="mt-3 text-xs text-white/45">One-time payment · Lifetime licence, no recurring fees</p>
+        <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a
+            href={WINDOWS_INSTALLER_URL}
+            download="ScanMyDisk-Setup-x64.exe"
+            data-ml-goal="download_installer"
+            className="btn-primary group !px-8 !py-4 !text-base shadow-[0_0_30px_rgba(255,255,255,0.25)]"
+          >
+            <Download className="size-4 text-sky-600" />
+            <span>Download Free for Windows</span>
+          </a>
+          <a
+            href={BUY_HREF}
+            data-ml-goal="initiate_checkout"
+            data-ml-goal-plan="pro"
+            className="purchase-button purchase-button-secondary group !px-7 !py-3.5"
+          >
+            <span>
+              Unlock Lifetime Cleanup · {price.lifetimePrice} Early Bird{" "}
+              <s className="text-xs font-normal text-muted">{price.regularPrice}</s>
+            </span>
+            <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
+          </a>
+        </div>
+        <p className="mx-auto mt-4 max-w-2xl text-xs leading-relaxed text-white/55">
+          Free to scan all 9 views, SHA-256 duplicates &amp; profiles · One-time lifetime license to unlock cleanup · Windows 10 &amp; 11 (64-bit) · 100% offline · No account needed
+        </p>
       </div>
     </section>
   );

@@ -17,13 +17,13 @@ On Windows, most of these live in separate tools—or they should live in one pl
 
 ## Best CleanMyMac Alternative for Windows in 2026
 
-### [Scan My Disk](/) — Covers Jobs 1–5 for $6.99 Lifetime
+### [Scan My Disk](/) — Covers Jobs 1–5 Free to Scan ($6.99 Early Bird, reg. $14.99 Cleanup)
 
 ![Treemap view in Scan My Disk for Windows](/windows-views/treemap.webp)
 
-[Scan My Disk](/) is a Windows disk space analyzer that covers the most important CleanMyMac jobs—minus the malware scanner—for a one-time $6.99 payment:
+[Scan My Disk](/) is free to download and scan across 9 Explore Views—covering CleanMyMac's core inspection jobs—and unlocks cleanup execution for a one-time $6.99 Early Bird (reg. $14.99) payment:
 
-**Job 1 — Disk visualization:** Scan My Disk has **8 interactive view modes**: Treemap, Sunburst, Flame, Bubbles, Mind Map, Folders, Top Sizes, and Age Map. CleanMyMac shows a simple pie chart; Scan My Disk shows the full folder hierarchy in every layout.
+**Job 1 — Disk visualization:** Scan My Disk includes **9 Explore Views**: Treemap, Folders, List Outline, Sunburst, Flame, Bubbles, Mind Map, Top Sizes, and Age Map (with a 30-year heatmap). CleanMyMac shows a simple pie chart; Scan My Disk shows the full folder hierarchy in every layout.
 
 **Job 2 — Cache cleanup:** The app includes pre-configured developer cleanup presets for \`node_modules\`, Android Gradle caches, Visual Studio build artifacts, and Docker WSL2 \`ext4.vhdx\` images—the equivalent of CleanMyMac's "System Junk" and "Development Junk" scans, tailored to Windows paths.
 
@@ -35,13 +35,13 @@ On Windows, most of these live in separate tools—or they should live in one pl
 
 | Feature | Scan My Disk (Windows) | CleanMyMac X (Mac) |
 |---|---|---|
-| Disk visualization | ✅ 8 view modes | ✅ 1 chart mode |
+| Disk visualization | ✅ 9 Explore Views | ✅ 1 chart mode |
 | Cache / junk cleanup | ✅ | ✅ |
 | 3-Pass duplicate finder | ✅ | ✅ |
 | App uninstaller + leftover scanner | ✅ | ✅ |
 | Live system monitor | ✅ | ✅ |
 | Malware / adware scanner | ❌ | ✅ |
-| Price | **\$6.99 one-time** | \$34.95/year |
+| Price | **Free to Scan · \$6.99 Early Bird (reg. \$14.99)** | \$34.95/year |
 | Platform | Windows 10 & 11 | macOS |
 | Works offline | ✅ | Partial |
 
@@ -80,11 +80,11 @@ Avast Cleanup Premium (\$29.99–\$49.99/year) is a full CleanMyMac-style subscr
 
 ### Is there a CleanMyMac for Windows?
 
-There is no official Windows version of CleanMyMac. The closest equivalent that covers visualization, cache cleanup, duplicate finding, app leftover cleaning, and a system monitor in one app is [Scan My Disk](/) for \$6.99 one-time. For malware scanning, Windows Defender (built-in and free) handles that job.
+There is no official Windows version of CleanMyMac. The closest equivalent that covers visualization, cache cleanup, duplicate finding, app leftover cleaning, and a system monitor in one app is [Scan My Disk](/windows) (free to scan; \$6.99 Early Bird, reg. \$14.99 one-time cleanup unlock). For malware scanning, Windows Defender (built-in and free) handles that job.
 
 ### What is the best CleanMyMac alternative for Windows?
 
-Instead of juggling four separate legacy utilities for size maps, duplicates, and app uninstallers, **[Scan My Disk](/buy)** combines **8 interactive disk views**, a **3-Pass Duplicate Finder**, **App Uninstaller + Leftover Cleanup**, and a **Live System Monitor** in one native app for **$6.99 once** (paired with built-in Windows Storage Sense and Microsoft Defender). [**Get Scan My Disk for Windows →**](/buy)
+Instead of juggling four separate legacy utilities for size maps, duplicates, and app uninstallers, **[Scan My Disk](/windows)** combines **9 Explore Views**, a **SHA-256 Duplicate Finder**, **Cleanup Profiles**, **Win32 + MSIX Uninstaller + AppData Backup**, and a **Live System Monitor** in one native app (free to scan, **$6.99 Early Bird, reg. $14.99** once to unlock cleanup). [**Get Scan My Disk for Windows →**](/buy)
 
 ### Does CleanMyMac work on Windows?
 

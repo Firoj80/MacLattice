@@ -3,12 +3,12 @@ import { Check } from "lucide-react";
 import { BUY_HREF } from "@/lib/buy";
 
 const FEATURES = [
-  "Eight disk visualisations",
-  "Duplicate files, photos & videos",
-  "Saved scan comparison",
-  "Cleanup presets (Safe, Developer, Cache)",
-  "App uninstaller + leftovers",
-  "Snapshots & live monitor",
+  "Execute Cleanup Queue (Recycle-Bin-only safety)",
+  "1-click Developer, Video Editor & Maintenance Profiles",
+  "Scheduled idle & AC-only Automatic Background Cleanup",
+  "Remove checked AppData leftovers during uninstalls",
+  "Unlocks on top of Free Forever 9-view scanning",
+  "14-day offline grace · free lifetime updates",
 ];
 
 export function BuyLicenseCard() {
@@ -19,12 +19,13 @@ export function BuyLicenseCard() {
       className="flex h-full min-h-full flex-col overflow-hidden rounded-[28px] border-2 border-primary bg-card shadow-[0_24px_60px_rgb(33_86_74/0.18)]"
     >
       <div className="bg-primary px-6 py-6 text-primary-fg md:px-8">
-        <p className="text-xs font-semibold tracking-[0.2em] uppercase opacity-80">Lifetime licence</p>
-        <div className="mt-1 flex items-end gap-2">
+        <p className="text-xs font-semibold tracking-[0.2em] uppercase opacity-80">Early Bird Lifetime licence</p>
+        <div className="mt-1 flex flex-wrap items-end gap-2">
           <span className="font-display text-5xl leading-none font-medium tracking-tight sm:text-6xl">
             {price.lifetimePrice}
           </span>
-          <span className="mb-1 text-sm font-medium opacity-80">once · forever</span>
+          <s className="mb-1 text-xl font-medium opacity-60">{price.regularPrice}</s>
+          <span className="mb-1 text-sm font-medium opacity-80">once · reg. {price.regularPrice}</span>
         </div>
       </div>
 
@@ -58,7 +59,7 @@ export function BuyLicenseCard() {
             data-ml-goal-plan="pro"
             className="inline-flex h-12 w-full items-center justify-center rounded-xl bg-primary text-sm font-semibold text-primary-fg transition-transform duration-150 hover:brightness-110 active:scale-[0.98]"
           >
-            Buy Lifetime Licence in {price.lifetimePrice}
+            Unlock Lifetime Cleanup · {price.lifetimePrice} (reg. {price.regularPrice})
           </a>
         </div>
         <p className="mt-3 text-center text-xs text-muted">15-day refund · one device at a time</p>

@@ -1,6 +1,6 @@
 import { posts } from "@/data/blog";
 import { JOIN_FAQ, JOIN_VIEWS } from "@/data/join";
-import { SITE, availabilitySentence, macOSAvailable } from "@/data/site";
+import { SITE, WINDOWS_INSTALLER_URL, availabilitySentence, macOSAvailable } from "@/data/site";
 import { HOME_DESCRIPTION } from "@/lib/seo";
 import { absoluteLinks, bullets, linkList, pageDoc } from "@/lib/md/format";
 import { blogSeoDescription } from "@/data/blog-seo";
@@ -16,12 +16,15 @@ export type MarkdownPage = {
 };
 
 const windowsFeatures = [
-  "Disk usage analyzer for Windows 11 and Windows 10",
-  "Storage visualizer with " + JOIN_VIEWS.length + " views, including a treemap",
-  "Find large files and folders on a Windows PC",
-  "Duplicate detection that compares file contents",
-  "Saved scan comparison so you can see what grew",
-  "Cleanup stays on the device. Files are not uploaded",
+  "Free to download and scan for Windows 11 and Windows 10 (64-bit)",
+  "9 Explore Views (Treemap, Folders, List Outline, Sunburst, Flame, Bubbles, Mind Map, Top Sizes, Age Map 30-year heatmap)",
+  "5-Tier Delete Guidance with hard Recycle-Bin-only abort (Windows IFileOperation PreDeleteItem)",
+  "Cleanup Profiles (Developer, Video Editor, General Maintenance, Custom)",
+  "OneDrive cloud-safe scanning (skips Offline placeholders and ReparsePoints)",
+  "SHA-256 duplicate content comparison and saved scan snapshots",
+  "Unified Win32 + MSIX uninstaller with AppData backup (manifest.json) and non-destructive JPEG/PNG optimization",
+  "Optional idle & AC-power Scheduled Background Cleanup (skips active Chrome/Edge/Firefox)",
+  "100% local processing. Files are never uploaded",
 ];
 
 const hogs = [
@@ -46,7 +49,7 @@ function home(): MarkdownPage {
   const body = [
     availabilitySentence(),
     "",
-    `Catalogue price: ${SITE.lifetimePrice} early bird for the first ${SITE.earlyBirdLimit} licenses, then ${SITE.regularPrice}. One payment. No subscription and no account.`,
+    `Download: ${WINDOWS_INSTALLER_URL} (Free to scan all 9 Explore Views, SHA-256 duplicates & Cleanup Profiles). Lifetime cleanup unlock: ${SITE.lifetimePrice} Early Bird for the first ${SITE.earlyBirdLimit} licenses (regular ${SITE.regularPrice}). One payment. No subscription and no account.`,
     "",
     "Scanning stays on the device.",
     "",
@@ -102,7 +105,7 @@ function windows(): MarkdownPage {
     "",
     availabilitySentence(),
     "",
-    `Catalogue price: ${SITE.lifetimePrice} early bird for the first ${SITE.earlyBirdLimit} licenses, then ${SITE.regularPrice}.`,
+    `Download: ${WINDOWS_INSTALLER_URL} (Free to download & scan). Lifetime cleanup unlock: ${SITE.lifetimePrice} Early Bird for the first ${SITE.earlyBirdLimit} licenses (regular ${SITE.regularPrice}).`,
     "",
     "## What the Windows app does",
     "",
@@ -262,7 +265,7 @@ function license(): MarkdownPage {
   const path = "/license";
   const summary = "Download the latest Windows installer or recover your lifetime license key.";
   const body = [
-    `Download the Windows 10 and 11 setup from ${SITE.origin}/api/download. The page lists version 0.1.5, a native x64 build, with offline scanning.`,
+    `Download the Windows 10 and 11 setup from ${WINDOWS_INSTALLER_URL} (or ${SITE.origin}/api/download). The page lists version ${SITE.windowsVersion}, a native x64 build, free to scan offline.`,
     "",
     "If Windows SmartScreen appears, choose More info, then Run anyway.",
     "",
@@ -291,7 +294,7 @@ function terms(): MarkdownPage {
   const body = [
     `## 1. Acceptance of Terms\n\nBy downloading, installing, or using ${SITE.name}, you agree to these Terms of Service. If you do not agree, do not use the software.`,
     `## 2. License Grant\n\n${SITE.name} grants a revocable, non-exclusive, non-transferable license to use the software for personal or commercial purposes in accordance with the purchased license.`,
-    `## 3. Pro License\n\n- Fees: one-time payment of ${SITE.lifetimePrice}.\n- Lifetime access to current features and future updates.\n- Refunds: 15-day money-back guarantee.`,
+    `## 3. Pro License\n\n- Fees: one-time payment of ${SITE.lifetimePrice} Early Bird (regular ${SITE.regularPrice}). Scanning is free.\n- Lifetime access to current features and future updates.\n- Refunds: 15-day money-back guarantee.`,
     `## 4. Disclaimer of Warranties\n\nThe software is provided "as is" without warranty of any kind. You use it at your own risk. ${SITE.name} is not responsible for data loss from the deletion features.`,
     "## 5. Governing Law\n\nThese terms are governed by the laws of India, without regard to conflict of law provisions.",
   ].join("\n\n");

@@ -15,9 +15,9 @@ export const BLOG_SEO: Record<string, { description: string; title?: string }> =
       "Is C:\\ProgramData eating drive space? Learn what %ProgramData% does in Windows 11, which subfolders are safe to clean, and what you must never delete.",
   },
   "scan-my-disk-windows-disk-space-analyzer": {
-    title: "Scan My Disk Review: $6.99 Windows Disk Space Analyzer (2026)",
+    title: "Scan My Disk Review: Free Scanner & Safe Windows Cleaner (2026)",
     description:
-      "A hands-on look at Scan My Disk, a $6.99 lifetime Windows disk analyzer with 8 views, duplicate finder, snapshots and a cleanup queue.",
+      "A hands-on look at Scan My Disk (v0.1.13): free to download & scan across 9 Explore Views, with a $6.99 Early Bird (reg. $14.99) lifetime license for cleanup execution.",
   },
   "best-windows-disk-space-analyzers-windirstat-wiztree-treesize": {
     title: "WinDirStat vs WizTree vs TreeSize (2026): Speed & Safety Test",
@@ -45,14 +45,14 @@ export const BLOG_SEO: Record<string, { description: string; title?: string }> =
       "Don't trust filename-only duplicate cleaners. Learn how 3-pass content hashing finds true byte-for-byte duplicate files on Windows 10 & 11 and how Scan My Disk removes them safely.",
   },
   "windirstat-alternative-windows-11": {
-    title: "WinDirStat Alternative for Windows 11: 8 Fast Visual Maps & $6.99 Lifetime (2026)",
+    title: "WinDirStat Alternative for Windows 11: 9 Explore Views (2026)",
     description:
-      "WinDirStat still works on Windows 11 but it shows its age. Compare the best alternatives: Scan My Disk (8 views, $6.99), WizTree (MFT speed, free), TreeSize Free, and SpaceSniffer.",
+      "WinDirStat still works on Windows 11 but shows its age. Compare free alternatives: Scan My Disk (9 Explore Views, free to scan, $6.99 Early Bird cleanup), WizTree, TreeSize Free, and SpaceSniffer.",
   },
   "cleanmymac-alternative-windows": {
-    title: "CleanMyMac Alternative for Windows 11: 8 Visual Maps & $6.99 Lifetime (2026)",
+    title: "CleanMyMac Alternative for Windows 11: 9 Explore Views & $6.99 Early Bird (2026)",
     description:
-      "No Windows version of CleanMyMac exists. Scan My Disk covers disk visualization, duplicate finding, app leftover cleaning & system monitor for $6.99 one-time vs $35/year.",
+      "No Windows version of CleanMyMac exists. Scan My Disk is free to scan with 9 visual views, Cleanup Profiles & duplicate finding ($6.99 Early Bird, reg. $14.99 to unlock cleanup vs $35/yr).",
   },
   "c-drive-full-windows-11-cleanup-guide": {
     title: "C: Drive Full for No Reason on Windows 11? How to Safely Find Hidden Space (2026)",
@@ -70,9 +70,9 @@ export const BLOG_SEO: Record<string, { description: string; title?: string }> =
       "Running out of SSD space for new games? Learn where hidden gaming bloat hides—from orphaned Steam workshop mods to DirectX shader caches—and how to reclaim 50–150GB.",
   },
   "spacesniffer-alternative-windows-11": {
-    title: "SpaceSniffer Alternative for Windows 11: 8 Visual Maps & $6.99 Lifetime (2026)",
+    title: "SpaceSniffer Alternative for Windows 11: 9 Explore Views & Free Scan (2026)",
     description:
-      "SpaceSniffer hasn't been updated since 2016. Discover modern Windows 11 alternatives with dark mode, radial sunbursts, and 3-pass duplicate detection for $6.99.",
+      "SpaceSniffer hasn't been updated since 2016. Discover modern Windows 11 alternatives: Scan My Disk offers 9 Explore Views free to scan, plus SHA-256 duplicates and $6.99 Early Bird cleanup.",
   },
   "daisydisk-for-windows-alternative": {
     title: "DaisyDisk for Windows 11: Sunburst Maps & $6.99 Lifetime Alternative (2026)",

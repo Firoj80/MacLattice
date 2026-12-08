@@ -2,7 +2,7 @@ export const FAQS = [
   {
     question: "Which version should I download?",
     answer:
-      "The app for sale today is ScanMyDisk for Windows 10 and Windows 11. A macOS version is in development and coming soon. Buy a lifetime licence ($6.99 early bird for the first 20 licenses, then $14.99), then install the Windows app and paste the key on first launch.",
+      "The app for sale today is ScanMyDisk for Windows 10 and Windows 11. A macOS version is in development and coming soon. Download and scan for free across all 9 Explore Views, then buy a lifetime licence ($6.99 Early Bird for the first 20 licenses, reg. $14.99) to unlock cleanup execution.",
   },
   {
     question: "Is Scan My Disk safe to use?",
@@ -31,7 +31,7 @@ export const FAQS = [
   {
     question: "Is this a subscription?",
     answer:
-      "No. Scan My Disk is a one-time purchase: $6.99 early bird for the first 20 licenses, then $14.99. You get lifetime access to all current features and future updates.",
+      "No. Scanning is free forever, and unlocking cleanup execution is a one-time purchase: $6.99 Early Bird for the first 20 licenses (reg. $14.99). You get lifetime access to all current features and future updates.",
   },
   {
     question: "Do you offer refunds?",
@@ -41,7 +41,7 @@ export const FAQS = [
   {
     question: "How is ScanMyDisk different from a cleanup subscription?",
     answer:
-      "ScanMyDisk is a visual disk space analyzer. It is currently available for Windows 10 and Windows 11. A macOS version is coming soon. It is a one-time purchase ($6.99 early bird for the first 20 licenses, then $14.99), and scanning stays on the device.",
+      "ScanMyDisk is free to download and scan across all 9 visual views. A one-time lifetime license ($6.99 Early Bird for the first 20 licenses, reg. $14.99) unlocks safe Recycle-Bin cleanup, scheduled maintenance, and AppData leftover recycling—with zero subscriptions and 100% local analysis on your PC.",
   },
   {
     question: "What does 'System Data' or hidden system folders mean on Windows?",

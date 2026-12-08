@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Download, KeyRound, ShieldCheck, HelpCircle, ArrowRight, CheckCircle2 } from "lucide-react";
 import { JoinShell } from "@/components/signup/join-shell";
-import { SITE } from "@/data/site";
+import { SITE, WINDOWS_INSTALLER_URL } from "@/data/site";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/license")({
@@ -44,7 +44,7 @@ function LicensePage() {
               <div className="mt-5 space-y-2 text-xs text-white/70">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="size-4 text-sky-400" />
-                  <span>Version 0.1.12 · Native x64 build</span>
+                  <span>Version {SITE.windowsVersion} · Native x64 build</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="size-4 text-sky-400" />
@@ -52,14 +52,15 @@ function LicensePage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="size-4 text-sky-400" />
-                  <span>Free to scan &amp; visualize any drive</span>
+                  <span>Free to scan all 9 views · Lifetime unlocks cleanup</span>
                 </div>
               </div>
             </div>
 
             <div className="mt-8">
               <a
-                href="/api/download"
+                href={WINDOWS_INSTALLER_URL}
+                download="ScanMyDisk-Setup-x64.exe"
                 data-ml-goal="download_installer"
                 className="btn-primary group w-full !py-3.5 !text-sm shadow-[0_0_20px_rgba(255,255,255,0.2)]"
               >

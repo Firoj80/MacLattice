@@ -37,7 +37,7 @@ export const Route = createFileRoute("/api/og")({
         const titleParam = url.searchParams.get("title");
 
         let displayTitle = "ScanMyDisk — Visual Disk Space Analyzer";
-        let displayKicker = "Windows 10 & 11 • 8 Visual Maps • $6.99 Lifetime";
+        let displayKicker = "Windows 10 & 11 • 9 Explore Views • Free to Scan";
 
         if (slug) {
           const post = getPost(slug);
@@ -103,17 +103,17 @@ export const Route = createFileRoute("/api/og")({
 
   <!-- Bottom Badges / Value Props -->
   <g transform="translate(80, 500)">
-    <!-- Badge 1: 8 Visual Maps -->
+    <!-- Badge 1: 9 Explore Views -->
     <rect x="0" y="0" width="180" height="42" rx="12" fill="rgba(255, 255, 255, 0.06)" stroke="rgba(255, 255, 255, 0.12)" stroke-width="1" />
-    <text x="20" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="600" fill="#e2e8f0">8 Visual Maps</text>
+    <text x="20" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="600" fill="#e2e8f0">9 Explore Views</text>
 
     <!-- Badge 2: 3-Pass Duplicates -->
     <rect x="196" y="0" width="220" height="42" rx="12" fill="rgba(255, 255, 255, 0.06)" stroke="rgba(255, 255, 255, 0.12)" stroke-width="1" />
-    <text x="216" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="600" fill="#e2e8f0">3-Pass Duplicate Hash</text>
+    <text x="216" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="600" fill="#e2e8f0">Free to Scan · SHA-256</text>
 
     <!-- Badge 3: Price -->
-    <rect x="432" y="0" width="160" height="42" rx="12" fill="rgba(56, 189, 248, 0.12)" stroke="rgba(56, 189, 248, 0.3)" stroke-width="1" />
-    <text x="452" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="700" fill="#38bdf8">$6.99 Lifetime</text>
+    <rect x="432" y="0" width="190" height="42" rx="12" fill="rgba(56, 189, 248, 0.12)" stroke="rgba(56, 189, 248, 0.3)" stroke-width="1" />
+    <text x="452" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="700" fill="#38bdf8">$6.99 Early Bird</text>
 
     <!-- Right Side Domain -->
     <text x="1040" y="28" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="600" fill="#94a3b8">scanmydisk.com</text>

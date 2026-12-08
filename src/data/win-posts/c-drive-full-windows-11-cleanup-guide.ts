@@ -118,11 +118,11 @@ Instead of checking each category manually, use a disk space analyzer to see you
 
 ![Treemap of a Windows drive in Scan My Disk](/windows-views/treemap.webp)
 
-[Scan My Disk](/) scans your C: drive in seconds and displays everything in 8 interactive views. The **Treemap** instantly shows the biggest folders as the biggest blocks. Click any block to drill down. The **Age Map** shows what hasn't been touched in years. The **Top Sizes** list ranks individual files by size.
+[Scan My Disk](/windows) scans your C: drive for free in seconds (skipping OneDrive Offline cloud placeholders) and displays everything in **9 Explore Views**. The **Treemap** instantly shows the biggest folders as the biggest blocks. Click any block to drill down. The **Age Map** shows what hasn't been touched in years. The **Top Sizes** list ranks individual files by size.
 
-Once you've identified the culprits, stage them in the **Cleanup Queue** for review. Everything goes to the Windows Recycle Bin first—nothing is permanently deleted without confirmation.
+Once you've identified the culprits, stage them in the **Cleanup Queue** for review. Everything routes strictly to the Windows Recycle Bin first—permanent deletion is explicitly aborted.
 
-[**Scan Your C: Drive Now →**](/buy)
+[**Scan Your C: Drive Free →**](https://github.com/Firoj80/MacLattice/releases/download/windows-v0.1.13/ScanMyDisk-Setup-x64.exe) · [**Unlock Lifetime Cleanup ($6.99 Early Bird, reg. $14.99) →**](/buy)
 
 ## C: Drive Full FAQs
 
