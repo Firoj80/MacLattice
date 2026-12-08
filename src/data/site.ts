@@ -1,6 +1,8 @@
 export const WINDOWS_INSTALLER_URL =
   "https://github.com/Firoj80/MacLattice/releases/download/windows-v0.1.13/ScanMyDisk-Setup-x64.exe";
 
+export const WINDOWS_DOWNLOAD_HREF = "/download/windows";
+
 export const SITE = {
   name: "Scan My Disk",
   /** Canonical brand string for titles, schema, and AI entity matching. */

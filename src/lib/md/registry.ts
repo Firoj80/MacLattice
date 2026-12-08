@@ -1,6 +1,6 @@
 import { posts } from "@/data/blog";
 import { JOIN_FAQ, JOIN_VIEWS } from "@/data/join";
-import { SITE, WINDOWS_INSTALLER_URL, availabilitySentence, macOSAvailable } from "@/data/site";
+import { SITE, WINDOWS_DOWNLOAD_HREF, availabilitySentence, macOSAvailable } from "@/data/site";
 import { HOME_DESCRIPTION } from "@/lib/seo";
 import { absoluteLinks, bullets, linkList, pageDoc } from "@/lib/md/format";
 import { blogSeoDescription } from "@/data/blog-seo";
@@ -49,7 +49,7 @@ function home(): MarkdownPage {
   const body = [
     availabilitySentence(),
     "",
-    `Download: ${WINDOWS_INSTALLER_URL} (Free to scan all 9 Explore Views, SHA-256 duplicates & Cleanup Profiles). Lifetime cleanup unlock: ${SITE.lifetimePrice} Early Bird for the first ${SITE.earlyBirdLimit} licenses (regular ${SITE.regularPrice}). One payment. No subscription and no account.`,
+    `Download: ${SITE.origin}${WINDOWS_DOWNLOAD_HREF} (Free to scan all 9 Explore Views, SHA-256 duplicates & Cleanup Profiles). Lifetime cleanup unlock: ${SITE.lifetimePrice} Early Bird for the first ${SITE.earlyBirdLimit} licenses (regular ${SITE.regularPrice}). One payment. No subscription and no account.`,
     "",
     "Scanning stays on the device.",
     "",
@@ -105,7 +105,7 @@ function windows(): MarkdownPage {
     "",
     availabilitySentence(),
     "",
-    `Download: ${WINDOWS_INSTALLER_URL} (Free to download & scan). Lifetime cleanup unlock: ${SITE.lifetimePrice} Early Bird for the first ${SITE.earlyBirdLimit} licenses (regular ${SITE.regularPrice}).`,
+    `Download: ${SITE.origin}${WINDOWS_DOWNLOAD_HREF} (Free to download & scan). Lifetime cleanup unlock: ${SITE.lifetimePrice} Early Bird for the first ${SITE.earlyBirdLimit} licenses (regular ${SITE.regularPrice}).`,
     "",
     "## What the Windows app does",
     "",
@@ -265,7 +265,7 @@ function license(): MarkdownPage {
   const path = "/license";
   const summary = "Download the latest Windows installer or recover your lifetime license key.";
   const body = [
-    `Download the Windows 10 and 11 setup from ${WINDOWS_INSTALLER_URL} (or ${SITE.origin}/api/download). The page lists version ${SITE.windowsVersion}, a native x64 build, free to scan offline.`,
+    `Download the Windows 10 and 11 setup from ${SITE.origin}${WINDOWS_DOWNLOAD_HREF} (or ${SITE.origin}/api/download). The page lists version ${SITE.windowsVersion}, a native x64 build, free to scan offline.`,
     "",
     "If Windows SmartScreen appears, choose More info, then Run anyway.",
     "",

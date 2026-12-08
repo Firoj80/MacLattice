@@ -4,7 +4,7 @@ import { ArrowRight, Check, Download, ShieldCheck, SlidersHorizontal, Cloud, Clo
 import { JoinShell } from "@/components/signup/join-shell";
 import { JsonLd } from "@/components/json-ld";
 import { JOIN_VIEWS } from "@/data/join";
-import { PLATFORM_FAQ, SITE, WINDOWS_INSTALLER_URL, availabilitySentence, macOSAvailable } from "@/data/site";
+import { PLATFORM_FAQ, SITE, WINDOWS_DOWNLOAD_HREF, availabilitySentence, macOSAvailable } from "@/data/site";
 import { BUY_HREF } from "@/lib/buy";
 import { faqJsonLd, pageHead, softwareJsonLd } from "@/lib/seo";
 
@@ -109,7 +109,7 @@ function WindowsPage() {
         <p className="mt-3 text-sm text-white/80">{availabilitySentence()}</p>
         <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           <a
-            href={WINDOWS_INSTALLER_URL}
+            href={WINDOWS_DOWNLOAD_HREF}
             download="ScanMyDisk-Setup-x64.exe"
             data-ml-goal="download_installer"
             className="btn-primary group !px-6 !py-3.5 !text-base"
@@ -124,7 +124,7 @@ function WindowsPage() {
             className="btn-secondary group !px-6 !py-3.5 !text-base"
           >
             <span>
-              Unlock Lifetime Cleanup · {price.lifetimePrice} Early Bird{" "}
+              Unlock Lifetime · {price.lifetimePrice} Early Bird{" "}
               <s className="text-xs font-normal text-muted">{price.regularPrice}</s>
             </span>
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
@@ -134,7 +134,7 @@ function WindowsPage() {
           </Link>
         </div>
         <p className="mt-4 max-w-2xl text-xs leading-relaxed text-muted">
-          Free to scan all 9 views, SHA-256 duplicates &amp; profiles · One-time lifetime license to unlock cleanup · Windows 10 &amp; 11 (64-bit) · 100% offline · No account needed
+          Free to scan all 9 views, SHA-256 duplicates &amp; profiles · {price.lifetimePrice} Early Bird (reg. {price.regularPrice}) to unlock cleanup · Windows 10 &amp; 11 (64-bit) · 100% offline · No account needed
         </p>
       </section>
 
@@ -152,7 +152,10 @@ function WindowsPage() {
         <div className="mx-auto max-w-6xl">
           <div className="mb-10 max-w-2xl">
             <p className="mb-2 text-xs font-semibold tracking-wider text-sky-400 uppercase">Transparent Licensing</p>
-            <h2 className="text-3xl font-bold text-white">Free Forever vs. Lifetime License</h2>
+            <h2 className="text-3xl font-bold text-white">
+              Free Forever vs. {price.lifetimePrice} Early Bird Lifetime (reg.{" "}
+              <s className="text-white/50">{price.regularPrice}</s>)
+            </h2>
             <p className="mt-2 text-sm text-white/70">
               Test every scan and visualization free on your own drives. Pay once only if you want one-click cleanup execution and scheduled background maintenance.
             </p>
@@ -181,7 +184,7 @@ function WindowsPage() {
                 </ul>
               </div>
               <a
-                href={WINDOWS_INSTALLER_URL}
+                href={WINDOWS_DOWNLOAD_HREF}
                 download="ScanMyDisk-Setup-x64.exe"
                 data-ml-goal="download_installer"
                 className="btn-secondary mt-7 inline-flex w-full items-center justify-center gap-2 !py-3 !text-sm"
@@ -203,7 +206,7 @@ function WindowsPage() {
                     "1-click Temp, Cache, Logs & Cleanup Profile batch cleanups",
                     "Scheduled idle-only & AC-only Automatic Background Cleanup (skips active Chrome, Edge & Firefox)",
                     "Recycle checked AppData leftovers during Win32/MSIX uninstalls (with optional manifest.json backup)",
-                    "One-time Early Bird price (reg. $14.99), zero subscriptions, 15-day refund guarantee & 14-day offline grace",
+                    "Zero subscriptions · $6.99 Early Bird (reg. $14.99), 15-day refund guarantee & 14-day offline grace",
                   ].map((item) => (
                     <li key={item} className="flex gap-2.5">
                       <Check className="mt-0.5 size-4 shrink-0 text-sky-400" />
@@ -219,7 +222,7 @@ function WindowsPage() {
                 className="btn-primary group mt-7 inline-flex w-full items-center justify-center gap-2 !bg-sky-500 !text-slate-950 hover:!bg-sky-400 !py-3 !text-sm"
               >
                 <span>
-                  Unlock Lifetime Cleanup · {price.lifetimePrice} Early Bird{" "}
+                  Unlock Lifetime · {price.lifetimePrice} Early Bird{" "}
                   <s className="text-xs font-normal opacity-75">{price.regularPrice}</s>
                 </span>
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
@@ -361,7 +364,7 @@ function WindowsPage() {
             <p className="max-w-md text-sm text-white/70">Download and scan free. Upgrade once only when you want automated &amp; 1-click Recycle-Bin cleanup.</p>
             <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
-                href={WINDOWS_INSTALLER_URL}
+                href={WINDOWS_DOWNLOAD_HREF}
                 download="ScanMyDisk-Setup-x64.exe"
                 data-ml-goal="download_installer"
                 className="btn-primary group !px-7 !py-3.5 !text-base"
@@ -376,14 +379,14 @@ function WindowsPage() {
                 className="btn-secondary group !px-7 !py-3.5 !text-base"
               >
                 <span>
-                  Unlock Lifetime Cleanup · {price.lifetimePrice} Early Bird{" "}
+                  Unlock Lifetime · {price.lifetimePrice} Early Bird{" "}
                   <s className="text-xs font-normal text-muted">{price.regularPrice}</s>
                 </span>
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
               </a>
             </div>
             <p className="max-w-2xl text-xs leading-relaxed text-muted">
-              Free to scan all 9 views, SHA-256 duplicates &amp; profiles · One-time lifetime license to unlock cleanup · Windows 10 &amp; 11 (64-bit) · 100% offline · No account needed
+              Free to scan all 9 views, SHA-256 duplicates &amp; profiles · {price.lifetimePrice} Early Bird (reg. {price.regularPrice}) to unlock cleanup · Windows 10 &amp; 11 (64-bit) · 100% offline · No account needed
             </p>
           </div>
         </div>

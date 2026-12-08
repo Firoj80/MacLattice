@@ -23,7 +23,7 @@ import {
 import { JoinShell } from "@/components/signup/join-shell";
 import { JsonLd } from "@/components/json-ld";
 import { JOIN_FAQ, JOIN_VIEWS } from "@/data/join";
-import { SITE, WINDOWS_INSTALLER_URL, availabilitySentence } from "@/data/site";
+import { SITE, WINDOWS_DOWNLOAD_HREF, availabilitySentence } from "@/data/site";
 import { BUY_HREF } from "@/lib/buy";
 import { HOME_DESCRIPTION, HOME_TITLE, faqJsonLd, pageHead, softwareJsonLd } from "@/lib/seo";
 
@@ -78,7 +78,7 @@ function Hero() {
       </p>
       <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
         <a
-          href={WINDOWS_INSTALLER_URL}
+          href={WINDOWS_DOWNLOAD_HREF}
           download="ScanMyDisk-Setup-x64.exe"
           data-ml-goal="download_installer"
           className="purchase-button group"
@@ -93,14 +93,14 @@ function Hero() {
           className="purchase-button purchase-button-secondary group"
         >
           <span>
-            Unlock Lifetime Cleanup · {price.lifetimePrice} Early Bird{" "}
+            Unlock Lifetime · {price.lifetimePrice} Early Bird{" "}
             <s className="text-xs font-normal text-muted">{price.regularPrice}</s>
           </span>
           <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
         </a>
       </div>
       <p className="mx-auto mt-4 max-w-2xl text-xs leading-relaxed text-muted">
-        Free to scan all 9 views, SHA-256 duplicates &amp; profiles · One-time lifetime license to unlock cleanup · Windows 10 &amp; 11 (64-bit) · 100% offline · No account needed
+        Free to scan all 9 views, SHA-256 duplicates &amp; profiles · {price.lifetimePrice} Early Bird (reg. {price.regularPrice}) to unlock cleanup · Windows 10 &amp; 11 (64-bit) · 100% offline · No account needed
       </p>
       <div className="mt-6 flex flex-col items-center gap-2 text-sm sm:flex-row sm:justify-center sm:gap-8">
         <p className="text-white/80">
@@ -133,7 +133,7 @@ function Hero() {
           <span className="rounded bg-sky-500/10 px-2 py-0.5 text-[10px] font-medium text-sky-400">Free to Scan · Windows</span>
         </div>
         <img
-          src="/windows-real-scan.webp?v=0.1.12"
+          src="/windows-real-scan.webp?v=0.1.13"
           alt="ScanMyDisk Windows disk analyzer treemap"
           width={1680}
           height={882}
@@ -456,7 +456,7 @@ function Pricing() {
               ))}
             </ul>
             <a
-              href={WINDOWS_INSTALLER_URL}
+              href={WINDOWS_DOWNLOAD_HREF}
               download="ScanMyDisk-Setup-x64.exe"
               data-ml-goal="download_installer"
               className="btn-secondary mt-6 inline-flex w-full items-center justify-center gap-2 !py-3 !text-sm"
@@ -491,7 +491,7 @@ function Pricing() {
               data-ml-goal-plan="pro"
               className="purchase-button group mt-6 w-full !bg-sky-500 !text-slate-950 hover:!bg-sky-400"
             >
-              <span>Unlock Lifetime Cleanup · {price.lifetimePrice}</span>
+              <span>Unlock Lifetime · {price.lifetimePrice} Early Bird</span>
               <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
             </a>
           </div>
@@ -586,13 +586,13 @@ function Pricing() {
                 className="purchase-button group w-full !bg-sky-500 !text-slate-950 hover:!bg-sky-400"
               >
                 <span>
-                  Unlock Lifetime Cleanup · {price.lifetimePrice} Early Bird{" "}
+                  Unlock Lifetime · {price.lifetimePrice} Early Bird{" "}
                   <s className="text-xs font-normal opacity-70">{price.regularPrice}</s>
                 </span>
                 <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
               </a>
               <a
-                href={WINDOWS_INSTALLER_URL}
+                href={WINDOWS_DOWNLOAD_HREF}
                 download="ScanMyDisk-Setup-x64.exe"
                 data-ml-goal="download_installer"
                 className="purchase-button purchase-button-secondary w-full"
@@ -784,7 +784,7 @@ function Close() {
         </p>
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a
-            href={WINDOWS_INSTALLER_URL}
+            href={WINDOWS_DOWNLOAD_HREF}
             download="ScanMyDisk-Setup-x64.exe"
             data-ml-goal="download_installer"
             className="btn-primary group !px-8 !py-4 !text-base shadow-[0_0_30px_rgba(255,255,255,0.25)]"
@@ -799,14 +799,14 @@ function Close() {
             className="purchase-button purchase-button-secondary group !px-7 !py-3.5"
           >
             <span>
-              Unlock Lifetime Cleanup · {price.lifetimePrice} Early Bird{" "}
+              Unlock Lifetime · {price.lifetimePrice} Early Bird{" "}
               <s className="text-xs font-normal text-muted">{price.regularPrice}</s>
             </span>
             <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
           </a>
         </div>
         <p className="mx-auto mt-4 max-w-2xl text-xs leading-relaxed text-white/55">
-          Free to scan all 9 views, SHA-256 duplicates &amp; profiles · One-time lifetime license to unlock cleanup · Windows 10 &amp; 11 (64-bit) · 100% offline · No account needed
+          Free to scan all 9 views, SHA-256 duplicates &amp; profiles · {price.lifetimePrice} Early Bird (reg. {price.regularPrice}) to unlock cleanup · Windows 10 &amp; 11 (64-bit) · 100% offline · No account needed
         </p>
       </div>
     </section>

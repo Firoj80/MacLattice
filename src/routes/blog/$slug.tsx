@@ -8,9 +8,9 @@ import { MarkdownBody } from "@/components/markdown-body";
 import { SiteShell } from "@/components/site-shell";
 import { blogSeoDescription, blogSeoTitle } from "@/data/blog-seo";
 import { getPost, isMacStorageGuide, relatedPosts } from "@/data/blog";
-import { SITE, WINDOWS_INSTALLER_URL } from "@/data/site";
+import { SITE, WINDOWS_DOWNLOAD_HREF } from "@/data/site";
 import { BUY_HREF } from "@/lib/buy";
-import { blogPostingJsonLd, extractFaqsFromMarkdown, faqJsonLd, ogImage, pageHead, softwareJsonLd } from "@/lib/seo";
+import { blogPostingJsonLd, extractFaqsFromMarkdown, faqJsonLd, ogImage, pageHead } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 import { recordPostView } from "@/lib/post-views";
 
@@ -25,8 +25,19 @@ export const Route = createFileRoute("/blog/$slug")({
     }
     const post = getPost(params.slug);
     if (!post) throw notFound();
-    return { post, related: relatedPosts(params.slug) };
+    const related = relatedPosts(params.slug).map(({ slug, title, excerpt, date, tags, author }) => ({
+      slug,
+      title,
+      excerpt,
+      date,
+      tags,
+      author,
+    }));
+    return { post, related };
   },
+  headers: () => ({
+    "Cache-Control": "public, max-age=0, s-maxage=60, stale-while-revalidate=300",
+  }),
   head: ({ loaderData }) => {
     if (!loaderData) {
       return pageHead({
@@ -84,7 +95,6 @@ function BlogPostPage() {
 
   return (
     <SiteShell>
-      <JsonLd data={softwareJsonLd()} />
       <JsonLd
         data={blogPostingJsonLd({
           title: post.title,
@@ -137,7 +147,7 @@ function BlogPostPage() {
               </div>
               <div className="flex shrink-0 flex-wrap items-center gap-2.5">
                 <a
-                  href={WINDOWS_INSTALLER_URL}
+                  href={WINDOWS_DOWNLOAD_HREF}
                   download="ScanMyDisk-Setup-x64.exe"
                   data-ml-goal="download_installer"
                   className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-primary-fg transition-all hover:brightness-110"

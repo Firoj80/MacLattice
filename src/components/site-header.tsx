@@ -3,10 +3,13 @@ import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { HeaderBuy } from "@/components/header-buy";
 import { BrandMark } from "@/components/brand";
+import { useLocalPricing } from "@/components/local-pricing";
 import { MAIN_NAV } from "@/data/nav";
+import { BUY_HREF } from "@/lib/buy";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const price = useLocalPricing();
 
   return (
     <nav className="fixed top-0 z-50 w-full border-b border-white/5 bg-black/80 backdrop-blur-xl">
@@ -57,6 +60,15 @@ export function SiteHeader() {
               </Link>
             ))}
             <HeaderBuy className="mt-3 w-full justify-center" />
+            <a
+              href={BUY_HREF}
+              data-ml-goal="initiate_checkout"
+              data-ml-goal-plan="pro"
+              onClick={() => setOpen(false)}
+              className="mt-2 block rounded-lg px-3 py-2 text-center text-xs font-medium text-sky-400 hover:bg-fg/5"
+            >
+              Unlock Lifetime · {price.lifetimePrice} Early Bird
+            </a>
           </div>
         </div>
       ) : null}

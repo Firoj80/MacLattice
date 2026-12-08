@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { HeaderBuy } from "@/components/header-buy";
+import { BUY_HREF } from "@/lib/buy";
 import { BrandMark } from "@/components/brand";
 import { CodeHypeBadge } from "@/components/codehype-badge";
 import { FOOTER_LEGAL, FOOTER_PRODUCT, FOOTER_SUPPORT, MAIN_NAV, type NavItem } from "@/data/nav";
@@ -72,6 +73,16 @@ function JoinHeader() {
                 className="rounded-lg px-3 py-2.5 text-sm font-medium text-muted transition-colors hover:bg-white/[0.08] hover:text-white"
               />
             ))}
+            <div className="mt-2 border-t border-white/10 pt-2 sm:hidden">
+              <a
+                href={BUY_HREF}
+                data-ml-goal="initiate_checkout"
+                data-ml-goal-plan="pro"
+                className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-sky-400 hover:bg-white/[0.08]"
+              >
+                Unlock Lifetime · {SITE.lifetimePrice} Early Bird
+              </a>
+            </div>
           </div>
         </div>
       ) : null}

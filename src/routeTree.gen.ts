@@ -33,6 +33,7 @@ import { Route as ApiOgRouteImport } from './routes/api/og'
 import { Route as ApiPricingRouteImport } from './routes/api/pricing'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
+import { Route as DownloadWindowsRouteImport } from './routes/download/windows'
 import { Route as ResearchIndexRouteImport } from './routes/research/index'
 import { Route as ResearchGuidesRouteImport } from './routes/research/guides'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
@@ -165,6 +166,11 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DownloadWindowsRoute = DownloadWindowsRouteImport.update({
+  id: '/download/windows',
+  path: '/download/windows',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResearchIndexRoute = ResearchIndexRouteImport.update({
   id: '/research/',
   path: '/research/',
@@ -245,6 +251,7 @@ export interface FileRoutesByFullPath {
   '/api/og': typeof ApiOgRoute
   '/api/pricing': typeof ApiPricingRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/download/windows': typeof DownloadWindowsRoute
   '/research/guides': typeof ResearchGuidesRoute
   '/blog/': typeof BlogIndexRoute
   '/research/': typeof ResearchIndexRoute
@@ -282,6 +289,7 @@ export interface FileRoutesByTo {
   '/api/og': typeof ApiOgRoute
   '/api/pricing': typeof ApiPricingRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/download/windows': typeof DownloadWindowsRoute
   '/research/guides': typeof ResearchGuidesRoute
   '/blog': typeof BlogIndexRoute
   '/research': typeof ResearchIndexRoute
@@ -320,6 +328,7 @@ export interface FileRoutesById {
   '/api/og': typeof ApiOgRoute
   '/api/pricing': typeof ApiPricingRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/download/windows': typeof DownloadWindowsRoute
   '/research/guides': typeof ResearchGuidesRoute
   '/blog/': typeof BlogIndexRoute
   '/research/': typeof ResearchIndexRoute
@@ -359,6 +368,7 @@ export interface FileRouteTypes {
     | '/api/og'
     | '/api/pricing'
     | '/blog/$slug'
+    | '/download/windows'
     | '/research/guides'
     | '/blog/'
     | '/research/'
@@ -396,6 +406,7 @@ export interface FileRouteTypes {
     | '/api/og'
     | '/api/pricing'
     | '/blog/$slug'
+    | '/download/windows'
     | '/research/guides'
     | '/blog'
     | '/research'
@@ -433,6 +444,7 @@ export interface FileRouteTypes {
     | '/api/og'
     | '/api/pricing'
     | '/blog/$slug'
+    | '/download/windows'
     | '/research/guides'
     | '/blog/'
     | '/research/'
@@ -471,6 +483,7 @@ export interface RootRouteChildren {
   ApiOgRoute: typeof ApiOgRoute
   ApiPricingRoute: typeof ApiPricingRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  DownloadWindowsRoute: typeof DownloadWindowsRoute
   ResearchGuidesRoute: typeof ResearchGuidesRoute
   BlogIndexRoute: typeof BlogIndexRoute
   ResearchIndexRoute: typeof ResearchIndexRoute
@@ -655,6 +668,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/download/windows': {
+      id: '/download/windows'
+      path: '/download/windows'
+      fullPath: '/download/windows'
+      preLoaderRoute: typeof DownloadWindowsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/research/': {
       id: '/research/'
       path: '/research'
@@ -759,6 +779,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiOgRoute: ApiOgRoute,
   ApiPricingRoute: ApiPricingRoute,
   BlogSlugRoute: BlogSlugRoute,
+  DownloadWindowsRoute: DownloadWindowsRoute,
   ResearchGuidesRoute: ResearchGuidesRoute,
   BlogIndexRoute: BlogIndexRoute,
   ResearchIndexRoute: ResearchIndexRoute,

@@ -8,9 +8,10 @@ import {
   socialAvailability,
 } from "@/data/site";
 
-export const HOME_TITLE = "ScanMyDisk – Visual Disk Space Analyzer for Windows/macOS";
+export const HOME_TITLE = "Scan My Disk — Free-to-Scan Windows 11 Disk Analyzer & Cleaner";
 
-export const HOME_DESCRIPTION = `ScanMyDisk helps you visualize disk usage, find large files, duplicates, caches and cleanup opportunities. ${availabilitySentence()}`;
+export const HOME_DESCRIPTION =
+  "Free-to-scan Windows 11 & 10 visual disk space analyzer and safe Recycle-Bin disk cleaner with 9 views, SHA-256 duplicates, Cleanup Profiles & $6.99 Early Bird (reg. $14.99) lifetime license.";
 
 export const TWITTER_TITLE = "ScanMyDisk – Visual Disk Space Analyzer";
 
@@ -164,6 +165,15 @@ export function softwareJsonLd() {
   };
 }
 
+function cleanFaqSchemaText(text: string): string {
+  return text
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/\\\\/g, "\\")
+    .replace(/[`*#]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export function extractFaqsFromMarkdown(markdown: string): { q: string; a: string }[] {
   const faqMatch = markdown.match(/(?:^|\n)## (?:[^\n]*FAQ[^\n]*|Frequently Asked Questions[^\n]*)\s*\n([\s\S]*)$/i);
   if (!faqMatch) return [];
@@ -178,15 +188,8 @@ export function extractFaqsFromMarkdown(markdown: string): { q: string; a: strin
     const newlineIndex = trimmed.indexOf("\n");
     if (newlineIndex === -1) continue;
 
-    const q = trimmed.slice(0, newlineIndex).trim().replace(/\?+$/, "?");
-    const rawAnswer = trimmed.slice(newlineIndex + 1).trim();
-
-    // Clean markdown formatting (links, bold, code) for plain text schema answer
-    const a = rawAnswer
-      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-      .replace(/[`*#]/g, "")
-      .replace(/\s+/g, " ")
-      .trim();
+    const q = cleanFaqSchemaText(trimmed.slice(0, newlineIndex)).replace(/\?+$/, "?");
+    const a = cleanFaqSchemaText(trimmed.slice(newlineIndex + 1));
 
     if (q && a) {
       items.push({ q, a });
@@ -202,10 +205,10 @@ export function faqJsonLd(items: readonly { q: string; a: string }[] = PLATFORM_
     "@type": "FAQPage",
     mainEntity: items.map((item) => ({
       "@type": "Question",
-      name: item.q,
+      name: cleanFaqSchemaText(item.q),
       acceptedAnswer: {
         "@type": "Answer",
-        text: item.a,
+        text: cleanFaqSchemaText(item.a),
       },
     })),
   };

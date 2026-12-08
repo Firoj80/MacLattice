@@ -122,7 +122,7 @@ Instead of checking each category manually, use a disk space analyzer to see you
 
 Once you've identified the culprits, stage them in the **Cleanup Queue** for review. Everything routes strictly to the Windows Recycle Bin first—permanent deletion is explicitly aborted.
 
-[**Scan Your C: Drive Free →**](https://github.com/Firoj80/MacLattice/releases/download/windows-v0.1.13/ScanMyDisk-Setup-x64.exe) · [**Unlock Lifetime Cleanup ($6.99 Early Bird, reg. $14.99) →**](/buy)
+[**Scan Your C: Drive Free →**](/download/windows) · [**Unlock Lifetime Cleanup ($6.99 Early Bird, reg. $14.99) →**](/buy)
 
 ## C: Drive Full FAQs
 

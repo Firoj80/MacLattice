@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Download } from "lucide-react";
 import { useLocalPricing } from "@/components/local-pricing";
-import { SITE, WINDOWS_INSTALLER_URL, availabilitySentence } from "@/data/site";
+import { SITE, WINDOWS_DOWNLOAD_HREF, availabilitySentence } from "@/data/site";
 import { BUY_HREF } from "@/lib/buy";
 
 export function BlogCta({ isMac = false }: { isMac?: boolean } = {}) {
@@ -22,7 +22,7 @@ export function BlogCta({ isMac = false }: { isMac?: boolean } = {}) {
             </p>
             <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center md:justify-start">
               <a
-                href={WINDOWS_INSTALLER_URL}
+                href={WINDOWS_DOWNLOAD_HREF}
                 download="ScanMyDisk-Setup-x64.exe"
                 data-ml-goal="download_installer"
                 className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-primary-fg shadow-lg transition-all hover:brightness-110 sm:w-auto"

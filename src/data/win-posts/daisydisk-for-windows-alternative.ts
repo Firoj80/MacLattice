@@ -28,7 +28,7 @@ Most legacy Windows tools (like WinDirStat or TreeSize) offer none of this—the
 ### 1. True Sunburst Visualization on Windows
 Scan My Disk includes a full **interactive Sunburst view** identical in concept to DaisyDisk. Concentric rings display your drive from the root directory outward. Hovering over any sector shows the exact folder path, size, and file count. Clicking navigates inward, and clicking the center ring steps backward.
 
-### 2. Eight Additional Map Modes (9 Explore Views Total)
+### 2. All 9 Explore Views Included (Beyond Sunburst)
 While DaisyDisk only offers a sunburst view, Scan My Disk lets you toggle free between **9 Explore Views** on the exact same scan:
 - **Sunburst** (DaisyDisk-style radial map)
 - **Treemap** (WinDirStat-style interactive blocks)

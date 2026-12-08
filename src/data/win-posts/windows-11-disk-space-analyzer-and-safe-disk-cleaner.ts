@@ -10,7 +10,7 @@ export const windowsDiskSpaceAnalyzerSafeCleanerBody = `If your Windows 11 \`C:\
 *Real Scan My Disk v0.1.13 capture: inspecting a 304 MB \`node_modules\` folder inside Treemap view with live 5-tier Delete Guidance, impact explanation, and reversible Cleanup Queue staging.*
 
 > **Free to Download & Scan · Zero Telemetry · Zero Subscriptions:**
-> **[Download Free for Windows (v0.1.13)](https://github.com/Firoj80/MacLattice/releases/download/windows-v0.1.13/ScanMyDisk-Setup-x64.exe)** to scan unlimited drives and explore all 9 maps forever — or **[Unlock Lifetime Cleanup for $6.99 Early Bird (reg. $14.99)](/buy)** (one-time payment, first 20 early-bird spots, 15-day refund guarantee).
+> **[Download Free for Windows (v0.1.13)](/download/windows)** to scan unlimited drives and explore all 9 maps forever — or **[Unlock Lifetime Cleanup for $6.99 Early Bird (reg. $14.99)](/buy)** (one-time payment, first 20 early-bird spots, 15-day refund guarantee).
 
 ---
 
@@ -191,7 +191,7 @@ Uninstalling bloated apps in Windows Settings often leaves gigabytes orphaned in
 
 ## Step-by-Step: Clean a Full Windows 11 C: Drive Safely in Under 5 Minutes
 
-1. **[Download Scan My Disk free (v0.1.13)](https://github.com/Firoj80/MacLattice/releases/download/windows-v0.1.13/ScanMyDisk-Setup-x64.exe)** (64-bit Windows 10 & Windows 11, runs 100% offline with no login).
+1. **[Download Scan My Disk free (v0.1.13)](/download/windows)** (64-bit Windows 10 & Windows 11, runs 100% offline with no login).
 2. Click **Scan full PC** (or **Scan Home** to focus on \`C:\\Users\\<YourName>\\\` in seconds).
 3. Start in **Treemap** or **Age Map** to identify the biggest & oldest top-level folders — check our dedicated guides before manually deleting sensitive directories:
    - [Full Windows 11 C: Drive Cleanup Checklist](/blog/c-drive-full-windows-11-cleanup-guide)
@@ -202,7 +202,7 @@ Uninstalling bloated apps in Windows Settings often leaves gigabytes orphaned in
 4. Open **Cleanup Profiles → Developer / Video Editor / General Maintenance** or **Suggestions**, check only verified safe or regenerable targets, and stage them into **Cleanup Queue**.
 5. To execute cleanups directly inside Scan My Disk and unlock scheduled maintenance, **[upgrade once for $6.99 Early Bird (reg. $14.99)](/buy)** — click **Move to Recycle Bin…**, test your PC for 48 hours, and empty the Windows Recycle Bin once everything looks great.
 
-**[Download Free for Windows (v0.1.13) →](https://github.com/Firoj80/MacLattice/releases/download/windows-v0.1.13/ScanMyDisk-Setup-x64.exe)** · **[Unlock Lifetime Cleanup ($6.99 Early Bird · reg. $14.99) →](/buy)**
+**[Download Free for Windows (v0.1.13) →](/download/windows)** · **[Unlock Lifetime Cleanup ($6.99 Early Bird · reg. $14.99) →](/buy)**
 
 ---
 

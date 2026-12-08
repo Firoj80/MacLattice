@@ -158,7 +158,8 @@ function ThanksPage() {
                 </a>
               ) : (
                 <a
-                  href="/api/download"
+                  href="/download/windows"
+                  download="ScanMyDisk-Setup-x64.exe"
                   data-ml-goal="download_installer"
                   className="btn-primary group mt-4 w-full !py-3.5 !text-sm shadow-[0_0_24px_rgba(255,255,255,0.2)]"
                 >

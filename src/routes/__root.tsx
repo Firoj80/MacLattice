@@ -2,6 +2,7 @@ import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-r
 import { HOME_DESCRIPTION, HOME_TITLE } from "@/lib/seo";
 import appCss from "../styles.css?url";
 import { WebsiteAnalytics } from "@/components/website-analytics";
+import { SmartScreenToast } from "@/components/smartscreen-toast";
 import { LocalPricingProvider } from "@/components/local-pricing";
 import { getLocalPrice } from "@/lib/local-price";
 
@@ -51,6 +52,7 @@ export const Route = createRootRoute({
       </head>
       <body className="bg-bg font-sans text-fg antialiased">
         <LocalPricingProvider initial={price}><Outlet /></LocalPricingProvider>
+        <SmartScreenToast />
         <WebsiteAnalytics />
         <Scripts />
       </body>

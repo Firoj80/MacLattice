@@ -119,7 +119,7 @@ I built it this way because the scariest thing a disk tool can do is delete some
 
 Scan My Disk is built for Windows 10 and Windows 11 users who want **9 Explore Views** plus real cleanup safety in one app: 5-Tier Delete Guidance, SHA-256 content-hash duplicate finding, scan snapshot comparison, Cleanup Profiles, a unified Win32 + MSIX uninstaller with \`AppData\` backup, and a Recycle-Bin-only Cleanup Queue before anything is removed.
 
-Previously, readers looking purely for free disk mapping might have defaulted to WinDirStat or WizTree just to avoid paying upfront. With v0.1.12+, **Scan My Disk is now free to download and scan too**—you get all 9 interactive visualizations and full discovery at zero cost, and only pay once (**$6.99 Early Bird, reg. $14.99**) if you want one-click safe cleanup execution, profile batch cleaning, and scheduled background maintenance.
+Previously, readers looking purely for free disk mapping might have defaulted to WinDirStat or WizTree just to avoid paying upfront. With v0.1.13, **Scan My Disk is free to download and scan too**—you get all 9 interactive visualizations and full discovery at zero cost, and only pay once (**$6.99 Early Bird, reg. $14.99**) if you want one-click safe cleanup execution, profile batch cleaning, and scheduled background maintenance.
 
 If you are on a Mac, this release is not for you yet—the current build is Windows-only, with macOS coming soon. If you strictly require an un-installed portable binary on a locked-down USB stick, a portable tool makes more sense; otherwise, Scan My Disk replaces the whole stack.
 
@@ -139,6 +139,6 @@ If you are on a Mac, this release is not for you yet—the current build is Wind
 
 ## Get Scan My Disk
 
-- **[Download Free for Windows (v0.1.13 Setup) →](https://github.com/Firoj80/MacLattice/releases/download/windows-v0.1.13/ScanMyDisk-Setup-x64.exe)**
+- **[Download Free for Windows (v0.1.13 Setup) →](/download/windows)**
 - **[Unlock Lifetime Cleanup ($6.99 Early Bird, reg. $14.99) →](/buy)** with a 15-day refund guarantee.
 `;

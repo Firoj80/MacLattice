@@ -75,7 +75,7 @@ export const JOIN_TOOLKIT = [
   {
     name: "Intelligent search",
     body: "Search the scan in seconds, including folders the file manager usually hides.",
-    image: "/feature-search.webp?v=0.1.12",
+    image: "/feature-search.webp?v=0.1.13",
   },
   {
     name: "Quick Wins on arrival",
@@ -100,12 +100,12 @@ export const JOIN_TOOLKIT = [
   {
     name: "Real-time monitoring",
     body: "Watch CPU load, memory pressure, and network activity while a heavy build is running so you can see what is actually bottlenecking the machine.",
-    image: "/windows-features/monitor.webp?v=0.1.12",
+    image: "/windows-features/monitor.webp?v=0.1.13",
   },
   {
     name: "Beautiful themes",
     body: "Forest, Ocean, and Aurora. Themes that stay readable in dark mode.",
-    image: "/foresttheme.webp?v=0.1.12",
+    image: "/foresttheme.webp?v=0.1.13",
   },
   {
     name: "Blazing native scan",
@@ -128,7 +128,7 @@ export const JOIN_SIGNATURE = [
       "See every extra copy of the same file, grouped in one place.",
       "Delete the unnecessary copies safely after you review the set.",
     ],
-    image: "/windows-features/duplicates.webp?v=0.1.12",
+    image: "/windows-features/duplicates.webp?v=0.1.13",
     imageAlt: "Scan My Disk duplicate groups with size bars and keep/delete actions",
   },
   {
@@ -141,7 +141,7 @@ export const JOIN_SIGNATURE = [
       "Compare it against a later scan whenever the drive fills up.",
       "See new files, deleted files, size up or down, and the folder doing the damage.",
     ],
-    image: "/windows-features/snapshots.webp?v=0.1.12",
+    image: "/windows-features/snapshots.webp?v=0.1.13",
     imageAlt: "Scan My Disk comparing two scans with new growth highlighted",
   },
   {
@@ -159,15 +159,25 @@ export const JOIN_SIGNATURE = [
   },
 ] as const;
 
+const DEDUPED_PLATFORM_FAQ = PLATFORM_FAQ.filter(
+  (item) =>
+    item.q !== "What does ScanMyDisk do?" &&
+    item.q !== "Does ScanMyDisk upload my files?",
+);
+
 export const JOIN_FAQ = [
-  ...PLATFORM_FAQ,
   {
-    q: "What does Scan My Disk actually do?",
-    a: `It scans a drive or folder and maps every byte, then gives you ${JOIN_VIEWS.length} ways to look at the result — ${JOIN_VIEWS.map((view) => view.name.toLowerCase()).slice(0, -1).join(", ")} and ${JOIN_VIEWS[JOIN_VIEWS.length - 1]?.name.toLowerCase()}. From there you can find duplicates, compare saved scans, run a cleanup preset, uninstall leftovers, or stage files for review.`,
+    q: "Can I try Scan My Disk for free before buying?",
+    a: "Yes. Downloading and scanning are 100% free forever — explore all 9 visual views, 5-Tier Delete Guidance, SHA-256 duplicate discovery, Cleanup Profiles previews, Storage Snapshots, Live Monitor, and non-destructive Image Optimization at no cost. Unlock Cleanup Queue execution, 1-click Profile cleanups, and scheduled maintenance with our one-time $6.99 Early Bird (reg. $14.99) lifetime license.",
   },
   {
-    q: "Is Scan My Disk free to use?",
-    a: "Yes. Downloading and scanning are 100% free forever — explore all 9 visual views, 5-Tier Delete Guidance, SHA-256 duplicate discovery, Cleanup Profiles previews, Storage Snapshots, Live Monitor, and Image Optimization at no cost. A one-time lifetime license ($6.99 Early Bird for the first 20 licenses, reg. $14.99) unlocks executing cleanups.",
+    q: "Why does Windows SmartScreen pop up on first install?",
+    a: "Because Scan My Disk is a newer indie Windows app, Microsoft SmartScreen may ask once for confirmation on first install until Defender reputation finishes building. Simply click More info → Run anyway. The installer contains zero ads or telemetry, and scanning runs 100% offline.",
+  },
+  ...DEDUPED_PLATFORM_FAQ,
+  {
+    q: "What does Scan My Disk actually do?",
+    a: `It scans a drive or folder and maps every byte, then gives you ${JOIN_VIEWS.length} Explore Views — ${JOIN_VIEWS.map((view) => view.name.toLowerCase()).slice(0, -1).join(", ")} and ${JOIN_VIEWS[JOIN_VIEWS.length - 1]?.name.toLowerCase()}. From there you can inspect 5-Tier Delete Guidance, find SHA-256 duplicates, compare snapshots, run a Cleanup Profile, uninstall leftovers with AppData backup, or stage files safely into the Recycle Bin.`,
   },
   {
     q: "Do I need an account?",
