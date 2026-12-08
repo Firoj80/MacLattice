@@ -81,6 +81,8 @@ Before deleting a single file:
 3. **If you still use the app:** Expand that specific app's folder inside **ScanMyDisk** and clean **only** its \`TempState\`, \`AC\\INetCache\`, or \`LocalCache\` subfolders via the **Cleanup Queue** — never touch \`Settings\` or \`LocalState\` unless you want to wipe the app's local data.
 4. **If \`MicrosoftWindows.Client.WebExperience\` is bloated:** Turn off unused Widgets in Taskbar settings, or run \`winget uninstall "Windows Web Experience Pack"\` only if you intentionally want to remove the Windows 11 Widgets board.
 
+> **Deep dive:** Have 20–80 GB stuck inside \`Packages\`? Read our dedicated [Can I Delete AppData\\Local\\Packages in Windows 11? Guide](/blog/can-i-delete-appdata-local-packages-windows-11) for a subfolder-by-subfolder breakdown of \`TempState\`, \`AC\\INetCache\`, \`LocalCache\`, and \`LocalState\`.
+
 ---
 
 ## 5. \`AppData\\Local\\Programs\` — **Do NOT Delete Manually (Actual Installed Software Lives Here)**

@@ -1,11 +1,16 @@
 export const BLOG_SEO: Record<string, { description: string; title?: string }> = {
+  "can-i-delete-appdata-local-packages-windows-11": {
+    title: "Can I Delete AppData\\Local\\Packages? (Windows 11 Guide)",
+    description:
+      "Is AppData\\Local\\Packages eating 20–50 GB on C:? Learn what's inside, why deleting the whole folder breaks Windows 11, and how to clean bloated subfolders safely.",
+  },
   "appdata-local-locallow-safe-to-delete-windows-11": {
     title: "AppData\\Local & LocalLow: What's Safe to Delete in Windows 11",
     description:
       "AppData eating 50–100 GB on C:? See which AppData\\Local and LocalLow folders are safe to delete (Temp, CrashDumps, D3DSCache, Packages) and clean safely.",
   },
   "what-is-programdata-windows-11-safe-to-delete": {
-    title: "What Is C:\\ProgramData (%ProgramData%) & What's Safe to Delete?",
+    title: "%ProgramData% (C:\\ProgramData) in Windows 11: What's Safe to Delete?",
     description:
       "Is C:\\ProgramData eating drive space? Learn what %ProgramData% does in Windows 11, which subfolders are safe to clean, and what you must never delete.",
   },

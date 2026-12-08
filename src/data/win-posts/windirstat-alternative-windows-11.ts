@@ -94,7 +94,7 @@ Beyond visualization, Scan My Disk includes everything WinDirStat lacks:
 
 ## Can WinDirStat Scan Network Drives on Windows 11?
 
-Yes—WinDirStat can scan mapped network drives (Z:\\\\, etc.), but it uses the same slow single-threaded directory-walk API, so network scans are especially painful. **[Scan My Disk](/buy)** also supports mapped folders and uses a modern parallel walker to keep browsing responsive.
+Yes—WinDirStat can scan mapped network drives (Z:\\, etc.), but it uses the same slow single-threaded directory-walk API, so network scans are especially painful. **[Scan My Disk](/buy)** also supports mapped folders and uses a modern parallel walker to keep browsing responsive.
 
 ## Is WinDirStat Still Worth Installing in 2026?
 
