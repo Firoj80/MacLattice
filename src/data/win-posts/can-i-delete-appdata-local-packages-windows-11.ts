@@ -84,7 +84,7 @@ Follow this order so you reclaim maximum gigabytes with zero broken Store apps:
 3. **Visually clean \`TempState\` & \`AC\\INetCache\`:** Open \`AppData\\Local\\Packages\` in **[ScanMyDisk](/windows)**, drill into the largest remaining folders, and add only \`TempState\` and \`AC\\INetCache\` contents to the **Cleanup Queue**.
 4. **Verify before emptying Recycle Bin:** Because **ScanMyDisk’s Cleanup Queue** sends everything to the **Recycle Bin** rather than permanent deletion, launch your key Store apps (Start Menu, Store, WhatsApp, Xbox) after cleaning. Once everything works normally, empty the Recycle Bin to lock in your reclaimed space.
 
-*(Still low on space after cleaning \`Packages\`? Check our companion guides on [what is safe to delete in C:\\ProgramData (%ProgramData%)](/blog/what-is-programdata-windows-11-safe-to-delete), [cleaning uninstalled AppData & ProgramData leftovers](/blog/clean-appdata-programdata-leftovers-windows), and our full [Windows 11 C: Drive Full Cleanup Guide](/blog/c-drive-full-windows-11-cleanup-guide).)*
+*(Want the complete walkthrough of Scan My Disk's 9 interactive views, Developer/Video Cleanup Profiles, and Recycle-Bin-only protection? See our **[Windows 11 Disk Space Analyzer & Safe Disk Cleaner Guide](/blog/windows-11-disk-space-analyzer-and-safe-disk-cleaner)** — or check our companion guides on [what is safe to delete in C:\\ProgramData (%ProgramData%)](/blog/what-is-programdata-windows-11-safe-to-delete), [cleaning uninstalled AppData & ProgramData leftovers](/blog/clean-appdata-programdata-leftovers-windows), and our full [Windows 11 C: Drive Full Cleanup Guide](/blog/c-drive-full-windows-11-cleanup-guide).)*
 
 ---
 

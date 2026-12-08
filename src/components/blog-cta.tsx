@@ -44,7 +44,11 @@ export function BlogCta({ isMac = false }: { isMac?: boolean } = {}) {
               <p>
                 Free to scan all 9 views, SHA-256 duplicates &amp; profiles · 15-day refund guarantee · 100% offline
               </p>
-              <Link to="/windows" className="inline-flex items-center justify-center gap-1 font-medium text-primary hover:underline md:justify-start">
+              <Link
+                to="/blog/$slug"
+                params={{ slug: "windows-11-disk-space-analyzer-and-safe-disk-cleaner" }}
+                className="inline-flex items-center justify-center gap-1 font-medium text-primary hover:underline md:justify-start"
+              >
                 <span>Read the full Scan My Disk Windows 11 feature guide →</span>
               </Link>
             </div>

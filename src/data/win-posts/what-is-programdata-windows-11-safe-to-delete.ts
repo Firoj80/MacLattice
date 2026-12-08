@@ -230,9 +230,9 @@ If you want maximum space back with zero risk of breaking Windows, follow this e
 4. **Use built-in tools for system databases** → Rebuild the Windows Search Index via *Indexing Options*, prune Containers via Docker, and trim \`Package Cache\` through Visual Studio Installer.
 5. **Use a Reversible Safety Net** → Move manual deletions to the Recycle Bin first (ScanMyDisk's **Cleanup Queue** enforces this automatically) and wait 48–72 hours before permanently emptying it.
 
-**[Get ScanMyDisk for Windows ($6.99 Lifetime) →](/buy)**
+**[Get ScanMyDisk for Windows ($6.99 Early Bird · reg. $14.99) →](/buy)**
 
-*(Still low on disk space even after trimming \`ProgramData\`? Follow our full [Windows 11 C: Drive Full Cleanup Guide](/blog/c-drive-full-windows-11-cleanup-guide) to track down hibernation files, shadow copies, and massive user caches.)*
+*(Want the complete walkthrough of Scan My Disk's 9 views, Cleanup Profiles, SHA-256 duplicate finder, and Recycle-Bin safety net? Read our **[Windows 11 Disk Space Analyzer & Safe Disk Cleaner Guide](/blog/windows-11-disk-space-analyzer-and-safe-disk-cleaner)** — or follow our full [Windows 11 C: Drive Full Cleanup Guide](/blog/c-drive-full-windows-11-cleanup-guide) to track down hibernation files, shadow copies, and massive user caches.)*
 
 ---
 

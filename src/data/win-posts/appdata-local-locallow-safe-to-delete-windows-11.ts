@@ -164,9 +164,9 @@ Follow this 5-minute safe cleanup routine instead:
 5. **Check for hidden duplicates:** Run **ScanMyDisk’s Content-Hash Duplicate Finder** on your User folder to catch duplicate installers, media backups, or archive files you didn't realize existed.
 6. **Review & Recycle:** Confirm the **Cleanup Queue** so everything goes to the **Recycle Bin** first. Reboot, verify your apps open normally, and empty the Recycle Bin to lock in your free space.
 
-**[Get ScanMyDisk for Windows ($6.99 Lifetime) →](/buy)**
+**[Get ScanMyDisk for Windows ($6.99 Early Bird · reg. $14.99) →](/buy)**
 
-*(Also have a massive \`C:\\ProgramData\` folder? Check our companion [C:\\ProgramData (%ProgramData%) Safe-to-Delete Reference Guide](/blog/what-is-programdata-windows-11-safe-to-delete) and our [AppData & ProgramData Uninstalled Leftovers Guide](/blog/clean-appdata-programdata-leftovers-windows).)*
+*(Looking for a complete walkthrough of Scan My Disk's 9 visual views, Cleanup Profiles, and Recycle-Bin-only safety? Read our **[Windows 11 Disk Space Analyzer & Safe Disk Cleaner Guide](/blog/windows-11-disk-space-analyzer-and-safe-disk-cleaner)**, or check our companion [C:\\ProgramData (%ProgramData%) Safe-to-Delete Reference Guide](/blog/what-is-programdata-windows-11-safe-to-delete) and [AppData & ProgramData Uninstalled Leftovers Guide](/blog/clean-appdata-programdata-leftovers-windows).)*
 
 ---
 

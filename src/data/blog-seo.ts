@@ -1,4 +1,9 @@
 export const BLOG_SEO: Record<string, { description: string; title?: string }> = {
+  "windows-11-disk-space-analyzer-and-safe-disk-cleaner": {
+    title: "Windows 11 Disk Space Analyzer & Safe Disk Cleaner | Scan My Disk",
+    description:
+      "Download Scan My Disk (v0.1.13) free for Windows 10 & 11. Map storage across 9 views, detect SHA-256 duplicates, inspect 5-tier Delete Guidance, and clean safely via Recycle Bin.",
+  },
   "can-i-delete-appdata-local-packages-windows-11": {
     title: "Can I Delete AppData\\Local\\Packages? (Windows 11 Guide)",
     description:

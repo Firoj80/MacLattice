@@ -14,6 +14,7 @@ import { daisydiskWindowsAlternativeBody } from "./win-posts/daisydisk-for-windo
 import { programDataGuideBody } from "./win-posts/what-is-programdata-windows-11-safe-to-delete.ts";
 import { appDataLocalGuideBody } from "./win-posts/appdata-local-locallow-safe-to-delete-windows-11.ts";
 import { canIDeleteAppDataLocalPackagesBody } from "./win-posts/can-i-delete-appdata-local-packages-windows-11.ts";
+import { windowsDiskSpaceAnalyzerSafeCleanerBody } from "./win-posts/windows-11-disk-space-analyzer-and-safe-disk-cleaner.ts";
 
 export type BlogPost = {
   slug: string;
@@ -26,6 +27,16 @@ export type BlogPost = {
 };
 
 export const posts: BlogPost[] = [
+  {
+    slug: "windows-11-disk-space-analyzer-and-safe-disk-cleaner",
+    author: "Firoj Alam",
+    date: "2026-12-08",
+    title: "Scan My Disk for Windows 11: Free Disk Space Analyzer & Safe Disk Cleaner",
+    tags: ["Windows", "Windows 11", "Disk Space Analyzer", "Disk Cleaner", "C: Drive", "Cleanup"],
+    excerpt:
+      "Find what's eating your Windows 11 C: drive across 9 interactive explore views, SHA-256 duplicates, and targeted Cleanup Profiles — free to download and scan offline, with Recycle-Bin-only cleanup safety.",
+    body: windowsDiskSpaceAnalyzerSafeCleanerBody,
+  },
   {
     slug: "can-i-delete-appdata-local-packages-windows-11",
     author: "Firoj Alam",
@@ -412,6 +423,7 @@ export function getPost(slug: string): BlogPost | undefined {
 }
 
 const WINDOWS_GUIDE_SLUGS = new Set([
+  "windows-11-disk-space-analyzer-and-safe-disk-cleaner",
   "can-i-delete-appdata-local-packages-windows-11",
   "appdata-local-locallow-safe-to-delete-windows-11",
   "what-is-programdata-windows-11-safe-to-delete",

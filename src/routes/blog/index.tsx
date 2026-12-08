@@ -14,7 +14,10 @@ const listTitle = guideListTitle(guides);
 const listLede = guideListLede(guides);
 const BLOG_META_DESCRIPTION =
   "Practical disk space analyzer guides, C: drive cleanup tips, and visual storage tool comparisons for Windows 10 & 11 by ScanMyDisk.";
-const ranked = sortGuides(guides);
+const FLAGSHIP_SLUG = "windows-11-disk-space-analyzer-and-safe-disk-cleaner";
+const ranked = sortGuides(guides).sort((a, b) =>
+  a.slug === FLAGSHIP_SLUG ? -1 : b.slug === FLAGSHIP_SLUG ? 1 : 0,
+);
 
 export const Route = createFileRoute("/blog/")({
   loader: () => listPostViews().catch(() => []),

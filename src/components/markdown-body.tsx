@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 
 function localizeHref(href: string) {
   if (!href || href === "#") return "/";
@@ -473,7 +473,7 @@ export function MarkdownBody({ markdown }: { markdown: string }) {
         const line = stripped[li];
         const hasBreak = li < stripped.length - 1 && (line.endsWith("\\") || line.endsWith("  "));
         const clean = hasBreak ? line.replace(/(?:\\|  )$/, "") : line;
-        quoteNodes.push(...renderInline(clean));
+        quoteNodes.push(<Fragment key={`ql-${li}`}>{renderInline(clean)}</Fragment>);
         if (li < stripped.length - 1) {
           quoteNodes.push(hasBreak ? <br key={`br-${li}`} /> : " ");
         }
