@@ -1,4 +1,6 @@
-export const canIDeleteAppDataLocalPackagesBody = `If you just scanned your C: drive and discovered that **\`C:\\Users\\<YourName>\\AppData\\Local\\Packages\`** is eating **10 GB, 30 GB, or even 80+ GB** of storage, your first question is probably simple: *Can I delete the Packages folder?*
+export const canIDeleteAppDataLocalPackagesBody = `![Can I Delete AppData\\Local\\Packages in Windows 11](/blog/appdata-local-packages-windows-11.webp)
+
+If you just scanned your C: drive and discovered that **\`C:\\Users\\<YourName>\\AppData\\Local\\Packages\`** is eating **10 GB, 30 GB, or even 80+ GB** of storage, your first question is probably simple: *Can I delete the Packages folder?*
 
 **The short answer: No — never delete the entire \`AppData\\Local\\Packages\` folder.** Deleting it breaks the Windows 11 Start Menu, Microsoft Store, Windows Widgets, Settings components, and every Microsoft Store app (including WSL Linux distros, WhatsApp Desktop, Xbox apps, and Minecraft saves).
 
