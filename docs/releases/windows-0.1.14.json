@@ -1,0 +1,12 @@
+{
+  "Version": "0.1.14",
+  "ReleasedAt": "2026-12-19",
+  "Summary": "Fixes a startup crash that prevented the installed Windows app from opening.",
+  "Added": [],
+  "Improved": [
+    "The Windows installer now ships a fully self-contained ScanMyDisk.exe, including the WPF native libraries required to create the main window."
+  ],
+  "Fixed": [
+    "Fixed the installed app closing immediately on launch because WPF native libraries were missing from the install folder."
+  ]
+}

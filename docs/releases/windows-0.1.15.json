@@ -1,0 +1,18 @@
+{
+  "Version": "0.1.15",
+  "ReleasedAt": "2026-12-19",
+  "Summary": "Denser cleanup sidebar, pinned presets with size badges, and a maximized window that no longer covers the taskbar.",
+  "Added": [
+    "Sidebar presets for Developer, Video Editor, General Maintenance, Windows leftovers, and Large unused files, each with a size badge after scan.",
+    "Pin one custom cleanup profile to the sidebar for one-click review."
+  ],
+  "Improved": [
+    "The left sidebar is denser and no longer repeats Duplicates, Applications, and Profiles from the header.",
+    "Preset badges and profile previews are evaluated in the background and reused from a generation cache.",
+    "Maximized windows now stay inside the monitor work area so Settings, version, and cleanup actions remain visible."
+  ],
+  "Fixed": [
+    "Fixed the maximized window covering the taskbar and cropping the bottom bar.",
+    "Saved scans stay review-only in cleanup profiles until a rescan."
+  ]
+}
