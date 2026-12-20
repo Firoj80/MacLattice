@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getSql } from "@/lib/db";
-import { providerConfig } from "@/lib/dodo-client";
-import { readEarlyBirdSales, type EarlyBirdSales } from "@/lib/early-bird";
+import { dodoRequest, providerConfig } from "@/lib/dodo-client";
+import { readEarlyBirdSales, syncDodoEarlyBirdPayments, type EarlyBirdSales } from "@/lib/early-bird";
 import { alertTelegram } from "@/lib/notify";
 import { SITE } from "@/data/site";
 
 let cached: { product: string; until: number; data: EarlyBirdSales } | undefined;
+let synced: { product: string; until: number } | undefined;
 let pending: Promise<EarlyBirdSales> | undefined;
 export const Route = createFileRoute("/api/early-bird")({ server: { handlers: { GET: async () => {
   try {
@@ -15,7 +16,17 @@ export const Route = createFileRoute("/api/early-bird")({ server: { handlers: { 
     if (cached?.product === product && cached.until > Date.now()) data = cached.data;
     else {
       pending ??= (async () => {
-        const result = await readEarlyBirdSales(await getSql(), product, SITE.earlyBirdLimit);
+        const sql = await getSql();
+        if (synced?.product !== product || synced.until <= Date.now()) {
+          try {
+            await syncDodoEarlyBirdPayments(sql, product, mode, (path) => dodoRequest(path));
+            synced = { product, until: Date.now() + 300_000 };
+          } catch (syncErr) {
+            console.warn("[early-bird] dodo sync skipped:", syncErr instanceof Error ? syncErr.message : String(syncErr));
+            synced = { product, until: Date.now() + 60_000 };
+          }
+        }
+        const result = await readEarlyBirdSales(sql, product, SITE.earlyBirdLimit);
         cached = { product, until: Date.now() + 10_000, data: result };
         return result;
       })().finally(() => { pending = undefined; });
