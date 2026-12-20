@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Mail, Clock, MessageSquare, RotateCcw, ArrowRight } from "lucide-react";
+import { Clock, MessageSquare, RotateCcw, ArrowRight } from "lucide-react";
 import { JoinShell } from "@/components/signup/join-shell";
 import { SITE } from "@/data/site";
 import { pageHead } from "@/lib/seo";
@@ -9,10 +9,23 @@ export const Route = createFileRoute("/contact")({
   head: () =>
     pageHead({
       title: `Contact Us | ${SITE.name}`,
-      description: `Get in touch with the ${SITE.name} team for technical support, licence help, or refund requests.`,
+      description: `DM ${SITE.xHandle} on X for ${SITE.name} technical support, licence help, or 15-day refund requests.`,
       path: "/contact",
     }),
 });
+
+function XLogo({ className = "size-5" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
 
 function ContactPage() {
   return (
@@ -27,32 +40,41 @@ function ContactPage() {
             How can we help?
           </h1>
           <p className="mt-4 text-base text-muted">
-            Have questions about {SITE.name}, need licence assistance, or requesting a refund? Reach out directly.
+            Have questions about {SITE.name}, need licence assistance, or requesting a refund? Send a DM on X directly.
           </p>
         </div>
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2">
-          {/* Email Support Card */}
+          {/* X DM Support Card */}
           <div className="glass-card flex flex-col justify-between rounded-3xl p-7 transition-all duration-200">
             <div>
               <div className="mb-5 flex size-12 items-center justify-center rounded-2xl bg-sky-500/10 text-sky-400">
-                <Mail className="size-6" />
+                <XLogo className="size-5" />
               </div>
-              <h2 className="text-xl font-bold text-white">Direct Email Support</h2>
+              <h2 className="text-xl font-bold text-white">Direct DM on X</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted">
-                For installation help, bug reports, and general feedback. You will talk to a human on the engineering team.
+                For installation help, bug reports, licence questions, and feedback, message{" "}
+                <span className="font-mono font-medium text-white">{SITE.xHandle}</span> directly on X.
               </p>
-              <div className="mt-4 flex items-center gap-2 text-xs text-sky-400">
-                <Clock className="size-3.5" />
-                <span>Typical reply in under 24 hours</span>
+              <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-sky-400">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/25 bg-sky-500/10 px-2.5 py-1 font-mono font-medium text-sky-300">
+                  {SITE.xHandle} · DMs Open
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock className="size-3.5" />
+                  <span>Typical reply in under 24 hours</span>
+                </span>
               </div>
             </div>
             <div className="mt-8">
               <a
-                href={`mailto:${SITE.email}`}
+                href={SITE.xUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="btn-primary group w-full !py-3.5 !text-sm"
               >
-                <span>Email {SITE.email}</span>
+                <XLogo className="size-4" />
+                <span>DM {SITE.xHandle} on X</span>
                 <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
               </a>
             </div>
@@ -66,7 +88,8 @@ function ContactPage() {
               </div>
               <h2 className="text-xl font-bold text-white">15-Day Money-Back Guarantee</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted">
-                If {SITE.name} doesn't save you gigabytes or isn't right for your setup, email us within 15 days with your order ID for an immediate refund.
+                If {SITE.name} doesn't save you gigabytes or isn't right for your setup, send a DM to{" "}
+                <span className="font-mono font-medium text-white">{SITE.xHandle}</span> on X within 15 days with your order ID for an immediate refund.
               </p>
               <p className="mt-4 text-xs text-muted">
                 No lengthy dispute process or awkward questions.
@@ -74,10 +97,12 @@ function ContactPage() {
             </div>
             <div className="mt-8">
               <a
-                href={`mailto:${SITE.email}?subject=Refund%20Request`}
+                href={SITE.xUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="btn-secondary group w-full !py-3.5 !text-sm"
               >
-                <span>Request a Refund</span>
+                <span>DM {SITE.xHandle} for a Refund</span>
                 <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
               </a>
             </div>
@@ -87,4 +112,3 @@ function ContactPage() {
     </JoinShell>
   );
 }
-

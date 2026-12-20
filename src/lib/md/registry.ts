@@ -240,11 +240,11 @@ function blogPost(slug: string): MarkdownPage | undefined {
 
 function contact(): MarkdownPage {
   const path = "/contact";
-  const summary = `Get in touch with the ${SITE.name} team for technical support, licence help, or refund requests.`;
+  const summary = `DM ${SITE.xHandle} on X for ${SITE.name} technical support, licence help, or 15-day refund requests.`;
   const body = [
-    `Email [${SITE.email}](mailto:${SITE.email}) for installation help, bug reports, and general feedback. A typical reply is under 24 hours.`,
+    `Send a DM to [${SITE.xHandle}](${SITE.xUrl}) on X for installation help, bug reports, licence assistance, and general feedback. A typical reply is under 24 hours.`,
     "",
-    `Refunds: email ${SITE.email} within 15 days with the order ID. See the refund policy.`,
+    `Refunds: DM [${SITE.xHandle}](${SITE.xUrl}) on X within 15 days with your order ID for an immediate refund. See the refund policy.`,
   ].join("\n");
   return {
     path,

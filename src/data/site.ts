@@ -10,6 +10,8 @@ export const SITE = {
   origin: "https://www.scanmydisk.com",
   tagline: "A visual disk space analyzer. See what’s eating your disk space.",
   email: "support@scanmydisk.com",
+  xHandle: "@hiii_firoj",
+  xUrl: "https://x.com/hiii_firoj",
   lifetimePrice: "$6.99",
   regularPrice: "$14.99",
   earlyBirdLimit: 20,
