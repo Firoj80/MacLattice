@@ -1,0 +1,15 @@
+{
+  "Version": "0.1.16",
+  "ReleasedAt": "2026-12-21",
+  "Summary": "Adds native startup crash diagnostics with exact log path reporting and automatic software rendering fallback for incompatible GPU drivers.",
+  "Added": [
+    "Native Win32 startup error dialog showing diagnostic details and the exact startup.log path if WPF initialization fails.",
+    "Automatic software rendering fallback on the next launch (plus --software-render launch flag) if a prior startup did not complete rendering."
+  ],
+  "Improved": [
+    "All unhandled startup and UI dispatcher exceptions are written to %LocalAppData%\\ScanMyDisk\\startup.log with app version and OS build metadata."
+  ],
+  "Fixed": [
+    "Prevented silent startup exits without diagnostics when WPF window initialization or GPU acceleration encounters an error."
+  ]
+}
