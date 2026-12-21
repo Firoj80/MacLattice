@@ -8,7 +8,7 @@ export const Route = createFileRoute("/refund-policy")({
   head: () =>
     pageHead({
       title: "Refund Policy | Scan My Disk",
-      description: "Scan My Disk refund policy. 15-day money-back guarantee, no questions asked.",
+      description: "Scan My Disk refund policy for Windows lifetime licenses.",
       path: "/refund-policy",
     }),
 });
@@ -16,30 +16,38 @@ export const Route = createFileRoute("/refund-policy")({
 function RefundPage() {
   return (
     <LegalPage title="Refund Policy" updated="January 1, 2026">
-      <LegalSection title="15-Day Money-Back Guarantee">
+      <LegalSection title="Scan Free Before Purchasing">
         <p>
-          We want you to be completely satisfied with {SITE.name}. If you are not happy
-          with your purchase for any reason, we offer a full refund within 15 days of your
-          initial purchase. No questions asked.
+          {SITE.name} is free to download, install, and run unlimited scans across all 9
+          Explore Views, duplicate detection, and Delete Guidance before purchasing a
+          lifetime license. Because a license unlocks digital software and delivers a
+          license key immediately upon checkout, all purchases are generally final.
         </p>
       </LegalSection>
-      <LegalSection title="How to Request a Refund">
+      <LegalSection title="Case-by-Case Exceptions">
         <p>
-          To initiate a refund, please email our support team at{" "}
-          <a href={`mailto:${SITE.email}`} className="text-primary hover:underline">
-            {SITE.email}
+          If you experience a verified duplicate charge or an unresolved technical issue
+          that prevents {SITE.name} from launching or activating on a supported Windows 10
+          or Windows 11 PC, please reach out to{" "}
+          <a
+            href={SITE.xUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary hover:underline"
+          >
+            {SITE.xHandle} on X
           </a>{" "}
-          with the following details:
+          with:
         </p>
         <ul className="mt-4 list-disc space-y-2 pl-5">
-          <li>Order ID or the email address used for purchase.</li>
-          <li>A brief reason for the refund (this helps us improve).</li>
+          <li>Your Dodo Payments Order ID or Payment ID.</li>
+          <li>A brief summary of the billing or technical issue.</li>
         </ul>
       </LegalSection>
       <LegalSection title="Processing Time">
         <p>
-          Refunds are typically processed within 3-5 business days. The funds will be
-          returned to your original payment method.
+          Approved exception refunds are typically processed within 3–5 business days back
+          to your original payment method.
         </p>
       </LegalSection>
     </LegalPage>

@@ -10,7 +10,7 @@ export const windowsDiskSpaceAnalyzerSafeCleanerBody = `If your Windows 11 \`C:\
 *Real Scan My Disk v0.1.13 capture: inspecting a 304 MB \`node_modules\` folder inside Treemap view with live 5-tier Delete Guidance, impact explanation, and reversible Cleanup Queue staging.*
 
 > **Free to Download & Scan · Zero Telemetry · Zero Subscriptions:**
-> **[Download Free for Windows (v0.1.13)](/download/windows)** to scan unlimited drives and explore all 9 maps forever — or **[Unlock Lifetime Cleanup for $6.99 Early Bird (reg. $14.99)](/buy)** (one-time payment, first 20 early-bird spots, 15-day refund guarantee).
+> **[Download Free for Windows (v0.1.13)](/download/windows)** to scan unlimited drives and explore all 9 maps forever — or **[Unlock Lifetime Cleanup for $6.99 Early Bird (reg. $14.99)](/buy)** (one-time payment, first 20 early-bird spots, zero subscriptions).
 
 ---
 
@@ -209,7 +209,7 @@ Uninstalling bloated apps in Windows Settings often leaves gigabytes orphaned in
 ## Frequently Asked Questions
 
 ### Is Scan My Disk completely free to download and scan my drive?
-Yes. **Full PC, Home, and Folder scanning, all 9 Explore views, 5-tier Delete Guidance, SHA-256 Duplicate Finder discovery, Image Optimization, Live Monitor, and Storage Snapshots are free forever.** Only one-click **Cleanup Queue execution**, **Cleanup Profile cleanups**, **Scheduled Automatic Cleanup**, and **AppData leftover recycling during uninstalls** require a one-time Lifetime License (**$6.99 Early Bird** for the first 20 buyers, regular price **$14.99** — zero subscriptions, 15-day refund guarantee).
+Yes. **Full PC, Home, and Folder scanning, all 9 Explore views, 5-tier Delete Guidance, SHA-256 Duplicate Finder discovery, Image Optimization, Live Monitor, and Storage Snapshots are free forever.** Only one-click **Cleanup Queue execution**, **Cleanup Profile cleanups**, **Scheduled Automatic Cleanup**, and **AppData leftover recycling during uninstalls** require a one-time Lifetime License (**$6.99 Early Bird** for the first 20 buyers, regular price **$14.99** — zero subscriptions).
 
 ### Does Scan My Disk require an internet connection or send file lists to the cloud?
 No. All NTFS scanning, duplicate SHA-256 hashing, cleanup staging, and snapshot storage run **100% locally offline**. OneDrive cloud placeholders (\`Offline\` / \`ReparsePoint\`) are intentionally skipped so your cloud files are never downloaded during a scan.
@@ -218,5 +218,5 @@ No. All NTFS scanning, duplicate SHA-256 hashing, cleanup staging, and snapshot 
 No. Scan My Disk hard-blocks protected Windows directories (\`Windows\\System32\`, \`WinSxS\`, \`ProgramData\\Package Cache\`, drive roots) from Cleanup Queue staging, verifies every staged file identity via NTFS TOCTOU checks immediately prior to action, and attaches a Windows \`IFileOperation\` \`PreDeleteItem\` callback that **aborts cleanup if the OS ever falls back to permanent deletion** rather than moving files to the Recycle Bin.
 
 ### Does my license work offline or if I reinstall Windows?
-Yes. Your one-time license activates per device with a **14-day offline grace window** and self-serve device management at [scanmydisk.com/license](/license). Every purchase also carries a 15-day money-back guarantee.
+Yes. Your one-time license activates per device with a **14-day offline grace window** and self-serve device management at [scanmydisk.com/license](/license).
 `;

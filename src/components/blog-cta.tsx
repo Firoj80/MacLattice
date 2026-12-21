@@ -42,7 +42,7 @@ export function BlogCta({ isMac = false }: { isMac?: boolean } = {}) {
             </div>
             <div className="mt-4 flex flex-col gap-1.5 text-xs text-muted">
               <p>
-                Free to scan all 9 views, SHA-256 duplicates &amp; profiles · 15-day refund guarantee · 100% offline
+                Free to scan all 9 views, SHA-256 duplicates &amp; profiles · Zero subscriptions · 100% offline
               </p>
               <Link
                 to="/blog/$slug"

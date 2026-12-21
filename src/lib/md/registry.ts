@@ -240,11 +240,9 @@ function blogPost(slug: string): MarkdownPage | undefined {
 
 function contact(): MarkdownPage {
   const path = "/contact";
-  const summary = `DM ${SITE.xHandle} on X for ${SITE.name} technical support, licence help, or 15-day refund requests.`;
+  const summary = `DM ${SITE.xHandle} on X for ${SITE.name} technical support, installation help, or licence questions.`;
   const body = [
     `Send a DM to [${SITE.xHandle}](${SITE.xUrl}) on X for installation help, bug reports, licence assistance, and general feedback. A typical reply is under 24 hours.`,
-    "",
-    `Refunds: DM [${SITE.xHandle}](${SITE.xUrl}) on X within 15 days with your order ID for an immediate refund. See the refund policy.`,
   ].join("\n");
   return {
     path,
@@ -256,7 +254,7 @@ function contact(): MarkdownPage {
       summary,
       path,
       body,
-      related: [{ title: "Refund policy", path: "/refund-policy" }],
+      related: [{ title: "Downloads & licence recovery", path: "/license" }],
     }),
   };
 }
@@ -290,11 +288,11 @@ function license(): MarkdownPage {
 
 function terms(): MarkdownPage {
   const path = "/terms";
-  const summary = "Scan My Disk terms of service. One-time purchase, lifetime access, 15-day money-back guarantee.";
+  const summary = "Scan My Disk terms of service. One-time purchase and lifetime access.";
   const body = [
     `## 1. Acceptance of Terms\n\nBy downloading, installing, or using ${SITE.name}, you agree to these Terms of Service. If you do not agree, do not use the software.`,
     `## 2. License Grant\n\n${SITE.name} grants a revocable, non-exclusive, non-transferable license to use the software for personal or commercial purposes in accordance with the purchased license.`,
-    `## 3. Pro License\n\n- Fees: one-time payment of ${SITE.lifetimePrice} Early Bird (regular ${SITE.regularPrice}). Scanning is free.\n- Lifetime access to current features and future updates.\n- Refunds: 15-day money-back guarantee.`,
+    `## 3. Pro License\n\n- Fees: one-time payment of ${SITE.lifetimePrice} Early Bird (regular ${SITE.regularPrice}). Scanning is free.\n- Lifetime access to current features and future updates.\n- Refunds: See the [Refund Policy](/refund-policy) for details.`,
     `## 4. Disclaimer of Warranties\n\nThe software is provided "as is" without warranty of any kind. You use it at your own risk. ${SITE.name} is not responsible for data loss from the deletion features.`,
     "## 5. Governing Law\n\nThese terms are governed by the laws of India, without regard to conflict of law provisions.",
   ].join("\n\n");
@@ -331,11 +329,11 @@ function privacy(): MarkdownPage {
 
 function refunds(): MarkdownPage {
   const path = "/refund-policy";
-  const summary = "Scan My Disk refund policy. 15-day money-back guarantee, no questions asked.";
+  const summary = "Scan My Disk refund policy for Windows lifetime licenses.";
   const body = [
-    `If you are not happy with ${SITE.name}, you can have a full refund within 15 days of the initial purchase.`,
-    `## How to request a refund\n\nEmail [${SITE.email}](mailto:${SITE.email}) with the order ID or the purchase email, and a brief reason.`,
-    "## Processing time\n\nRefunds are typically processed within 3-5 business days, back to the original payment method.",
+    `${SITE.name} is free to download, install, and scan across all 9 Explore Views before buying a license. Because license keys issue immediately on checkout, sales are generally final.`,
+    `## Case-by-case exceptions\n\nIf you experience a verified duplicate charge or an unresolved technical startup/activation issue on Windows 10 or Windows 11, DM [${SITE.xHandle}](${SITE.xUrl}) on X with your Order ID / Payment ID.`,
+    "## Processing time\n\nApproved exception refunds are typically processed within 3-5 business days, back to the original payment method.",
   ].join("\n\n");
   return {
     path,

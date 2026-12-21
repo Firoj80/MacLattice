@@ -113,7 +113,6 @@ I built it this way because the scariest thing a disk tool can do is delete some
 - Platform: Windows 10 and 11, 64-bit only
 - Privacy: scanning, hashing, and duplicate matching all run locally, and file names never leave your PC
 - Licence: one PC at a time. Deactivate on the old machine to move it, with a 14-day offline grace period
-- Refund: 15 days, by email to support@scanmydisk.com
 
 ## Who should use it (and who should wait)
 
@@ -140,5 +139,5 @@ If you are on a Mac, this release is not for you yet—the current build is Wind
 ## Get Scan My Disk
 
 - **[Download Free for Windows (v0.1.13 Setup) →](/download/windows)**
-- **[Unlock Lifetime Cleanup ($6.99 Early Bird, reg. $14.99) →](/buy)** with a 15-day refund guarantee.
+- **[Unlock Lifetime Cleanup ($6.99 Early Bird, reg. $14.99) →](/buy)** — one-time payment, zero subscriptions.
 `;

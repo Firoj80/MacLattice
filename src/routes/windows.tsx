@@ -206,7 +206,7 @@ function WindowsPage() {
                     "1-click Temp, Cache, Logs & Cleanup Profile batch cleanups",
                     "Scheduled idle-only & AC-only Automatic Background Cleanup (skips active Chrome, Edge & Firefox)",
                     "Recycle checked AppData leftovers during Win32/MSIX uninstalls (with optional manifest.json backup)",
-                    "Zero subscriptions · $6.99 Early Bird (reg. $14.99), 15-day refund guarantee & 14-day offline grace",
+                    "Zero subscriptions · $6.99 Early Bird (reg. $14.99) & 14-day offline grace",
                   ].map((item) => (
                     <li key={item} className="flex gap-2.5">
                       <Check className="mt-0.5 size-4 shrink-0 text-sky-400" />

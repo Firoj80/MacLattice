@@ -34,9 +34,9 @@ export const FAQS = [
       "No. Scanning is free forever, and unlocking cleanup execution is a one-time purchase: $6.99 Early Bird for the first 20 licenses (reg. $14.99). You get lifetime access to all current features and future updates.",
   },
   {
-    question: "Do you offer refunds?",
+    question: "Can I test Scan My Disk before buying?",
     answer:
-      "Yes. We offer a 15-day money-back guarantee, no questions asked. Just email us at support@scanmydisk.com.",
+      "Yes. Full drive scanning across all 9 Explore Views, SHA-256 duplicate discovery, and Delete Guidance are completely free to test on your PC before you ever purchase a lifetime license. Because license keys issue immediately upon checkout, sales are final unless you hit an unresolved technical or duplicate-billing issue (DM @hiii_firoj on X).",
   },
   {
     question: "How is ScanMyDisk different from a cleanup subscription?",

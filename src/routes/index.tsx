@@ -477,7 +477,7 @@ function Pricing() {
                 "1-click Temp, Cache, Logs & Cleanup Profile cleanups",
                 "Scheduled idle & AC-only Background Cleanup (skips active browsers)",
                 "Recycle AppData leftovers safely during Win32/MSIX uninstalls",
-                "Zero subscriptions · 15-day refund guarantee & 14-day offline grace",
+                "Zero subscriptions · Lifetime license & 14-day offline grace",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
                   <Check className="mt-0.5 size-4 shrink-0 text-sky-400" />
@@ -606,7 +606,7 @@ function Pricing() {
             </div>
 
             <div className="mt-6 space-y-1 text-center text-xs text-white/50">
-              <p>License key delivered by email · 15-day refund guarantee</p>
+              <p>License key delivered by email · Free to scan before you buy</p>
               <p>{availabilitySentence()}</p>
               <PricingNote />
             </div>

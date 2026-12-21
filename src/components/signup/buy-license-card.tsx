@@ -62,7 +62,7 @@ export function BuyLicenseCard() {
             Unlock Lifetime Cleanup · {price.lifetimePrice} (reg. {price.regularPrice})
           </a>
         </div>
-        <p className="mt-3 text-center text-xs text-muted">15-day refund · one device at a time</p>
+        <p className="mt-3 text-center text-xs text-muted">One-time payment · one device at a time</p>
       </div>
     </div>
   );

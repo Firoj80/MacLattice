@@ -192,7 +192,7 @@ export const JOIN_FAQ = [
     a: "No. Scanning, hashing, and duplicate matching all run locally on your PC. File names never leave the machine.",
   },
   {
-    q: "What if I want a refund?",
-    a: "15-day money-back guarantee. Email support@scanmydisk.com.",
+    q: "Can I test Scan My Disk before purchasing?",
+    a: "Yes—full drive scanning and all 9 Explore Views are free forever so you can verify everything works on your PC first. Because keys issue immediately at checkout, sales are generally final (DM @hiii_firoj on X for billing errors or unresolved startup issues).",
   },
 ];

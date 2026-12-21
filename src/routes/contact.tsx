@@ -1,5 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Clock, MessageSquare, RotateCcw, ArrowRight } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Clock, MessageSquare, ArrowRight } from "lucide-react";
 import { JoinShell } from "@/components/signup/join-shell";
 import { SITE } from "@/data/site";
 import { pageHead } from "@/lib/seo";
@@ -9,7 +9,7 @@ export const Route = createFileRoute("/contact")({
   head: () =>
     pageHead({
       title: `Contact Us | ${SITE.name}`,
-      description: `DM ${SITE.xHandle} on X for ${SITE.name} technical support, licence help, or 15-day refund requests.`,
+      description: `DM ${SITE.xHandle} on X for ${SITE.name} technical support, installation help, or licence questions.`,
       path: "/contact",
     }),
 });
@@ -40,13 +40,13 @@ function ContactPage() {
             How can we help?
           </h1>
           <p className="mt-4 text-base text-muted">
-            Have questions about {SITE.name}, need licence assistance, or requesting a refund? Send a DM on X directly.
+            Have questions about {SITE.name}, need installation help, or need licence assistance? Send a DM on X directly.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2">
+        <div className="mx-auto mt-12 max-w-xl">
           {/* X DM Support Card */}
-          <div className="glass-card flex flex-col justify-between rounded-3xl p-7 transition-all duration-200">
+          <div className="glass-card flex flex-col justify-between rounded-3xl p-7 transition-all duration-200 sm:p-9">
             <div>
               <div className="mb-5 flex size-12 items-center justify-center rounded-2xl bg-sky-500/10 text-sky-400">
                 <XLogo className="size-5" />
@@ -66,7 +66,7 @@ function ContactPage() {
                 </span>
               </div>
             </div>
-            <div className="mt-8">
+            <div className="mt-8 space-y-3">
               <a
                 href={SITE.xUrl}
                 target="_blank"
@@ -77,34 +77,12 @@ function ContactPage() {
                 <span>DM {SITE.xHandle} on X</span>
                 <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
               </a>
-            </div>
-          </div>
-
-          {/* Refund & Guarantee Card */}
-          <div className="glass-card flex flex-col justify-between rounded-3xl p-7 transition-all duration-200">
-            <div>
-              <div className="mb-5 flex size-12 items-center justify-center rounded-2xl bg-sky-500/10 text-sky-400">
-                <RotateCcw className="size-6" />
-              </div>
-              <h2 className="text-xl font-bold text-white">15-Day Money-Back Guarantee</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                If {SITE.name} doesn't save you gigabytes or isn't right for your setup, send a DM to{" "}
-                <span className="font-mono font-medium text-white">{SITE.xHandle}</span> on X within 15 days with your order ID for an immediate refund.
+              <p className="text-center text-xs text-muted">
+                Looking to download Windows setup or recover your key?{" "}
+                <Link to="/license" className="text-sky-400 hover:underline">
+                  Visit Downloads &amp; Licence Recovery
+                </Link>
               </p>
-              <p className="mt-4 text-xs text-muted">
-                No lengthy dispute process or awkward questions.
-              </p>
-            </div>
-            <div className="mt-8">
-              <a
-                href={SITE.xUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-secondary group w-full !py-3.5 !text-sm"
-              >
-                <span>DM {SITE.xHandle} for a Refund</span>
-                <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
-              </a>
             </div>
           </div>
         </div>

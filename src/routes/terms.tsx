@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { LegalPage, LegalSection } from "@/components/legal-page";
 import { SITE } from "@/data/site";
 import { pageHead } from "@/lib/seo";
@@ -9,7 +9,7 @@ export const Route = createFileRoute("/terms")({
     pageHead({
       title: "Terms of Service | Scan My Disk",
       description:
-        "Scan My Disk terms of service. One-time purchase, lifetime access, 15-day money-back guarantee.",
+        "Scan My Disk terms of service. One-time purchase and lifetime access.",
       path: "/terms",
     }),
 });
@@ -41,8 +41,11 @@ function TermsPage() {
             current features and future updates.
           </li>
           <li>
-            <strong>Refunds:</strong> We offer a 15-day money-back guarantee. No questions
-            asked.
+            <strong>Refunds:</strong> Full drive scanning is free prior to purchase; see our{" "}
+            <Link to="/refund-policy" className="text-primary hover:underline">
+              Refund Policy
+            </Link>{" "}
+            for refund eligibility details.
           </li>
         </ul>
       </LegalSection>

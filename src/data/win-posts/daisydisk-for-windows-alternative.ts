@@ -71,7 +71,7 @@ Just like DaisyDisk's collector drawer, Scan My Disk stages all files in a **Cle
 No. DaisyDisk relies heavily on native macOS AppKit and Metal rendering frameworks. It cannot be run on Windows via emulators or compatibility layers.
 
 ### Is Scan My Disk a subscription?
-No. Scan My Disk is **free to download and scan** across all 9 views, and unlocking cleanup execution costs a **one-time $6.99 Early Bird (reg. $14.99)** lifetime payment with free updates and a 15-day money-back guarantee.
+No. Scan My Disk is **free to download and scan** across all 9 views, and unlocking cleanup execution costs a **one-time $6.99 Early Bird (reg. $14.99)** lifetime payment with free updates and zero subscriptions.
 
 ### Does Scan My Disk work on Windows 11?
 Yes. Scan My Disk is built natively for 64-bit Windows 10 and Windows 11 with dark mode and high-DPI monitor support.
