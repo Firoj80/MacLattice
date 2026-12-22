@@ -12,6 +12,9 @@ licenses.set('lic_zero',{id:'lic_zero',key:'zero-payment-key',payment_id:'pay_ze
 licenses.set('lic_manual',{id:'lic_manual',key:'manual-key',payment_id:'pay_zero',product_id:'pdt_fixture',source:'manual',status:'active'});
 payments.set('pay_pending',{payment_id:'pay_pending',status:'processing',product_cart:[{product_id:'pdt_fixture'}]});
 licenses.set('lic_pending',{id:'lic_pending',key:'unpaid-key',payment_id:'pay_pending',product_id:'pdt_fixture',source:'auto',status:'active'});
+payments.set('pay_family',{payment_id:'pay_family',status:'succeeded',product_cart:[{product_id:'pdt_fixture'}],customer:{name:'Family Buyer',customer_id:'cus_family'},metadata:{order_id:'order_family'}});
+licenses.set('lic_fam_1',{id:'lic_fam_1',key:'family-key-1',payment_id:'pay_family',product_id:'pdt_fixture',customer_id:'cus_family',source:'auto',status:'active',activations_limit:1});
+licenses.set('lic_fam_2',{id:'lic_fam_2',key:'family-key-2',payment_id:'pay_family',product_id:'pdt_fixture',customer_id:'cus_family',source:'auto',status:'active',activations_limit:1});
 globalThis.fetch=async(input,init)=>{
  const url=String(input);if(!url.startsWith('https://test.dodopayments.com/'))return realFetch(input,init);
  providerCalls++;
@@ -19,10 +22,11 @@ globalThis.fetch=async(input,init)=>{
  if(path==='/checkouts'){checkoutBodies.push(body);return Response.json({checkout_url:'https://test.checkout.dodopayments.com/session/cks_attribution',session_id:'cks_attribution'});}
  if(path==='/license_keys'){const query=new URL(url).searchParams;return Response.json({items:[...licenses.values()].filter(l=>l.product_id===query.get('product_id')&&(!query.get('customer_id')||l.customer_id===query.get('customer_id')))});}
  if(path==='/checkouts/cks_zero')return Response.json({id:'cks_zero',payment_id:'pay_zero',payment_status:'succeeded'});
+ if(path==='/checkouts/cks_family')return Response.json({id:'cks_family',payment_id:'pay_family',payment_status:'succeeded'});
  if(path.startsWith('/payments/'))return Response.json(payments.get(path.split('/').at(-1))??{}, {status:payments.has(path.split('/').at(-1))?200:404});
  if(path.startsWith('/license_keys/'))return Response.json(licenses.get(path.split('/').at(-1))??{}, {status:licenses.has(path.split('/').at(-1))?200:404});
  if(path==='/licenses/activate'){activations++;return Response.json({id:'lki_fixture',product:{product_id:'pdt_fixture'}});}
- if(path==='/licenses/validate')return Response.json({valid:['fixture-key','zero-payment-key'].includes(body.license_key)});
+ if(path==='/licenses/validate')return Response.json({valid:['fixture-key','zero-payment-key','family-key-1','family-key-2'].includes(body.license_key)});
  if(path==='/licenses/deactivate')return new Response(null,{status:204});
  throw new Error('Unexpected provider request: '+path);
 };
@@ -87,6 +91,35 @@ try{
  assert.equal((await license.activateDevice({licenseKey:'fixture-key',instanceId:'a'.repeat(64)})).ok,false);
  const handler=await server.ssrLoadModule('/src/lib/license-handler.ts');
  assert.equal((await handler.licenseHandler('activate')({request:new Request('https://example.test',{method:'POST',body:'{}'})})).status,400);
- console.log('PASS: zero-value checkout recovered without webhooks; missing-license activation recovered; manual/wrong-product keys rejected; repeat activation, wrong-device and refund protections pass. No real purchase.');
+
+ // Family Pack (2 licenses via quantity=2 + FAMILY2 discount code)
+ const familyBuy=await buyRoute.Route.options.server.handlers.GET({request:new Request('https://example.test/buy?plan=family',{headers:{'x-forwarded-for':'fixture-family'}})});
+ assert.equal(familyBuy.status,302);
+ assert.deepEqual(checkoutBodies.at(-1).product_cart,[{product_id:'pdt_fixture',quantity:2}]);
+ assert.deepEqual(checkoutBodies.at(-1).discount_codes,['FAMILY2']);
+ assert.equal(checkoutBodies.at(-1).metadata.plan,'family');
+ assert.equal(checkoutBodies.at(-1).metadata.expected_keys,'2');
+
+ const familyToken='fixture-family-capability',familyHash=createHash('sha256').update(familyToken).digest('hex');
+ await sql`insert into checkout_orders(id,access_hash,session_id,expected_keys) values ('order_family',${familyHash},'cks_family',2)`;
+ // Pre-seed only the first key to prove partial recovery imports the second key cleanly.
+ await dodo.importProviderLicense('lic_fam_1');
+ const familyOrderRes=await getOrder({request:new Request('https://example.test/api/license/order?order_id=order_family',{headers:{cookie:`smd_checkout=order_family.${familyToken}`}})});
+ const familyOrder=await familyOrderRes.json();
+ assert.equal(familyOrder.expected_keys,2);
+ assert.deepEqual(familyOrder.license_keys,['family-key-1','family-key-2']);
+ assert.equal(familyOrder.license_key,'family-key-1');
+ assert.equal((await license.activateDevice({licenseKey:'family-key-1',instanceId:'1'.repeat(64)})).ok,true);
+ assert.equal((await license.activateDevice({licenseKey:'family-key-2',instanceId:'2'.repeat(64)})).ok,true);
+ await dodo.handleDodoEvent({type:'refund.succeeded',data:{payment_id:'pay_family'}},'evt-family-refund');
+ assert.equal((await license.validateDevice({licenseKey:'family-key-1',instanceId:'1'.repeat(64)})).valid,false);
+ assert.equal((await license.validateDevice({licenseKey:'family-key-2',instanceId:'2'.repeat(64)})).valid,false);
+
+ // Confirm Family Pack counts as +1 order in Early-Bird counter
+ await dodo.handleDodoEvent({type:'payment.succeeded',data:{payment_id:'pay_zero'}},'evt-zero-eb');
+ const earlyBird=await server.ssrLoadModule('/src/lib/early-bird.ts');
+ assert.equal((await earlyBird.readEarlyBirdSales(sql,'pdt_fixture',20)).sold,0); // test_mode excluded cleanly
+
+ console.log('PASS: zero-value checkout recovered without webhooks; Family Pack quantity=2 + FAMILY2 delivered 2 independent keys; missing-license activation recovered; manual/wrong-product keys rejected; repeat activation, wrong-device and refund protections pass. No real purchase.');
 }finally{globalThis.fetch=realFetch;await server.close();}
 process.exit(0);

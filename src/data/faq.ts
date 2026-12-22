@@ -31,7 +31,7 @@ export const FAQS = [
   {
     question: "Is this a subscription?",
     answer:
-      "No. Scanning is free forever, and unlocking cleanup execution is a one-time purchase: $6.99 Early Bird for the first 20 licenses (reg. $14.99). You get lifetime access to all current features and future updates.",
+      "No. Scanning is free forever, and unlocking cleanup execution is a one-time purchase: $6.99 Early Bird for a Single license (reg. $14.99), or $9.99 for the Family Pack with 2 separate lifetime license keys (save $3.99 vs. $13.98). You get lifetime access to all current features and future updates.",
   },
   {
     question: "Can I test Scan My Disk before buying?",

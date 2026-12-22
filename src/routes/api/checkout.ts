@@ -18,6 +18,7 @@ export const Route = createFileRoute("/api/checkout")({
             return Response.json({ error: "too_many_requests" }, { status: 429 });
           const country = pricingCountry(request.headers.get("x-vercel-ip-country"));
           let bodyAttribution: { ml_visitor_id?: string; ml_session_id?: string } | undefined;
+          let plan: "personal" | "family" = "personal";
           try {
             const body = (await request.clone().json()) as Record<string, unknown>;
             if (body && typeof body === "object") {
@@ -27,11 +28,17 @@ export const Route = createFileRoute("/api/checkout")({
                 ml_session_id:
                   typeof body.ml_session_id === "string" ? body.ml_session_id : undefined,
               };
+              if (body.plan === "family") plan = "family";
             }
           } catch {
             // body is not JSON or empty
           }
-          const s = await createDodoCheckout(request.headers.get("cookie"), country, bodyAttribution);
+          const s = await createDodoCheckout(
+            request.headers.get("cookie"),
+            country,
+            bodyAttribution,
+            plan,
+          );
           return Response.json(
             { url: s.url, provider: "dodo" },
             { headers: { "Set-Cookie": s.cookie, "Cache-Control": "no-store" } },

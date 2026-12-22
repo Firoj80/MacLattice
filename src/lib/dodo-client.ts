@@ -14,12 +14,14 @@ export function providerConfig() {
     throw new Error("Database is not configured.");
   const apiKey = process.env.DODO_PAYMENTS_API_KEY?.trim(),
     product = process.env.DODO_PRODUCT_ID?.trim(),
-    mode = process.env.DODO_PAYMENTS_ENV?.trim();
+    mode = process.env.DODO_PAYMENTS_ENV?.trim(),
+    familyDiscountCode = process.env.DODO_FAMILY_DISCOUNT_CODE?.trim() || "FAMILY2";
   if (!apiKey || !product || !["test_mode", "live_mode"].includes(mode ?? ""))
     throw new Error("Dodo is not configured.");
   return {
     apiKey,
     product,
+    familyDiscountCode,
     mode: mode!,
     host: mode === "live_mode" ? "https://live.dodopayments.com" : "https://test.dodopayments.com",
   };

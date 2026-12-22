@@ -49,7 +49,7 @@ function home(): MarkdownPage {
   const body = [
     availabilitySentence(),
     "",
-    `Download: ${SITE.origin}${WINDOWS_DOWNLOAD_HREF} (Free to scan all 9 Explore Views, SHA-256 duplicates & Cleanup Profiles). Lifetime cleanup unlock: ${SITE.lifetimePrice} Early Bird for the first ${SITE.earlyBirdLimit} licenses (regular ${SITE.regularPrice}). One payment. No subscription and no account.`,
+    `Download: ${SITE.origin}${WINDOWS_DOWNLOAD_HREF} (Free to scan all 9 Explore Views, SHA-256 duplicates & Cleanup Profiles). Lifetime cleanup unlock: ${SITE.lifetimePrice} Early Bird for 1 PC (regular ${SITE.regularPrice}), or ${SITE.familyPrice} Family Pack for 2 separate license keys (save ${SITE.familySavings} vs. ${SITE.familyComparePrice}). One payment. No subscription and no account.`,
     "",
     "Scanning stays on the device.",
     "",
@@ -105,7 +105,7 @@ function windows(): MarkdownPage {
     "",
     availabilitySentence(),
     "",
-    `Download: ${SITE.origin}${WINDOWS_DOWNLOAD_HREF} (Free to download & scan). Lifetime cleanup unlock: ${SITE.lifetimePrice} Early Bird for the first ${SITE.earlyBirdLimit} licenses (regular ${SITE.regularPrice}).`,
+    `Download: ${SITE.origin}${WINDOWS_DOWNLOAD_HREF} (Free to download & scan). Lifetime cleanup unlock: ${SITE.lifetimePrice} Early Bird for 1 PC (regular ${SITE.regularPrice}), or ${SITE.familyPrice} Family Pack for 2 separate license keys (save ${SITE.familySavings} vs. ${SITE.familyComparePrice}).`,
     "",
     "## What the Windows app does",
     "",
@@ -292,7 +292,7 @@ function terms(): MarkdownPage {
   const body = [
     `## 1. Acceptance of Terms\n\nBy downloading, installing, or using ${SITE.name}, you agree to these Terms of Service. If you do not agree, do not use the software.`,
     `## 2. License Grant\n\n${SITE.name} grants a revocable, non-exclusive, non-transferable license to use the software for personal or commercial purposes in accordance with the purchased license.`,
-    `## 3. Pro License\n\n- Fees: one-time payment of ${SITE.lifetimePrice} Early Bird (regular ${SITE.regularPrice}). Scanning is free.\n- Lifetime access to current features and future updates.\n- Refunds: See the [Refund Policy](/refund-policy) for details.`,
+    `## 3. Pro License\n\n- Fees: one-time payment of ${SITE.lifetimePrice} Early Bird (regular ${SITE.regularPrice}) for 1 license key, or ${SITE.familyPrice} Family Pack (vs. ${SITE.familyComparePrice}) for 2 separate license keys. Scanning is free.\n- Lifetime access to current features and future updates.\n- Refunds: See the [Refund Policy](/refund-policy) for details.`,
     `## 4. Disclaimer of Warranties\n\nThe software is provided "as is" without warranty of any kind. You use it at your own risk. ${SITE.name} is not responsible for data loss from the deletion features.`,
     "## 5. Governing Law\n\nThese terms are governed by the laws of India, without regard to conflict of law provisions.",
   ].join("\n\n");

@@ -17,11 +17,21 @@ export const Route = createFileRoute("/thanks")({
 });
 
 function ThanksPage() {
-  const [key, setKey] = useState("");
+  const [keys, setKeys] = useState<string[]>([]);
+  const [expectedKeys, setExpectedKeys] = useState(1);
   const [download, setDownload] = useState<string | null>(null);
   const [message, setMessage] = useState("Checking your purchase…");
-  const [copied, setCopied] = useState(false);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
   const [retry, setRetry] = useState(0);
+  const hasAnyKey = keys.length > 0;
+  const isComplete = hasAnyKey && keys.length >= expectedKeys;
+
+  const copyText = (text: string, id: string) => {
+    void navigator.clipboard.writeText(text).then(() => {
+      setCopiedId(id);
+      setTimeout(() => setCopiedId((curr) => (curr === id ? null : curr)), 2500);
+    });
+  };
 
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get("order_id");
@@ -46,16 +56,39 @@ function ThanksPage() {
             );
           return;
         }
-        const d = (await r.json()) as { license_key?: string; installer_url?: string };
+        const d = (await r.json()) as {
+          license_key?: string | null;
+          license_keys?: string[];
+          expected_keys?: number;
+          installer_url?: string | null;
+        };
         if (stopped) return;
-        if (d.license_key) {
-          setKey(d.license_key);
+        const foundKeys =
+          Array.isArray(d.license_keys) && d.license_keys.length > 0
+            ? d.license_keys
+            : d.license_key
+              ? [d.license_key]
+              : [];
+        const target = Math.max(1, Number(d.expected_keys ?? 1));
+        setExpectedKeys(target);
+        if (foundKeys.length > 0) {
+          setKeys(foundKeys);
           setDownload(d.installer_url ?? null);
-          setMessage("Your payment and license have been verified.");
-          if (d.installer_url) startInstallerDownload(id, d.license_key, d.installer_url);
-          return;
+          if (d.installer_url) startInstallerDownload(id, foundKeys[0], d.installer_url);
+          if (foundKeys.length >= target) {
+            setMessage(
+              target > 1
+                ? `Your payment and all ${target} Family Pack license keys have been verified.`
+                : "Your payment and license have been verified.",
+            );
+            return;
+          }
+          setMessage(
+            `${foundKeys.length} of ${target} license keys ready. Fetching your remaining key…`,
+          );
+        } else {
+          setMessage("Waiting for payment confirmation and your license. This can take a moment.");
         }
-        setMessage("Waiting for payment confirmation and your license. This can take a moment.");
       } catch {
         if (!stopped) setMessage("Verification is temporarily unavailable. Retrying…");
       }
@@ -81,17 +114,25 @@ function ThanksPage() {
             <span>Order Confirmed · Scan My Disk</span>
           </div>
           <h1 className="text-gradient font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            {key ? "Your lifetime license is ready!" : "Confirming your purchase"}
+            {isComplete
+              ? expectedKeys > 1
+                ? "Your 2 Family Pack keys are ready!"
+                : "Your lifetime license is ready!"
+              : "Confirming your purchase"}
           </h1>
           <p role="status" className="mx-auto mt-4 max-w-lg text-base text-muted">
             {message}
           </p>
 
-          {!key && (
+          {!isComplete && (
             <div className="mt-8 flex flex-col items-center justify-center gap-3">
               <div className="flex items-center gap-2 text-sm text-sky-400">
                 <Loader2 className="size-4 animate-spin" />
-                <span>Polling payment gateway…</span>
+                <span>
+                  {hasAnyKey
+                    ? `Waiting for key ${keys.length + 1} of ${expectedKeys}…`
+                    : "Polling payment gateway…"}
+                </span>
               </div>
               <button
                 className="btn-secondary mt-2 inline-flex items-center gap-2"
@@ -107,36 +148,72 @@ function ThanksPage() {
           )}
         </div>
 
-        {key && (
+        {hasAnyKey && (
           <div className="glow-card glass-card mt-10 rounded-3xl p-6 sm:p-8">
-            <div className="flex items-center justify-between border-b border-white/10 pb-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
               <span className="text-xs font-semibold tracking-wider text-sky-400 uppercase">
-                Your License Key
+                {expectedKeys > 1
+                  ? `Your Family Pack License Keys (${keys.length}/${expectedKeys})`
+                  : "Your License Key"}
               </span>
               <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-400">
                 Lifetime Active
               </span>
             </div>
 
-            <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <code className="flex-1 rounded-xl border border-white/10 bg-black/60 p-3.5 font-mono text-base font-semibold text-white break-all select-all sm:text-lg">
-                {key}
-              </code>
-              <button
-                type="button"
-                className={`btn-primary shrink-0 gap-2 transition-all duration-200 ${
-                  copied ? "!bg-emerald-500 !text-white" : ""
-                }`}
-                onClick={() => {
-                  void navigator.clipboard.writeText(key).then(() => {
-                    setCopied(true);
-                    setTimeout(() => setCopied(false), 2500);
-                  });
-                }}
-              >
-                {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
-                <span>{copied ? "Copied!" : "Copy Key"}</span>
-              </button>
+            <div className="mt-4 space-y-4">
+              {keys.map((licenseKey, index) => {
+                const copyId = `key-${index}`;
+                const isCopied = copiedId === copyId;
+                return (
+                  <div key={licenseKey} className="space-y-1.5">
+                    {expectedKeys > 1 && (
+                      <p className="text-xs font-medium text-white/70">
+                        License Key #{index + 1} (PC #{index + 1})
+                      </p>
+                    )}
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                      <code className="flex-1 rounded-xl border border-white/10 bg-black/60 p-3.5 font-mono text-base font-semibold text-white break-all select-all sm:text-lg">
+                        {licenseKey}
+                      </code>
+                      <button
+                        type="button"
+                        className={`btn-primary shrink-0 gap-2 transition-all duration-200 ${
+                          isCopied ? "!bg-emerald-500 !text-white" : ""
+                        }`}
+                        onClick={() => copyText(licenseKey, copyId)}
+                      >
+                        {isCopied ? <Check className="size-4" /> : <Copy className="size-4" />}
+                        <span>{isCopied ? "Copied!" : "Copy Key"}</span>
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+
+              {keys.length > 1 && (
+                <button
+                  type="button"
+                  className={`btn-secondary w-full gap-2 !py-2.5 !text-xs ${
+                    copiedId === "all-keys" ? "!border-emerald-500/50 !text-emerald-300" : ""
+                  }`}
+                  onClick={() =>
+                    copyText(
+                      keys.map((value, i) => `PC #${i + 1}: ${value}`).join("\n"),
+                      "all-keys",
+                    )
+                  }
+                >
+                  {copiedId === "all-keys" ? (
+                    <Check className="size-3.5" />
+                  ) : (
+                    <Copy className="size-3.5" />
+                  )}
+                  <span>
+                    {copiedId === "all-keys" ? "Copied Both Keys!" : "Copy Both Keys"}
+                  </span>
+                </button>
+              )}
             </div>
 
             {/* Installer Download Section */}

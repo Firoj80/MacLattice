@@ -24,7 +24,7 @@ import { JoinShell } from "@/components/signup/join-shell";
 import { JsonLd } from "@/components/json-ld";
 import { JOIN_FAQ, JOIN_VIEWS } from "@/data/join";
 import { SITE, WINDOWS_DOWNLOAD_HREF, availabilitySentence } from "@/data/site";
-import { BUY_HREF } from "@/lib/buy";
+import { BUY_FAMILY_HREF, BUY_HREF } from "@/lib/buy";
 import { HOME_DESCRIPTION, HOME_TITLE, faqJsonLd, pageHead, softwareJsonLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
@@ -430,10 +430,40 @@ function Pricing() {
         <h2 className="mb-3 text-center text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
           Free to scan everything. One price to clean.
         </h2>
-        <p className="mx-auto mb-10 max-w-xl text-center text-base text-white/60 sm:text-lg">
+        <p className="mx-auto mb-8 max-w-xl text-center text-base text-white/60 sm:text-lg">
           Scan all 9 views, duplicates &amp; profiles free forever. Early Bird unlock: {price.lifetimePrice} for the first {SITE.earlyBirdLimit} licenses{" "}
           (<s className="text-white/40">{price.regularPrice}</s> regular). No renewal.
         </p>
+
+        {/* Family Pack Offer Banner */}
+        <div className="mb-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-sky-400/35 bg-gradient-to-r from-sky-500/15 via-emerald-500/10 to-sky-500/15 p-5 shadow-[0_0_32px_-12px_rgba(56,189,248,0.4)] sm:flex-row sm:items-center sm:p-6">
+          <div className="min-w-0">
+            <div className="mb-1.5 flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center rounded-full border border-sky-400/30 bg-sky-500/20 px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-sky-300 uppercase">
+                Family Pack Offer
+              </span>
+              <span className="inline-flex items-center rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
+                Save {price.familySavings} · 29% off
+              </span>
+            </div>
+            <h3 className="text-lg font-bold text-white sm:text-xl">
+              2 Lifetime Licenses for {price.family}{" "}
+              <s className="text-sm font-medium text-white/45">{price.familyCompare}</s>
+            </h3>
+            <p className="mt-1 text-sm text-white/75">
+              2 separate license keys — ideal for desktop + laptop or sharing with family. One-time payment, zero subscriptions.
+            </p>
+          </div>
+          <a
+            href={BUY_FAMILY_HREF}
+            data-ml-goal="initiate_checkout"
+            data-ml-goal-plan="family"
+            className="purchase-button group w-full shrink-0 !bg-sky-500 !px-5 !py-2.5 !text-sm !text-slate-950 hover:!bg-sky-400 sm:w-auto"
+          >
+            <span>Get Family Pack · {price.family}</span>
+            <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
+          </a>
+        </div>
 
         {/* Free vs Lifetime Comparison */}
         <div className="mb-8 grid gap-4 md:grid-cols-2">
@@ -485,15 +515,29 @@ function Pricing() {
                 </li>
               ))}
             </ul>
-            <a
-              href={BUY_HREF}
-              data-ml-goal="initiate_checkout"
-              data-ml-goal-plan="pro"
-              className="purchase-button group mt-6 w-full !bg-sky-500 !text-slate-950 hover:!bg-sky-400"
-            >
-              <span>Unlock Lifetime · {price.lifetimePrice} Early Bird</span>
-              <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
-            </a>
+            <div className="mt-6 space-y-2.5">
+              <a
+                href={BUY_HREF}
+                data-ml-goal="initiate_checkout"
+                data-ml-goal-plan="pro"
+                className="purchase-button group w-full !bg-sky-500 !text-slate-950 hover:!bg-sky-400"
+              >
+                <span>Single · {price.lifetimePrice}</span>
+                <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
+              </a>
+              <a
+                href={BUY_FAMILY_HREF}
+                data-ml-goal="initiate_checkout"
+                data-ml-goal-plan="family"
+                className="purchase-button purchase-button-secondary group w-full !border-sky-400/40 hover:!border-sky-400/70"
+              >
+                <span>
+                  Family Pack (2 Licenses) · {price.family}{" "}
+                  <s className="text-xs font-normal text-white/50">{price.familyCompare}</s>
+                </span>
+                <ArrowRight className="size-4 text-sky-400 transition-transform duration-200 group-hover:translate-x-1" />
+              </a>
+            </div>
           </div>
         </div>
 
@@ -543,26 +587,85 @@ function Pricing() {
             </ol>
           </div>
 
-          {/* Card Body */}
+          {/* Card Body: 2-plan comparison (Single vs Family Pack) */}
           <div className="p-6 sm:p-9">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <h3 className="text-2xl font-bold text-white sm:text-3xl">Scan My Disk Pro</h3>
-                <p className="mt-1 text-sm text-white/60">Personal license for 1 Windows PC</p>
-              </div>
-              <span className="offer-label shrink-0">Early-bird</span>
-            </div>
+            <div className="grid gap-4 md:grid-cols-2">
+              {/* Single License Card */}
+              <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.02] p-5 sm:p-6">
+                <div>
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                      <h3 className="text-xl font-bold text-white sm:text-2xl">Single License</h3>
+                      <p className="mt-1 text-xs text-white/60">Personal license · 1 Windows PC</p>
+                    </div>
+                    <span className="offer-label shrink-0">Early-bird</span>
+                  </div>
 
-            <div className="mt-6 flex flex-wrap items-baseline gap-3">
-              <span className="text-5xl font-bold tracking-tight text-white sm:text-6xl">
-                {price.lifetimePrice}
-              </span>
-              <s className="text-2xl font-medium text-white/40">
-                <span className="sr-only">Price after the early-bird offer </span>
-                {price.regularPrice}
-              </s>
+                  <div className="mt-5 flex flex-wrap items-baseline gap-2.5">
+                    <span className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
+                      {price.lifetimePrice}
+                    </span>
+                    <s className="text-xl font-medium text-white/40">
+                      <span className="sr-only">Price after the early-bird offer </span>
+                      {price.regularPrice}
+                    </s>
+                  </div>
+                  <p className="mt-1.5 text-xs text-white/60">
+                    One-time payment · 1 license key · no subscription
+                  </p>
+                </div>
+
+                <a
+                  href={BUY_HREF}
+                  data-ml-goal="initiate_checkout"
+                  data-ml-goal-plan="pro"
+                  className="purchase-button purchase-button-secondary group mt-6 w-full !border-white/20 hover:!border-sky-400/50"
+                >
+                  <span>Unlock Single · {price.lifetimePrice}</span>
+                  <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </a>
+              </div>
+
+              {/* Family Pack Card */}
+              <div className="flex flex-col justify-between rounded-2xl border-2 border-sky-400/50 bg-sky-500/[0.07] p-5 shadow-[0_0_30px_-10px_rgba(56,189,248,0.35)] sm:p-6">
+                <div>
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                      <h3 className="text-xl font-bold text-white sm:text-2xl">Family Pack</h3>
+                      <p className="mt-1 text-xs text-white/75">2 separate license keys · 2 Windows PCs</p>
+                    </div>
+                    <span className="inline-flex shrink-0 items-center rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap text-emerald-300">
+                      Save {price.familySavings} · 29% off
+                    </span>
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap items-baseline gap-2.5">
+                    <span className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
+                      {price.family}
+                    </span>
+                    <s className="text-xl font-medium text-white/45">
+                      <span className="sr-only">Two single early-bird licenses cost </span>
+                      {price.familyCompare}
+                    </s>
+                  </div>
+                  <p className="mt-1.5 text-xs text-white/70">
+                    One-time payment · 2 independent keys (desktop + laptop or family)
+                  </p>
+                </div>
+
+                <a
+                  href={BUY_FAMILY_HREF}
+                  data-ml-goal="initiate_checkout"
+                  data-ml-goal-plan="family"
+                  className="purchase-button group mt-6 w-full !bg-sky-500 !px-4 !text-sm whitespace-nowrap !text-slate-950 hover:!bg-sky-400 sm:!px-6 sm:!text-[0.9375rem]"
+                >
+                  <span>
+                    Unlock Family Pack · {price.family}
+                  </span>
+                  <ArrowRight className="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
+                </a>
+              </div>
             </div>
-            <p className="mt-2 text-sm text-white/60">One-time payment · no subscription</p>
 
             <div className="my-7 border-t border-white/10" />
 
@@ -580,18 +683,6 @@ function Pricing() {
 
             <div className="mt-8 space-y-3">
               <a
-                href={BUY_HREF}
-                data-ml-goal="initiate_checkout"
-                data-ml-goal-plan="pro"
-                className="purchase-button group w-full !bg-sky-500 !text-slate-950 hover:!bg-sky-400"
-              >
-                <span>
-                  Unlock Lifetime · {price.lifetimePrice} Early Bird{" "}
-                  <s className="text-xs font-normal opacity-70">{price.regularPrice}</s>
-                </span>
-                <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
-              </a>
-              <a
                 href={WINDOWS_DOWNLOAD_HREF}
                 download="ScanMyDisk-Setup-x64.exe"
                 data-ml-goal="download_installer"
@@ -606,7 +697,7 @@ function Pricing() {
             </div>
 
             <div className="mt-6 space-y-1 text-center text-xs text-white/50">
-              <p>License key delivered by email · Free to scan before you buy</p>
+              <p>License key(s) delivered instantly &amp; by email · Free to scan before you buy</p>
               <p>{availabilitySentence()}</p>
               <PricingNote />
             </div>

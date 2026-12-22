@@ -1,6 +1,6 @@
 import { useLocalPricing } from "@/components/local-pricing";
 import { Check } from "lucide-react";
-import { BUY_HREF } from "@/lib/buy";
+import { BUY_FAMILY_HREF, BUY_HREF } from "@/lib/buy";
 
 const FEATURES = [
   "Execute Cleanup Queue (Recycle-Bin-only safety)",
@@ -59,10 +59,18 @@ export function BuyLicenseCard() {
             data-ml-goal-plan="pro"
             className="inline-flex h-12 w-full items-center justify-center rounded-xl bg-primary text-sm font-semibold text-primary-fg transition-transform duration-150 hover:brightness-110 active:scale-[0.98]"
           >
-            Unlock Lifetime Cleanup · {price.lifetimePrice} (reg. {price.regularPrice})
+            Single License · {price.lifetimePrice} (reg. {price.regularPrice})
+          </a>
+          <a
+            href={BUY_FAMILY_HREF}
+            data-ml-goal="checkout_click"
+            data-ml-goal-plan="family"
+            className="inline-flex h-12 w-full items-center justify-center rounded-xl border border-primary/40 bg-primary/10 text-sm font-semibold text-fg transition-colors duration-150 hover:bg-primary/20"
+          >
+            Family Pack (2 Licenses) · {price.family} (Save {price.familySavings})
           </a>
         </div>
-        <p className="mt-3 text-center text-xs text-muted">One-time payment · one device at a time</p>
+        <p className="mt-3 text-center text-xs text-muted">One-time payment · 1 PC per license key</p>
       </div>
     </div>
   );

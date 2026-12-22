@@ -185,7 +185,7 @@ export const JOIN_FAQ = [
   },
   {
     q: "How many PCs can I use?",
-    a: "One PC at a time. Deactivate on the first machine, then activate on the next. Fourteen days offline grace if you forget.",
+    a: "Each license key activates one PC at a time (deactivate on the old machine to move it, with 14 days offline grace). Need two PCs at once? Grab the Family Pack ($9.99, save $3.99 vs. $13.98) for 2 separate lifetime license keys.",
   },
   {
     q: "Is my data uploaded?",

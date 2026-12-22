@@ -26,10 +26,13 @@ export const Route = createFileRoute("/buy")({
             url.searchParams.get("ml_sid") ||
             url.searchParams.get("ml_session_id") ||
             undefined;
-          const s = await createDodoCheckout(request.headers.get("cookie"), country, {
-            ml_visitor_id,
-            ml_session_id,
-          });
+          const plan = url.searchParams.get("plan") === "family" ? "family" : "personal";
+          const s = await createDodoCheckout(
+            request.headers.get("cookie"),
+            country,
+            { ml_visitor_id, ml_session_id },
+            plan,
+          );
           return new Response(null, {
             status: 302,
             headers: { Location: s.url, "Set-Cookie": s.cookie, "Cache-Control": "no-store" },

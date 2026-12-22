@@ -24,24 +24,42 @@ export const Route = createFileRoute("/api/license/order")({
         const sql = await getSql();
         let rows = await sql<{
           access_hash: string;
+          expected_keys: number | null;
           license_key: string | null;
-        }>`select o.access_hash,l.license_key from checkout_orders o
+        }>`select o.access_hash,o.expected_keys,l.license_key from checkout_orders o
  left join licenses l on l.payment_id=o.payment_id and l.status='active'
  left join verified_payments p on p.payment_id=o.payment_id
- where o.id=${id} and o.created_at>now()-interval '24 hours' and (p.status='paid' or p.status is null)`;
+ where o.id=${id} and o.created_at>now()-interval '24 hours' and (p.status='paid' or p.status is null)
+ order by l.id asc`;
         const expected = Buffer.from(rows[0]?.access_hash ?? "", "hex"),
           actual = createHash("sha256").update(token).digest();
         if (expected.length !== actual.length || !timingSafeEqual(expected, actual))
           return Response.json({ ok: false }, { status: 403 });
-        if (!rows[0]?.license_key) {
+        let expectedKeys = Math.max(1, Number(rows[0]?.expected_keys ?? 1));
+        let licenseKeys = rows
+          .map((row) => row.license_key)
+          .filter((value): value is string => Boolean(value));
+        if (licenseKeys.length < expectedKeys) {
           try { await recoverCheckoutOrder(id); }
           catch (error) {
             logCheckoutFailure(error);
-            return Response.json({ error: "verification_unavailable" }, { status: 503, headers: { "Cache-Control": "no-store" } });
+            if (licenseKeys.length === 0) {
+              return Response.json({ error: "verification_unavailable" }, { status: 503, headers: { "Cache-Control": "no-store" } });
+            }
           }
-          rows = await sql<{ access_hash: string; license_key: string | null }>`select o.access_hash,l.license_key from checkout_orders o
+          rows = await sql<{
+            access_hash: string;
+            expected_keys: number | null;
+            license_key: string | null;
+          }>`select o.access_hash,o.expected_keys,l.license_key from checkout_orders o
             left join licenses l on l.payment_id=o.payment_id and l.status='active'
-            left join verified_payments p on p.payment_id=o.payment_id where o.id=${id} and p.status='paid'`;
+            left join verified_payments p on p.payment_id=o.payment_id
+            where o.id=${id} and p.status='paid'
+            order by l.id asc`;
+          expectedKeys = Math.max(expectedKeys, Number(rows[0]?.expected_keys ?? 1));
+          licenseKeys = rows
+            .map((row) => row.license_key)
+            .filter((value): value is string => Boolean(value));
         }
         let installer: string | null = null;
         const { url: configured } = resolveWindowsRelease();
@@ -52,8 +70,10 @@ export const Route = createFileRoute("/api/license/order")({
         return Response.json(
           {
             ok: true,
-            license_key: rows[0]?.license_key ?? null,
-            installer_url: rows[0]?.license_key ? installer : null,
+            license_key: licenseKeys[0] ?? null,
+            license_keys: licenseKeys,
+            expected_keys: expectedKeys,
+            installer_url: licenseKeys.length > 0 ? installer : null,
           },
           { headers: { "Cache-Control": "no-store" } },
         );

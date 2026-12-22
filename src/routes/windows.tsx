@@ -5,7 +5,7 @@ import { JoinShell } from "@/components/signup/join-shell";
 import { JsonLd } from "@/components/json-ld";
 import { JOIN_VIEWS } from "@/data/join";
 import { PLATFORM_FAQ, SITE, WINDOWS_DOWNLOAD_HREF, availabilitySentence, macOSAvailable } from "@/data/site";
-import { BUY_HREF } from "@/lib/buy";
+import { BUY_FAMILY_HREF, BUY_HREF } from "@/lib/buy";
 import { faqJsonLd, pageHead, softwareJsonLd } from "@/lib/seo";
 
 const TITLE = "Windows Disk Space Analyzer | ScanMyDisk";
@@ -215,18 +215,32 @@ function WindowsPage() {
                   ))}
                 </ul>
               </div>
-              <a
-                href={BUY_HREF}
-                data-ml-goal="initiate_checkout"
-                data-ml-goal-plan="pro"
-                className="btn-primary group mt-7 inline-flex w-full items-center justify-center gap-2 !bg-sky-500 !text-slate-950 hover:!bg-sky-400 !py-3 !text-sm"
-              >
-                <span>
-                  Unlock Lifetime · {price.lifetimePrice} Early Bird{" "}
-                  <s className="text-xs font-normal opacity-75">{price.regularPrice}</s>
-                </span>
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-              </a>
+              <div className="mt-7 space-y-2.5">
+                <a
+                  href={BUY_HREF}
+                  data-ml-goal="initiate_checkout"
+                  data-ml-goal-plan="pro"
+                  className="btn-primary group inline-flex w-full items-center justify-center gap-2 !bg-sky-500 !text-slate-950 hover:!bg-sky-400 !py-3 !text-sm"
+                >
+                  <span>
+                    Single · {price.lifetimePrice}{" "}
+                    <s className="text-xs font-normal opacity-75">{price.regularPrice}</s>
+                  </span>
+                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                </a>
+                <a
+                  href={BUY_FAMILY_HREF}
+                  data-ml-goal="initiate_checkout"
+                  data-ml-goal-plan="family"
+                  className="btn-secondary group inline-flex w-full items-center justify-center gap-2 !border-sky-400/40 !py-3 !text-sm hover:!border-sky-400/70"
+                >
+                  <span>
+                    Family Pack (2 Licenses) · {price.family}{" "}
+                    <s className="text-xs font-normal text-white/50">{price.familyCompare}</s>
+                  </span>
+                  <ArrowRight className="size-4 text-sky-400 transition-transform group-hover:translate-x-1" />
+                </a>
+              </div>
             </div>
           </div>
         </div>

@@ -5,9 +5,10 @@ import { WebsiteAnalytics } from "@/components/website-analytics";
 import { SmartScreenToast } from "@/components/smartscreen-toast";
 import { LocalPricingProvider } from "@/components/local-pricing";
 import { getLocalPrice } from "@/lib/local-price";
+import { USD_PRICE } from "@/lib/local-pricing";
 
 export const Route = createRootRoute({
-  loader: () => getLocalPrice().catch(() => ({ currency: "USD", early: "$6.99", regular: "$14.99", localized: false })),
+  loader: () => getLocalPrice().catch(() => USD_PRICE),
   head: () => ({
     meta: [
       { charSet: "utf-8" },
